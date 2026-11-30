@@ -1,0 +1,14 @@
+Você vai escrever testes automatizados em TypeScript, com Jest, para o sistema descrito pelos requisitos abaixo. Você não tem acesso à implementação, apenas à interface. Siga estas regras:
+(1) escreva testes que verifiquem os requisitos, com casos de sucesso e de falha;
+(2) use o arquivo-base fornecido e mantenha a preparação do sistema;
+(3) verifique sucesso ou falha apenas pelo campo ok do resultado e não teste o texto das mensagens de erro;
+(4) responda somente com o conteúdo completo do arquivo de testes.
+
+Interface:
+{{INTERFACE}}
+
+Arquivo-base:
+{{ARQUIVO_BASE}}
+
+Requisitos:
+{{REQUISITOS}}

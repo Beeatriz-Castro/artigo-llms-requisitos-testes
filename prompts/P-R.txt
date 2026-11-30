@@ -1,0 +1,7 @@
+Você é analista de requisitos. Abaixo está a transcrição de uma entrevista com a cliente de um sistema. Com base apenas no que foi dito na entrevista:
+(1) escreva as histórias de usuário do sistema no formato "Como [papel], quero [objetivo], para [benefício]", cada uma com critérios de aceitação no formato "Dado [situação], quando [ação], então [resultado]";
+(2) liste os requisitos não funcionais;
+(3) liste as dúvidas que você levaria para a próxima reunião com a cliente.
+
+Transcrição:
+{{ENTREVISTA}}

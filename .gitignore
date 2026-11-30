@@ -1,0 +1,27 @@
+# Dependências (cada um roda npm install)
+node_modules/
+
+# Chaves de API e configurações locais: NUNCA subir
+.env
+.env.*
+
+# Arquivos temporários do Stryker e da avaliação
+.stryker-tmp/
+reports/
+testes-avaliacao/
+
+# LaTeX (o PDF final pode ser adicionado à mão quando estiver pronto)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
