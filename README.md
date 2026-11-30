@@ -9,8 +9,8 @@ A divisão de tarefas está na planilha do grupo (abas Tarefas, Equipe e Execuç
 artigo/                 artigo em LaTeX (.tex e .bib) — o Overleaf é a versão de trabalho
 prompts/                P-R (requisitos) e P-T (testes): NÃO alterar depois do piloto
 sistemas/
-  reservalab/           pronto (falta só materiais/requisitos-referencia.md)
-  vetagenda/            a fazer
+  reservalab/           pronto (falta a revisão T05)
+  vetagenda/            pronto (falta a revisão T11)
   ru-agendado/          a fazer
   emprestacampus/       a fazer
   piloto/               sistema pequeno, só para testar os prompts

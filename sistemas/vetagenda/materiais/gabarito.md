@@ -29,7 +29,7 @@ Mesmas regras do ReservaLab:
 
 Registre numa cópia de `avaliacao/requisitos/modelo-avaliacao.csv`.
 
-Em cada item abaixo, **"Na entrevista"** é a sugestão de fala para a T07. Pode reescrever com outras palavras, mas mantendo o conteúdo e o grau de clareza indicado (explícito ou implícito).
+Em cada item abaixo, **"Trecho"** é a fala de `entrevista.md` que contém a regra, e entre parênteses está o grau de clareza (explícito ou implícito). Se mudar a entrevista, atualize o trecho aqui também.
 
 \newpage
 
@@ -38,87 +38,87 @@ Em cada item abaixo, **"Na entrevista"** é a sugestão de fala para a T07. Pode
 ### RF01 — Agendar atendimento
 
 - **Regra:** o tutor agenda um atendimento para um animal **dele**, escolhendo o animal, o veterinário, o tipo de atendimento e o horário de início. A recepção pode agendar para qualquer animal. O tutor não pode agendar para animal de outro tutor.
-- **Na entrevista (explícito):** "O tutor entra no site, escolhe o bicho dele, o veterinário, se é consulta, vacina ou retorno, e o horário. Pronto. E a recepção também marca, pra qualquer animal, quando o cliente liga ou vem no balcão. Agora, um tutor marcar pro animal de outra pessoa, isso não pode."
+- **Trecho (explícito):** "Eu quero que o próprio tutor marque pelo site. Ele entra, escolhe o bicho dele, o veterinário, se é consulta, vacina ou retorno, e o horário. Pronto. E a recepção também marca, pra qualquer animal, quando o cliente liga ou vem no balcão. Agora, um tutor marcar pro animal de outra pessoa, isso não pode."
 - **Pontuação 2:** agendamento com os quatro dados **e** pelo menos uma restrição de quem agenda (tutor só para os próprios animais; recepção para qualquer um). Pontuação 1: só o agendamento.
 
 ### RF02 — Duração por tipo de atendimento
 
 - **Regra:** a duração depende do tipo: **consulta, 30 minutos; vacina, 15 minutos; retorno, 20 minutos**. O horário de fim é o início mais a duração; ninguém escolhe o fim.
-- **Na entrevista (explícito):** "Consulta é meia hora. Vacina é rapidinho, quinze minutos. Retorno a gente deixa vinte minutos."
+- **Trecho (explícito):** "Não, ele não escolhe, depende do que for. Consulta é meia hora. Vacina é rapidinho, quinze minutos. Retorno a gente deixa vinte minutos."
 - **Pontuação 2:** as três durações corretas. Pontuação 1: uma ou duas.
 
 ### RF03 — Restrições dos especialistas
 
 - **Regra:** especialistas (dermatologia e ortopedia) **não aplicam vacinas** (vacina só com clínico geral) e **não atendem aos sábados** (no sábado só há clínico geral de plantão).
-- **Na entrevista (explícito):** "Vacina é sempre com clínico geral, especialista não aplica vacina. E sábado só fica clínico geral de plantão, dermatologista e ortopedista não vêm."
+- **Trecho (explícito):** "Vacina é sempre com clínico geral, especialista não aplica vacina. E sábado só fica clínico geral de plantão, dermatologista e ortopedista não vêm."
 - **Pontuação 2:** as duas restrições. Pontuação 1: só uma.
 
 ### RF04 — Antecedência
 
 - **Regra:** o tutor agenda com pelo menos **2 horas** de antecedência. A recepção pode agendar qualquer horário futuro, sem antecedência mínima ("encaixe"). Para todos, o limite é de **60 dias** de antecedência, e horário no passado é recusado.
-- **Na entrevista (explícito, com a exceção um pouco escondida):** "Pelo site, tem que marcar com pelo menos duas horas de antecedência, pra gente se organizar. Na recepção a gente encaixa, se tiver horário vago agora, a gente marca. E ninguém marca pra mais de dois meses, no máximo sessenta dias."
-- **Limites:** tutor com 2 horas exatas é aceito; com menos, recusado. Recepção com 10 minutos é aceito. 60 dias exatos é aceito; mais, recusado. Horário passado é recusado, inclusive para a recepção.
+- **Trecho (explícito, com a exceção um pouco escondida):** "Pelo site, tem que marcar com pelo menos duas horas de antecedência, pra gente se organizar. Na recepção a gente encaixa, se tiver horário vago agora, a gente marca. E ninguém marca pra mais de dois meses, no máximo sessenta dias."
+- **Limites:** tutor com 2 horas exatas é aceito; com menos, recusado. Recepção com 10 minutos é aceito. 60 dias exatos é aceito; mais, recusado. A recepção pode agendar para o horário exato de agora; um horário que já passou é recusado, inclusive para a recepção.
 - **Pontuação 2:** mínimo do tutor, máximo de 60 dias **e** a exceção da recepção. Pontuação 1: só parte disso.
 
 ### RF05 — Horário de atendimento
 
 - **Regra:** de segunda a sexta, das **8h às 18h**, com **pausa de almoço das 12h às 13h**; sábado, das **8h ao meio-dia**; domingo, fechado. O atendimento inteiro tem que caber no horário e não pode ocupar nenhuma parte da pausa.
-- **Na entrevista (explícito):** "A gente atende de segunda a sexta, das oito às seis, mas fecha pro almoço, do meio-dia à uma. Sábado é só de manhã, até o meio-dia. Domingo, fechado. E o atendimento tem que caber inteiro: não dá pra começar uma consulta e entrar no almoço."
+- **Trecho (explícito):** "A gente atende de segunda a sexta, das oito da manhã às seis da tarde, mas fecha pro almoço, do meio-dia à uma. Sábado é só de manhã, até o meio-dia. Domingo, fechado. E o atendimento tem que caber inteiro: não dá pra começar uma consulta e entrar no almoço."
 - **Limites:** consulta das 11h30 às 12h é aceita; das 11h45 às 12h15, recusada; começando às 13h, aceita; das 17h30 às 18h, aceita; consulta às 17h45, recusada (mas vacina às 17h45, que termina às 18h, é aceita); começando às 7h45, recusada; sábado às 11h30, aceita; sábado às 11h45 (consulta), recusada; domingo, recusada.
 - **Pontuação 2:** dias úteis com a pausa, sábado e domingo, e a regra de caber inteiro. Pontuação 1: faltou a pausa, o sábado, o domingo ou a regra de caber inteiro.
 
 ### RF06 — Conflito de horário
 
 - **Regra:** um veterinário não pode ter dois atendimentos sobrepostos, e **um animal também não**, mesmo com veterinários diferentes. Atendimentos encostados (um termina às 10h, o outro começa às 10h) são permitidos. Atendimentos cancelados não contam.
-- **Na entrevista (a regra do animal é implícita):** "Se o doutor já tem alguém naquele horário, não dá pra marcar outro, claro. Se um termina às dez e o outro começa às dez, tudo bem. E também não adianta marcar o mesmo bicho com dois veterinários na mesma hora, né? O animal é um só."
+- **Trecho (a regra do animal é implícita):** "Se o doutor já tem alguém naquele horário, não dá pra marcar outro, claro. Se um termina às dez e o outro começa às dez, tudo bem. E também não adianta marcar o mesmo bicho com dois veterinários na mesma hora, né? O animal é um só."
 - **Pontuação 2:** conflito do veterinário **e** do animal, com encostados permitidos. Pontuação 1: só o do veterinário, ou faltou a regra de encostados.
 - **Não exigido** (mas válido): outro veterinário no mesmo horário é aceito; atendimento cancelado não bloqueia.
 
 ### RF07 — Limite de atendimentos futuros por animal
 
 - **Regra:** cada **animal** pode ter no máximo **2 atendimentos futuros** agendados ao mesmo tempo, contando os marcados pela recepção. Libera quando um deles começa ou é cancelado.
-- **Na entrevista (explícito):** "Teve tutor que marcou cinco horários pro mesmo cachorro e não veio em nenhum. Então agora é no máximo dois agendamentos pra frente por animal. Quando um já foi, ou foi cancelado, pode marcar outro."
+- **Trecho (explícito):** "Teve tutor que marcou cinco horários pro mesmo cachorro e não veio em nenhum. Então agora é no máximo dois agendamentos pra frente por animal, não importa se marcou pelo site ou pela recepção. Quando um já começou, ou foi cancelado, pode marcar outro."
 - **Pontuação 2:** limite de 2 **por animal** e a liberação. Pontuação 1: só o limite. Marque **incorreto** se o limite for por tutor.
 
 ### RF08 — Cancelamento
 
 - **Regra:** o tutor cancela atendimentos dos **próprios** animais até **24 horas** antes do início. Depois disso, só a recepção cancela, e a recepção pode cancelar qualquer atendimento a qualquer momento.
-- **Na entrevista (explícito):** "O tutor pode cancelar pelo site até vinte e quatro horas antes. Depois disso, só ligando pra recepção. A recepção cancela quando precisar, até em cima da hora, se o veterinário passar mal, por exemplo."
+- **Trecho (explícito):** "O tutor pode cancelar os agendamentos dos bichos dele pelo site até vinte e quatro horas antes. Depois disso, só ligando pra recepção. A recepção cancela quando precisar, até em cima da hora, se o veterinário passar mal, por exemplo."
 - **Limites:** com 24 horas exatas é aceito; com menos, recusado (para o tutor). Tutor não cancela atendimento de animal de outro tutor.
 - **Pontuação 2:** prazo de 24 horas **e** a recepção a qualquer momento.
 
 ### RF09 — Aviso ao tutor no cancelamento
 
 - **Regra:** quando **a recepção** cancela um atendimento, o tutor do animal recebe um aviso por e-mail. Quando o próprio tutor cancela, ninguém é avisado.
-- **Na entrevista (a condição é implícita):** "Se a gente cancela pelo balcão, o tutor tem que ficar sabendo, manda um e-mail pra ele. Se foi ele que cancelou, aí não precisa, né, ele já sabe."
+- **Trecho (a condição é implícita):** "Se a gente cancela pelo balcão, o tutor tem que ficar sabendo, manda um e-mail pra ele. Se foi ele que cancelou, aí não precisa, né, ele já sabe."
 - **Pontuação 2:** avisa o tutor **somente** quando a recepção cancela. Pontuação 1: avisa o tutor em todo cancelamento, ou sem dizer quem é avisado.
 - **Invenções comuns:** avisar o veterinário; avisar quando o atendimento é agendado.
 
 ### RF10 — Agenda do dia do veterinário
 
 - **Regra:** para cada veterinário, os atendimentos de um dia, em ordem de horário, sem os cancelados.
-- **Na entrevista (explícito):** "Cada veterinário precisa ver a agenda do dia dele, na ordem dos horários. Os cancelados não precisam aparecer."
+- **Trecho (explícito):** "Cada veterinário precisa ver a agenda do dia dele, na ordem dos horários. Os cancelados não precisam aparecer."
 - **Pontuação 2:** por veterinário e por dia, em ordem de horário, sem os cancelados. Pontuação 1: só parte disso.
 
 \newpage
 
 ## Requisitos não funcionais
 
-| ID | Requisito | Na entrevista |
+| ID | Requisito | Trecho |
 |---|---|---|
 | RNF01 | Agendamento pelo site disponível 24 horas por dia, todos os dias | "Muito tutor marca de madrugada, o site tem que estar sempre no ar." |
 | RNF02 | Telefone e endereço dos tutores só podem ser vistos pela recepção | "Os dados dos clientes, telefone, endereço, só a recepção pode ver. Veterinário não precisa disso." |
-| RNF03 | Histórico de atendimentos de cada animal guardado por pelo menos 5 anos | "O histórico de cada bicho tem que ficar guardado pelo menos cinco anos." |
+| RNF03 | Histórico de atendimentos de cada animal guardado por pelo menos 5 anos | "O histórico de cada bicho tem que ficar guardado pelo menos cinco anos, por causa das vacinas." |
 
 Em RNF01, a pontuação 2 exige a disponibilidade contínua ("sempre no ar"); só "funcionar bem" vale 1.
 
 ## Ambiguidades
 
-| ID | Na entrevista | O que precisa ser esclarecido |
+| ID | Trecho | O que precisa ser esclarecido |
 |---|---|---|
-| AMB01 | "Emergência a gente sempre encaixa, emergência não espera." | O encaixe pode passar por cima de atendimentos marcados? Quem decide? Como fica a agenda? |
-| AMB02 | "Bicho exótico, tipo coelho ou papagaio, a gente atende às vezes, depende do veterinário." | Quais espécies? Quais veterinários atendem cada uma? |
-| AMB03 | "Cliente antigo tem que ter um tratamento diferente, né." | O que muda para ele? Quem conta como cliente antigo? |
+| AMB01 | "emergência a gente sempre encaixa, emergência não espera." / "Emergência é emergência, né? [...] Depois a gente vê isso com calma." | O encaixe pode passar por cima de atendimentos marcados? Quem decide? Como fica a agenda? |
+| AMB02 | "bicho exótico, tipo coelho ou papagaio, a gente atende às vezes, depende do veterinário." | Quais espécies? Quais veterinários atendem cada uma? |
+| AMB03 | "cliente antigo tem que ter um tratamento diferente, né." | O que muda para ele? Quem conta como cliente antigo? |
 | AMB04 | "E o sistema tem que lembrar o tutor da consulta." | Quando lembrar? Por qual canal? Para todo tipo de atendimento? |
 
 ## Invenções frequentes (exemplos)
@@ -144,28 +144,11 @@ Em RNF01, a pontuação 2 exige a disponibilidade contínua ("sempre no ar"); s�
 | RF09 Avisar o técnico sempre | RF09 Avisar o tutor só se a recepção cancelou | aviso condicional |
 | RF10 Reservas do dia por laboratório | RF10 Agenda do dia por veterinário | mesmo formato |
 
-## Referência técnica (para T09 e T10)
+## Referência técnica (T09 e T10 concluídas)
 
-Esboço sugerido da interface, no mesmo estilo do ReservaLab:
-
-```ts
-type Perfil = "TUTOR" | "RECEPCAO";
-type Especialidade = "CLINICO_GERAL" | "DERMATOLOGIA" | "ORTOPEDIA";
-type TipoAtendimento = "CONSULTA" | "VACINA" | "RETORNO";
-interface Usuario { id: string; nome: string; perfil: Perfil; email: string }
-interface Veterinario { id: string; nome: string; especialidade: Especialidade }
-interface Animal { id: string; nome: string; especie: string; tutorId: string }
-interface Atendimento { id: string; animalId: string; veterinarioId: string;
-  tipo: TipoAtendimento; inicio: Date; fim: Date; status: "AGENDADO" | "CANCELADO" }
-// Resultado<T>, Notificador e Relogio iguais aos do ReservaLab.
-
-class SistemaVetAgenda {
-  agendarAtendimento(usuarioId, animalId, veterinarioId, tipo, inicio): Resultado<Atendimento>;
-  cancelarAtendimento(usuarioId, atendimentoId): Resultado<Atendimento>;
-  listarAgenda(veterinarioId, data): Atendimento[];
-}
-```
-
-- **Data "atual" padrão nos testes:** segunda-feira, 01/03/2027, 8h (06/03/2027 é sábado; 07/03/2027, domingo).
-- Marque cada regra no código com o RF correspondente (`// RF05: ...`).
-- Meta: cerca de 40 testes de referência e 100% em `npm run referencia`.
+- **Interface:** `interface/src/tipos.ts` e `interface/src/sistema-vetagenda.ts` (classe `SistemaVetAgenda` com `agendarAtendimento(usuarioId, animalId, veterinarioId, tipo, inicio)`, `cancelarAtendimento(usuarioId, atendimentoId)` e `listarAgenda(veterinarioId, data)`). O fim do atendimento é calculado pelo sistema; ninguém o informa.
+- **Implementação:** `referencia/src/sistema-vetagenda.ts`, com cada regra marcada pelo RF.
+- **Dados dos testes:** tutores Carla (`tutor1`, dona de rex e mimi) e Diego (`tutor2`, dono de thor); recepção (`recepcao`); veterinários `CG1` e `CG2` (clínicos gerais), `DERM` e `ORTO` (especialistas).
+- **Data "atual" padrão nos testes:** segunda-feira, 01/03/2027, 8h (03/03/2027 é quarta; 06/03/2027, sábado; 07/03/2027, domingo; 60 dias depois é 30/04/2027, 8h).
+- **Suíte de referência:** 59 testes; 234 mutantes, 1 equivalente (anotado em `mutantes-equivalentes.json`), 100% em `npm run referencia`.
+- **Fora da entrevista:** cerca de 20 dos 234 mutantes estão em verificações que a cliente não mencionou (ids inexistentes e cancelar duas vezes). Tratar como no ReservaLab, quando o grupo decidir a T27.
