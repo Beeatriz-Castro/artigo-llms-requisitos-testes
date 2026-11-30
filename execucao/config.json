@@ -1,0 +1,45 @@
+{
+  "_leia": "Modelos e parâmetros da execução. Decida os modelos antes do piloto e congele este arquivo junto com os prompts (T26). Os nomes dos modelos foram conferidos nas páginas oficiais em 30/11/2026. Parâmetros não listados ficam no padrão de cada fornecedor.",
+  "llms": {
+    "claude": {
+      "fornecedor": "Anthropic",
+      "api": "anthropic",
+      "url": "https://api.anthropic.com/v1/messages",
+      "versao_api": "2026-10-21",
+      "modelo": "claude-fable-5-2",
+      "chave": "ANTHROPIC_API_KEY",
+      "parametros": { "max_tokens": 32000 },
+      "_obs": "max_tokens é obrigatório na API da Anthropic; é o único parâmetro definido. Alternativa mais barata: claude-opus-5-5."
+    },
+    "gemini": {
+      "fornecedor": "Google",
+      "api": "gemini",
+      "url": "https://generativelanguage.googleapis.com/v1beta/models",
+      "modelo": "gemini-4-argon",
+      "chave": "GEMINI_API_KEY",
+      "parametros": {},
+      "_obs": "Alternativa mais barata: gemini-3.8-flash."
+    },
+    "deepseek": {
+      "fornecedor": "DeepSeek",
+      "api": "openai-chat",
+      "url": "https://api.deepseek.com/chat/completions",
+      "modelo": "deepseek-v4-pro",
+      "chave": "DEEPSEEK_API_KEY",
+      "parametros": {},
+      "_obs": "Alternativa mais barata: deepseek-flash."
+    },
+    "chatgpt": {
+      "fornecedor": "OpenAI",
+      "api": "openai-responses",
+      "url": "https://api.openai.com/v1/responses",
+      "modelo": "gpt-6.2-astra",
+      "chave": "OPENAI_API_KEY",
+      "parametros": {},
+      "_obs": "Alternativa mais barata: gpt-6.2-sol."
+    }
+  },
+  "tempo_limite_s": 900,
+  "tentativas": 4,
+  "espera_entre_tentativas_s": [15, 60, 180]
+}

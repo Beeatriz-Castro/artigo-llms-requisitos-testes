@@ -13,8 +13,8 @@ sistemas/
   vetagenda/            pronto (falta a revisão T11)
   ru-agendado/          a fazer
   emprestacampus/       a fazer
-  piloto/               sistema pequeno, só para testar os prompts
-execucao/               script que envia os prompts às LLMs (tarefa T25)
+  piloto/               LavaFácil: pronto; sistema pequeno, só para testar os prompts
+execucao/               executar.mjs: envia os prompts às 4 APIs e salva as respostas (veja execucao/LEIA-ME.md)
 saidas/                 respostas das LLMs, uma pasta por LLM
 avaliacao/requisitos/   planilhas da correção manual dos requisitos
 analise/                scripts de estatística e gráficos
@@ -55,9 +55,15 @@ Cada execução fica em `saidas/<llm>/<sistema>/<caminho>-r<repeticao>/`, por ex
 
 - `requisitos.md` (só no caminho A);
 - `testes.test.ts`;
-- `meta.json`: modelo, versão, data, sistema, caminho e repetição.
+- `meta.json`: modelo, versão, data, sistema, caminho, repetição, parâmetros e tokens;
+- o texto exato dos prompts e as respostas completas (`prompt-*.txt`, `resposta-*`).
+
+Essas pastas são criadas pelo `execucao/executar.mjs`.
 
 `<llm>` é `claude`, `gemini`, `deepseek` ou `chatgpt`; `<caminho>` é `A` ou `B`; a repetição vai de 1 a 5.
+As saídas do piloto ficam em `saidas/<llm>/piloto/` e **não** entram na análise.
+
+Para usar o chat em vez da API (só para conferências manuais): `node execucao/montar-prompt.mjs <sistema> R`, `T-B` ou `T-A <requisitos.md>` gera o prompt em `execucao/prompt-pronto.txt`.
 
 ## Combinados do grupo
 

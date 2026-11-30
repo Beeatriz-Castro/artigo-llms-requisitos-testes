@@ -10,53 +10,35 @@ Reserva das máquinas de lavar da residência universitária. Serve **só** para
 
 ## Passo a passo do piloto
 
-Faça uma vez (repetição 1) para cada LLM: Claude, Gemini, DeepSeek e ChatGPT. Dá 3 conversas por LLM, 12 no total.
+Uma repetição para cada LLM (Claude, Gemini, DeepSeek e ChatGPT), nos dois caminhos: 12 chamadas no total. Os comandos são rodados na raiz do repositório.
 
-**Antes de começar:** em cada LLM, desligue a memória e as instruções personalizadas, ou use uma conversa temporária. Cada prompt vai numa conversa **nova**. Anote o nome exato do modelo que aparece na tela.
-
-Todos os comandos são rodados na raiz do repositório. Troque `claude` pelo nome de cada LLM.
-
-**1. Caminho B (testes a partir dos requisitos certos)**
+**1. Preparar as chaves e conferir os modelos** (uma vez). Veja `execucao/LEIA-ME.md`, partes 1 e 2, e rode:
 
 ```
-node execucao/montar-prompt.mjs piloto T-B
+node execucao/executar.mjs --testar
 ```
 
-Abra `execucao/prompt-pronto.txt`, copie tudo e cole numa conversa nova. Salve o código da resposta em `saidas/claude/piloto/B-r1/testes.test.ts`. Salve só o código: se a resposta vier entre ```` ```ts ```` e ```` ``` ````, não copie essas marcas.
-
-**2. Caminho A, conversa 1 (requisitos a partir da entrevista)**
+**2. Rodar o piloto:**
 
 ```
-node execucao/montar-prompt.mjs piloto R
+node execucao/executar.mjs --sistema piloto --rep 1
 ```
 
-Cole numa conversa nova e salve a resposta inteira em `saidas/claude/piloto/A-r1/requisitos.md`.
+As respostas ficam em `saidas/<llm>/piloto/A-r1/` e `B-r1/`. Os avisos no fim mostram o que precisa ser conferido, como uma resposta cortada ou com vários blocos de código.
 
-**3. Caminho A, conversa 2 (testes a partir dos requisitos que a LLM escreveu)**
-
-```
-node execucao/montar-prompt.mjs piloto T-A saidas/claude/piloto/A-r1/requisitos.md
-```
-
-Cole numa conversa **nova** (não na mesma da etapa 2) e salve o código em `saidas/claude/piloto/A-r1/testes.test.ts`.
-
-**4. `meta.json`** em cada pasta (`A-r1` e `B-r1`):
-
-```json
-{ "llm": "claude", "modelo": "nome exato mostrado na tela", "data": "2026-12-01",
-  "sistema": "piloto", "caminho": "A", "repeticao": 1, "observacoes": "" }
-```
-
-**5. Avaliar os testes.** Copie cada `testes.test.ts` para uma pasta própria em `referencia/testes-gerados/`, por exemplo `referencia/testes-gerados/claude-A-r1/testes.test.ts`. Depois:
+**3. Avaliar os testes:**
 
 ```
+node execucao/preparar-avaliacao.mjs piloto
 cd sistemas/piloto/referencia
 npm ci                  # só na primeira vez
-npm run avaliar-todos   # avalia todas as pastas de testes-gerados/
+npm run avaliar-todos
 ```
 
-O resultado de cada uma fica em `referencia/resultados/<pasta>/resumo.json`, e o resumo geral em `referencia/resultados/resumo.csv`.
+O resultado de cada rodada fica em `referencia/resultados/<llm>-<rodada>/resumo.json`, e o resumo geral em `referencia/resultados/resumo.csv`.
 
-**6. Corrigir os requisitos do caminho A** com o `materiais/gabarito.md`. É um bom treino da correção manual, com só 6 itens por resposta.
+**4. Corrigir os requisitos do caminho A** (`saidas/<llm>/piloto/A-r1/requisitos.md`) com o `materiais/gabarito.md`. É um bom treino da correção manual, com só 6 itens por resposta.
 
-**7. Preencher `registro-piloto.md`** e decidir se os prompts precisam de ajuste. Se mudar algum prompt, rode de novo só o que deu problema. Quando estiver tudo certo, congele os prompts (T26).
+**5. Preencher `registro-piloto.md`** e decidir se os prompts precisam de ajuste. Se mudar algum prompt, refaça o piloto com `--refazer`. Quando estiver tudo certo, congele os prompts e o `execucao/config.json` (T26).
+
+Sem chave de API, dá para fazer o piloto à mão: `node execucao/montar-prompt.mjs piloto R` (ou `T-B`, ou `T-A <requisitos.md>`) gera o prompt em `execucao/prompt-pronto.txt` para colar numa conversa nova.

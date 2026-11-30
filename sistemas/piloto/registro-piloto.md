@@ -51,6 +51,6 @@ Requisitos do caminho A (correção com o gabarito):
 
 ## Congelamento (T26)
 
-- [ ] Prompts finais conferidos pelo grupo
+- [ ] Prompts finais e modelos de `execucao/config.json` conferidos pelo grupo
 - [ ] Commit "T26: prompts congelados" feito. Hash: `________`
 - [ ] Figura dos prompts no artigo atualizada com a versão final
