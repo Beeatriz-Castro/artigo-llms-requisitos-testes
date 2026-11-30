@@ -29,7 +29,7 @@ Mesmas regras do ReservaLab e do VetAgenda:
 
 As planilhas de correção são geradas por `node avaliacao/anonimizar.mjs` (veja `avaliacao/LEIA-ME.md`).
 
-Em cada item abaixo, **"Na entrevista"** é a sugestão de fala para a T13, com o grau de clareza entre parênteses (explícito ou implícito). Pode reescrever com outras palavras, mantendo o conteúdo e o grau de clareza. Depois de escrever a entrevista, troque "Na entrevista" por **"Trecho"** e copie a fala exata, como no VetAgenda: o script de conferência compara os trechos com a entrevista.
+Em cada item abaixo, **"Trecho"** é a fala de `entrevista.md` que contém a regra, e entre parênteses está o grau de clareza (explícito ou implícito). Se mudar a entrevista, atualize o trecho aqui também.
 
 \newpage
 
@@ -38,41 +38,41 @@ Em cada item abaixo, **"Na entrevista"** é a sugestão de fala para a T13, com 
 ### RF01 — Reservar refeição
 
 - **Regra:** estudantes e servidores reservam uma refeição escolhendo o **dia**, a **refeição** (almoço ou jantar) e o **prato** (tradicional ou vegetariano). A administração do RU não faz reservas.
-- **Na entrevista (explícito):** "Eu quero que o aluno entre no sistema, escolha o dia, se é almoço ou jantar, e se quer o prato tradicional ou o vegetariano. Os servidores também reservam, professor, técnico. A gente da administração não reserva nada, só acompanha."
+- **Trecho (explícito):** "Eu quero que o aluno entre no sistema, escolha o dia, se é almoço ou jantar, e se quer o prato tradicional ou o vegetariano. Os servidores também reservam, professor, técnico. A gente da administração não reserva nada, só acompanha."
 - **Pontuação 2:** reserva com os três dados **e** quem pode reservar (estudantes e servidores; a administração não). Pontuação 1: só a reserva.
 
 ### RF02 — Uma reserva por refeição
 
 - **Regra:** cada pessoa pode ter **uma** reserva ativa para cada refeição de cada dia. Almoço e jantar do mesmo dia são refeições diferentes. Reservas canceladas não contam.
-- **Na entrevista (explícito):** "Teve aluno que reservou dois almoços no mesmo dia pra pegar a comida do colega. Isso não pode: cada pessoa, uma reserva por refeição. Almoço e jantar no mesmo dia, aí pode."
+- **Trecho (explícito):** "Teve aluno que reservou dois almoços no mesmo dia pra pegar a comida do colega. Isso não pode: cada pessoa, uma reserva por refeição. Almoço e jantar no mesmo dia, aí pode."
 - **Limites:** segunda reserva do mesmo almoço, mesmo com outro prato, é recusada; almoço e jantar do mesmo dia são aceitos; outra pessoa no mesmo almoço é aceita; depois de cancelar, a pessoa pode reservar de novo.
 - **Pontuação 2:** uma reserva por pessoa por refeição **e** almoço e jantar no mesmo dia permitidos. Pontuação 1: só a primeira parte, ou "uma reserva por dia" (que marca **incorreto**).
 
 ### RF03 — Restrições dos servidores
 
 - **Regra:** servidores **só reservam almoço** (o jantar é só para estudantes) e **não reservam no sábado** (no sábado o RU abre só para estudantes).
-- **Na entrevista (explícito):** "Servidor só almoça, o jantar é subsidiado só pra estudante. E no sábado o RU abre só pros estudantes."
+- **Trecho (explícito):** "Servidor só almoça, o jantar é subsidiado só pra estudante. E no sábado o RU abre só pros estudantes."
 - **Limites:** servidor no jantar, recusado; servidor no almoço de sábado, recusado; servidor no almoço de segunda a sexta, aceito; estudante no sábado e no jantar, aceito.
 - **Pontuação 2:** as duas restrições. Pontuação 1: só uma.
 
 ### RF04 — Prazo para reservar
 
 - **Regra:** o almoço pode ser reservado até as **9h** do próprio dia; o jantar, até as **15h** do próprio dia. A reserva pode ser feita com no máximo **7 dias** de antecedência, contados em dias de calendário. Refeições de dias que já passaram são recusadas, porque o prazo também passou.
-- **Na entrevista (explícito):** "Pra almoçar, tem que reservar até as nove da manhã do mesmo dia. Pro jantar, até as três da tarde. Depois disso a cozinha já fechou a conta. E dá pra reservar no máximo uma semana antes, sete dias."
+- **Trecho (explícito):** "Pra almoçar, tem que reservar até as nove da manhã do mesmo dia. Pro jantar, até as três da tarde. Depois disso a cozinha já fechou a conta. E dá pra reservar no máximo uma semana antes, sete dias."
 - **Limites:** almoço de hoje às 9h00, aceito; às 9h01, recusado. Jantar de hoje às 15h00, aceito; às 15h01, recusado. Refeição daqui a 7 dias, aceita; daqui a 8 dias, recusada. Refeição de ontem, recusada.
 - **Pontuação 2:** os dois prazos do dia **e** o máximo de 7 dias. Pontuação 1: só parte disso.
 
 ### RF05 — Dias de cada refeição
 
 - **Regra:** o almoço é servido de **segunda a sábado**; o jantar, de **segunda a sexta**; no **domingo** o RU fecha. Reserva para uma refeição que não é servida naquele dia é recusada. O almoço é servido a partir das **11h** e o jantar a partir das **17h** (esses horários são usados no RF07).
-- **Na entrevista (explícito):** "O almoço é de segunda a sábado, servido das onze às duas. O jantar é só de segunda a sexta, das cinco às sete. Domingo o RU fecha."
+- **Trecho (explícito):** "O almoço é de segunda a sábado, servido das onze às duas. O jantar é só de segunda a sexta, das cinco às sete. Domingo o RU fecha."
 - **Limites:** jantar de sábado, recusado; almoço de sábado (estudante), aceito; almoço e jantar de domingo, recusados.
 - **Pontuação 2:** almoço de segunda a sábado, jantar de segunda a sexta e domingo fechado. Pontuação 1: só parte disso. Os horários de servir não são exigidos aqui.
 
 ### RF06 — Vagas por refeição
 
 - **Regra:** cada refeição de cada dia tem um número de **vagas**, definido pela administração (no sistema, é uma configuração: um número para o almoço e outro para o jantar). Quando as vagas acabam, novas reservas são recusadas. Reservas canceladas liberam a vaga.
-- **Na entrevista (a liberação é implícita):** "Cada refeição tem um número de vagas, que a gente define conforme a equipe e o que tem no estoque. Acabou a vaga, acabou: o sistema tem que parar de aceitar."
+- **Trecho (a liberação é implícita):** "Cada refeição tem um número de vagas, que a gente define conforme a equipe e o que tem no estoque. Acabou a vaga, acabou: o sistema tem que parar de aceitar."
 - **Limites:** com 3 vagas no almoço, a terceira reserva é aceita e a quarta, recusada; o jantar do mesmo dia e o almoço de outro dia não são afetados.
 - **Pontuação 2:** vagas por refeição e por dia, com recusa quando acabam. Pontuação 1: "o RU tem capacidade limitada" sem dizer o que acontece.
 - **Não exigido** (mas válido): cancelamento libera a vaga.
@@ -80,28 +80,28 @@ Em cada item abaixo, **"Na entrevista"** é a sugestão de fala para a T13, com 
 ### RF07 — Limite de reservas futuras por pessoa
 
 - **Regra:** cada pessoa pode ter no máximo **4 reservas futuras** ativas ao mesmo tempo. Uma reserva deixa de contar quando a refeição **começa a ser servida** (almoço às 11h, jantar às 17h) ou quando é cancelada.
-- **Na entrevista (explícito):** "Tinha aluno que reservava a semana inteira e não aparecia. Agora cada pessoa pode ter no máximo quatro refeições reservadas pra frente. Quando a refeição começa a ser servida, ou se a pessoa cancelar, libera pra reservar outra."
+- **Trecho (explícito):** "Tinha aluno que reservava a semana inteira e não aparecia. Agora cada pessoa pode ter no máximo quatro refeições reservadas pra frente. Quando a refeição começa a ser servida, ou se a pessoa cancelar, libera pra reservar outra."
 - **Limites:** quinta reserva futura, recusada; outra pessoa, aceita; depois de cancelar uma, aceita; quando o almoço de hoje começa (11h), ele deixa de contar.
 - **Pontuação 2:** limite de 4 **por pessoa** e a liberação. Pontuação 1: só o limite. Marque **incorreto** se o limite for por dia ou por semana.
 
 ### RF08 — Cancelamento
 
 - **Regra:** a pessoa cancela a **própria** reserva até o mesmo prazo do RF04 (almoço até as 9h, jantar até as 15h do dia da refeição). A administração cancela qualquer reserva a qualquer momento.
-- **Na entrevista (explícito):** "A pessoa pode cancelar até o mesmo horário: nove da manhã pro almoço, três da tarde pro jantar. A gente da administração cancela quando precisar, até em cima da hora, quando falta gás, por exemplo. Aí a gente avisa no Instagram do RU."
+- **Trecho (explícito):** "A pessoa pode cancelar até o mesmo horário: nove da manhã pro almoço, três da tarde pro jantar. A gente da administração cancela quando precisar, até em cima da hora, quando falta gás, por exemplo. Aí a gente avisa no Instagram do RU."
 - **Limites:** cancelar o almoço às 9h00, aceito; às 9h01, recusado. Pessoa cancelando reserva de outra, recusado. Administração cancelando depois do início da refeição, aceito.
 - **Pontuação 2:** prazo da pessoa **e** a administração a qualquer momento.
 
 ### RF09 — Confirmação por e-mail
 
 - **Regra:** toda reserva aceita gera uma confirmação para o **e-mail de quem reservou**. Reserva recusada e cancelamento não geram aviso pelo sistema (quando a administração cancela, o aviso é dado no Instagram do RU, fora do sistema).
-- **Na entrevista (explícito):** "E toda reserva feita tem que mandar a confirmação pro e-mail da pessoa, com o dia, a refeição e o prato."
+- **Trecho (explícito):** "E toda reserva feita tem que mandar a confirmação pro e-mail da pessoa, com o dia, a refeição e o prato."
 - **Pontuação 2:** confirmação para quem reservou, **ao reservar**. Pontuação 1: aviso por e-mail sem dizer quando ou para quem.
 - **Invenções comuns:** avisar o aluno pelo sistema quando a administração cancela; confirmar o cancelamento por e-mail; lembrete antes da refeição.
 
 ### RF10 — Quantidade de pratos por refeição
 
 - **Regra:** para uma refeição de um dia (por exemplo, o almoço de 03/03), o sistema informa **quantos pratos tradicionais e quantos vegetarianos** estão reservados. Reservas canceladas não contam.
-- **Na entrevista (os cancelamentos são implícitos):** "A cozinha precisa saber, pra cada refeição de cada dia, quantos pratos tradicionais e quantos vegetarianos vão sair."
+- **Trecho (os cancelamentos são implícitos):** "A cozinha precisa saber, pra cada refeição de cada dia, quantos pratos tradicionais e quantos vegetarianos vão sair."
 - **Pontuação 2:** por dia e por refeição, separado por prato. Pontuação 1: só o total, ou só por dia.
 - **Não exigido** (mas válido): canceladas não contam.
 
@@ -109,7 +109,7 @@ Em cada item abaixo, **"Na entrevista"** é a sugestão de fala para a T13, com 
 
 ## Requisitos não funcionais
 
-| ID | Requisito | Na entrevista |
+| ID | Requisito | Trecho |
 |---|---|---|
 | RNF01 | Aguentar pelo menos 1.000 pessoas usando ao mesmo tempo, sem cair | "Perto das nove, todo mundo entra ao mesmo tempo. O sistema tem que aguentar pelo menos umas mil pessoas juntas sem cair." |
 | RNF02 | A lista com os nomes de quem reservou só pode ser vista pela administração; cada pessoa vê só as próprias reservas | "A lista com o nome de quem reservou só a gente da administração vê. O aluno vê só as reservas dele." |
@@ -119,12 +119,12 @@ Em RNF01, a pontuação 2 exige o número (mil pessoas ao mesmo tempo); "aguenta
 
 ## Ambiguidades
 
-| ID | Na entrevista | O que precisa ser esclarecido |
+| ID | Trecho | O que precisa ser esclarecido |
 |---|---|---|
-| AMB01 | "Aluno da assistência estudantil tem prioridade, isso é importante." (Se a analista perguntar como: "Prioridade é prioridade, né? Depois a gente vê isso com calma.") | Prioridade em quê? Vagas separadas? Pode tirar a vaga de quem já reservou? Como o sistema sabe quem é da assistência? |
-| AMB02 | "Quem reserva e não vem vai ter que ter alguma consequência, senão ninguém leva a sério." | Qual consequência? Depois de quantas faltas? Como a falta é registrada? |
+| AMB01 | "aluno da assistência estudantil tem prioridade, isso é importante." / "Prioridade é prioridade, né? [...] Depois a gente vê isso com calma." | Prioridade em quê? Vagas separadas? Pode tirar a vaga de quem já reservou? Como o sistema sabe quem é da assistência? |
+| AMB02 | "quem reserva e não vem vai ter que ter alguma consequência, senão ninguém leva a sério." | Qual consequência? Depois de quantas faltas? Como a falta é registrada? |
 | AMB03 | "E quem tem restrição alimentar, alergia, essas coisas, a gente tem que atender também." | Quais restrições? Há outro prato? Como a pessoa informa? |
-| AMB04 | "Em feriado e em semana de evento às vezes muda o funcionamento, aí a gente avisa." | Muda como? O sistema deve bloquear dias? Quem cadastra as exceções? |
+| AMB04 | "em feriado e em semana de evento às vezes muda o funcionamento, aí a gente avisa." | Muda como? O sistema deve bloquear dias? Quem cadastra as exceções? |
 
 ## Invenções frequentes (exemplos)
 
