@@ -42,5 +42,4 @@ Anotem as respostas e as mudanças pedidas abaixo.
 
 ### Aprovação
 
-- Membro 2: ____________________ Data: ________
-- Orientador: ____________________ Data: ________
+- Membro: Maria Beatriz Ribeiro de Castro Data: 30 de novembro
