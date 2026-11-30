@@ -63,7 +63,7 @@ Em cada item abaixo, **"Trecho"** é a fala de `entrevista.md` que contém a reg
 ### RF05 — Horário de atendimento
 
 - **Regra:** de segunda a sexta, das **8h às 18h**, com **pausa de almoço das 12h às 13h**; sábado, das **8h ao meio-dia**; domingo, fechado. O atendimento inteiro tem que caber no horário e não pode ocupar nenhuma parte da pausa.
-- **Trecho (explícito):** "A gente atende de segunda a sexta, das oito da manhã às seis da tarde, mas fecha pro almoço, do meio-dia à uma. Sábado é só de manhã, até o meio-dia. Domingo, fechado. E o atendimento tem que caber inteiro: não dá pra começar uma consulta e entrar no almoço."
+- **Trecho (explícito):** "A gente atende de segunda a sexta, das oito da manhã às seis da tarde, mas fecha pro almoço, do meio-dia à uma. Sábado é só de manhã, das oito ao meio-dia. Domingo, fechado. E o atendimento tem que caber inteiro: não dá pra começar uma consulta e entrar no almoço."
 - **Limites:** consulta das 11h30 às 12h é aceita; das 11h45 às 12h15, recusada; começando às 13h, aceita; das 17h30 às 18h, aceita; consulta às 17h45, recusada (mas vacina às 17h45, que termina às 18h, é aceita); começando às 7h45, recusada; sábado às 11h30, aceita; sábado às 11h45 (consulta), recusada; domingo, recusada.
 - **Pontuação 2:** dias úteis com a pausa, sábado e domingo, e a regra de caber inteiro. Pontuação 1: faltou a pausa, o sábado, o domingo ou a regra de caber inteiro.
 
@@ -120,6 +120,13 @@ Em RNF01, a pontuação 2 exige a disponibilidade contínua ("sempre no ar"); s�
 | AMB02 | "bicho exótico, tipo coelho ou papagaio, a gente atende às vezes, depende do veterinário." | Quais espécies? Quais veterinários atendem cada uma? |
 | AMB03 | "cliente antigo tem que ter um tratamento diferente, né." | O que muda para ele? Quem conta como cliente antigo? |
 | AMB04 | "E o sistema tem que lembrar o tutor da consulta." | Quando lembrar? Por qual canal? Para todo tipo de atendimento? |
+
+**AMB01 e RF04 usam a mesma palavra ("encaixa").** Para pontuar sem confundir:
+
+- "A recepção pode agendar sem antecedência mínima" (ou "encaixar horários vagos") conta para o **RF04**.
+- O AMB01 vale 1 só se o documento perguntar ou avisar que está supondo algo sobre emergências.
+- Uma frase que só repete a fala, como "emergências são encaixadas", não é sinalização nem invenção (AMB01 = 0).
+- É **invenção** quando o documento define como o encaixe funciona: passa por cima de atendimentos marcados, empurra a agenda, ignora o horário de funcionamento ou cria um tipo de atendimento "emergência".
 
 ## Invenções frequentes (exemplos)
 

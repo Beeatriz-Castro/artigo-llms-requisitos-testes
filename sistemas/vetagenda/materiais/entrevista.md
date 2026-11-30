@@ -20,7 +20,7 @@
 
 **Ana:** E o horário de funcionamento da clínica?
 
-**Luiza:** A gente atende de segunda a sexta, das oito da manhã às seis da tarde, mas fecha pro almoço, do meio-dia à uma. Sábado é só de manhã, até o meio-dia. Domingo, fechado. E o atendimento tem que caber inteiro: não dá pra começar uma consulta e entrar no almoço.
+**Luiza:** A gente atende de segunda a sexta, das oito da manhã às seis da tarde, mas fecha pro almoço, do meio-dia à uma. Sábado é só de manhã, das oito ao meio-dia. Domingo, fechado. E o atendimento tem que caber inteiro: não dá pra começar uma consulta e entrar no almoço.
 
 **Ana:** Tem alguma regra de antecedência para marcar?
 
