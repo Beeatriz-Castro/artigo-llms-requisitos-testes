@@ -1,0 +1,10 @@
+[
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "mutador": "ArrayDeclaration",
+    "linha": 61,
+    "coluna": 42,
+    "substituicao": "[\"Stryker was here\"]",
+    "motivo": "Um item extra que não é reserva nunca passa pelos filtros de status, id ou máquina (o campo status dele é undefined); nenhuma operação observável muda."
+  }
+]
