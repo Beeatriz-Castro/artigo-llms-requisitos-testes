@@ -36,7 +36,7 @@
 
 **Ana:** Existe algum limite de quantas reservas cada pessoa pode ter?
 
-**Helena:** Tem gente que reserva o semestre inteiro de uma vez e depois não usa. Então cada pessoa pode ter no máximo três reservas marcadas para a frente ao mesmo tempo. Quando uma já passou ou foi cancelada, libera para fazer outra.
+**Helena:** Tem gente que reserva o semestre inteiro de uma vez e depois não usa. Então cada pessoa pode ter no máximo três reservas marcadas para a frente ao mesmo tempo. Quando uma já começou ou foi cancelada, libera para fazer outra.
 
 **Ana:** E sobre cancelamento?
 
