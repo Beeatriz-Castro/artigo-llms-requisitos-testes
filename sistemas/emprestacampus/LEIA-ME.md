@@ -15,8 +15,16 @@ Use `../reservalab/` como modelo em tudo.
 
 ```
 cp -r ../reservalab/interface ../reservalab/referencia .
-rm -rf referencia/testes-gerados/P00-exemplo
+rm -rf referencia/testes-gerados/P00-exemplo referencia/node_modules
+rm -f referencia/mutantes-triviais.json
 echo "[]" > referencia/mutantes-equivalentes.json
 ```
 
-Depois troque `src/tipos.ts`, `src/sistema-reservas.ts` (renomeie para o seu sistema), os testes e o `"name"` nos dois `package.json`. Se renomear o arquivo da classe, ajuste também o `"mutate"` em `referencia/stryker.config.json`.
+Depois:
+
+1. Troque `src/tipos.ts`, `src/sistema-reservas.ts` (renomeie para o seu sistema), os testes e o `"name"` nos dois `package.json`. Se renomear o arquivo da classe, ajuste também o `"mutate"` em `referencia/stryker.config.json`.
+2. Marque o código com `// RFxx: ...`, `// Fora da entrevista: ...` e `// Geral: ...` (veja o README) e confira com `npm run mapa`.
+3. Reescreva `referencia/testes-base/` para o seu sistema: cada operação uma vez, com dados válidos, conferindo só que deu certo.
+4. Quando a suíte de referência chegar a 100%, rode `npm run triviais` e depois `npm run referencia` de novo. Todo RF precisa ter mutante não trivial.
+
+O `../vetagenda/` também serve de exemplo: ele já foi feito assim.

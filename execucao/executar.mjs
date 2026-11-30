@@ -8,10 +8,9 @@
 // (modelo, versão, data, sistema, caminho, repetição, parâmetros, tokens, tempo).
 // Rodadas já completas são puladas; se a execução parar no meio, é só rodar de novo.
 // Veja execucao/LEIA-ME.md.
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { agoraISO, estadoDoRepositorio, extrairCodigo, sha256 } from "./comum.mjs";
 import { ErroPrompt, promptRequisitos, promptTestes, raiz, requisitosReferencia } from "./prompts.mjs";
 import { APIS_CONHECIDAS, ErroAPI, chamarLLM, parametrosEnviados } from "./provedores.mjs";
 
@@ -107,45 +106,6 @@ function carregarConfig(arquivo) {
     cfg.parametros ??= {};
   }
   return config;
-}
-
-// Data e hora locais com fuso, por exemplo 2026-12-01T14:03:22-03:00.
-function agoraISO(d = new Date()) {
-  const minutos = -d.getTimezoneOffset();
-  const dois = (n) => String(Math.floor(Math.abs(n))).padStart(2, "0");
-  const local = new Date(d.getTime() + minutos * 60000).toISOString().slice(0, 19);
-  return `${local}${minutos >= 0 ? "+" : "-"}${dois(minutos / 60)}:${dois(minutos % 60)}`;
-}
-
-const sha256 = (texto) => crypto.createHash("sha256").update(texto, "utf8").digest("hex");
-
-function git(...args) {
-  try {
-    return execFileSync("git", args, { cwd: raiz, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Tira o arquivo de testes da resposta. Regra fixa (registrada em meta.json):
- * - um bloco ```...```: usa o bloco;
- * - vários blocos: usa o maior e avisa para conferir;
- * - bloco sem fechamento (resposta cortada): remove só as linhas de ```;
- * - sem blocos: usa a resposta inteira.
- */
-export function extrairCodigo(texto) {
-  const blocos = [...texto.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1]);
-  if (blocos.length === 1) return { codigo: blocos[0].trimEnd() + "\n", descricao: "bloco de código" };
-  if (blocos.length > 1) {
-    const maior = blocos.reduce((a, b) => (b.length > a.length ? b : a));
-    return { codigo: maior.trimEnd() + "\n", descricao: `maior de ${blocos.length} blocos de código (conferir)` };
-  }
-  if (texto.includes("```")) {
-    const codigo = texto.split(/\r?\n/).filter((l) => !/^\s*```/.test(l)).join("\n").trim();
-    return { codigo: codigo + "\n", descricao: "bloco sem fechamento: marcas ``` removidas (conferir)" };
-  }
-  return { codigo: texto.trim() + "\n", descricao: "resposta inteira (sem bloco de código)" };
 }
 
 function estadoDaRodada(rodada) {
@@ -343,11 +303,7 @@ async function principal() {
             pasta: path.join(raiz, "saidas", llm, sistema, `${caminho}-r${rep}`),
           });
 
-  const contexto = {
-    refazer: op.refazer,
-    commit: git("rev-parse", "HEAD"),
-    alteracoesSemCommit: Boolean(git("status", "--porcelain", "--", "prompts", "execucao/config.json")),
-  };
+  const contexto = { refazer: op.refazer, ...estadoDoRepositorio() };
 
   // Plano por LLM.
   console.log(`Sistemas: ${op.sistemas.join(", ")} · caminhos: ${op.caminhos.join(", ")} · repetições: ${op.reps.join(", ")}\n`);

@@ -5,7 +5,14 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
-    "types": ["jest"]
+    "types": [
+      "jest"
+    ]
   },
-  "include": ["src", "testes-referencia", "testes-avaliacao"]
+  "include": [
+    "src",
+    "testes-referencia",
+    "testes-avaliacao",
+    "testes-base"
+  ]
 }

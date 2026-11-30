@@ -19,6 +19,7 @@
 
 2. **Para o grupo decidir: validações que a cliente não pediu.** O código recusa usuário, laboratório ou reserva inexistente, fim antes do início e cancelamento de reserva já cancelada. Nada disso está na entrevista nem nos requisitos de referência, mas esses trechos geram **20 dos 193 mutantes** (cerca de 10%), que só são mortos se a LLM inventar esses casos por conta própria.
    **Sugestão:** na T27, marcar essas linhas como "fora do escopo", para não entrarem na cobertura de requisitos, e reportar no artigo dois escores de mutação: o geral e o só das regras da entrevista.
+   **Feito na T27:** as linhas estão marcadas com `// Fora da entrevista` (20 dos 196 mutantes, depois da reorganização do código), e a avaliação calcula os dois escores.
 
 3. **Observação: aluno comum.** A entrevista diz que aluno comum não reserva, mas o sistema não tem perfil de aluno. O gabarito já trata isso: conta para a nota do RF01 e não gera teste. Nada a mudar.
 
@@ -42,4 +43,5 @@ Anotem as respostas e as mudanças pedidas abaixo.
 
 ### Aprovação
 
-- Membro: Maria Beatriz Ribeiro de Castro Data: 30 de novembro
+- Membro 2: ____________________ Data: ________
+- Orientador: ____________________ Data: ________

@@ -1,5 +1,7 @@
 // IMPLEMENTAÇÃO DE REFERÊNCIA do ReservaLab — NÃO entregar aos participantes.
-// Cada regra está marcada com o requisito do gabarito (RF01–RF10).
+// Cada regra está marcada com o requisito do gabarito (RF01–RF10). As marcações ligam cada
+// mutante ao seu requisito: "// RFxx", "// Fora da entrevista" (validação que a cliente não
+// pediu) e "// Geral" (código usado por vários requisitos). Revise com: npm run mapa
 
 import { Laboratorio, OpcoesSistema, Reserva, Resultado, Usuario } from "./tipos";
 
@@ -43,10 +45,12 @@ function falha<T>(erro: string): Resultado<T> {
   return { ok: false, erro };
 }
 
+// Geral: usado pelo RF02, RF03, RF04 e RF08.
 function horasEntre(de: Date, ate: Date): number {
   return (ate.getTime() - de.getTime()) / HORA_MS;
 }
 
+// Geral: usado pelo RF05 e pelo RF10.
 function mesmoDia(a: Date, b: Date): boolean {
   return (
     a.getFullYear() === b.getFullYear() &&
@@ -55,6 +59,7 @@ function mesmoDia(a: Date, b: Date): boolean {
   );
 }
 
+// RF05: minutos desde a meia-noite, para comparar com o horário de funcionamento.
 function minutosDoDia(d: Date): number {
   return d.getHours() * 60 + d.getMinutes();
 }
@@ -90,6 +95,7 @@ export class SistemaReservas {
     inicio: Date,
     fim: Date,
   ): Resultado<Reserva> {
+    // Fora da entrevista: usuário e laboratório precisam existir.
     const usuario = this.usuarios.get(usuarioId);
     if (!usuario) return falha(MENSAGENS.usuarioInexistente);
     const laboratorio = this.laboratorios.get(laboratorioId);
@@ -97,17 +103,18 @@ export class SistemaReservas {
 
     // RF01: professores e monitores reservam; a coordenação não.
     if (usuario.perfil === "COORDENACAO") return falha(MENSAGENS.coordenacaoNaoReserva);
+
+    // Fora da entrevista: o fim precisa ser depois do início.
     if (fim.getTime() <= inicio.getTime()) return falha(MENSAGENS.intervaloInvalido);
 
+    // RF03: monitor só em laboratório de informática e por no máximo 2 horas.
     const duracaoH = horasEntre(inicio, fim);
-    if (usuario.perfil === "MONITOR") {
-      // RF03: monitor só em laboratório de informática e por no máximo 2 horas.
-      if (laboratorio.tipo !== "INFORMATICA") return falha(MENSAGENS.monitorSoInformatica);
-      if (duracaoH > DURACAO_MAXIMA_MONITOR_H) return falha(MENSAGENS.monitorDuracao);
-    } else if (duracaoH > DURACAO_MAXIMA_PROFESSOR_H) {
-      // RF02: no máximo 4 horas por reserva.
-      return falha(MENSAGENS.professorDuracao);
-    }
+    const ehMonitor = usuario.perfil === "MONITOR";
+    if (ehMonitor && laboratorio.tipo !== "INFORMATICA") return falha(MENSAGENS.monitorSoInformatica);
+    if (ehMonitor && duracaoH > DURACAO_MAXIMA_MONITOR_H) return falha(MENSAGENS.monitorDuracao);
+
+    // RF02: no máximo 4 horas por reserva (o monitor já parou acima, com 2 horas).
+    if (duracaoH > DURACAO_MAXIMA_PROFESSOR_H) return falha(MENSAGENS.professorDuracao);
 
     // RF04: pelo menos 24 horas e no máximo 30 dias de antecedência.
     const agora = this.opcoes.relogio.agora();
@@ -137,6 +144,7 @@ export class SistemaReservas {
     ).length;
     if (futurasAtivas >= LIMITE_RESERVAS_FUTURAS) return falha(MENSAGENS.limiteReservas);
 
+    // RF01: registra a reserva, ativa.
     const reserva: Reserva = {
       id: `R${this.proximoId++}`,
       laboratorioId,
@@ -150,9 +158,12 @@ export class SistemaReservas {
   }
 
   cancelarReserva(usuarioId: string, reservaId: string): Resultado<Reserva> {
+    // Geral: localiza o usuário e a reserva.
     const usuario = this.usuarios.get(usuarioId);
-    if (!usuario) return falha(MENSAGENS.usuarioInexistente);
     const reserva = this.reservas.find((r) => r.id === reservaId);
+
+    // Fora da entrevista: usuário e reserva precisam existir; não se cancela duas vezes.
+    if (!usuario) return falha(MENSAGENS.usuarioInexistente);
     if (!reserva) return falha(MENSAGENS.reservaInexistente);
     if (reserva.status === "CANCELADA") return falha(MENSAGENS.jaCancelada);
 
@@ -164,14 +175,18 @@ export class SistemaReservas {
     }
 
     reserva.status = "CANCELADA";
+    this.avisarTecnico(reserva);
+    return { ok: true, valor: copia(reserva) };
+  }
 
-    // RF09: avisar o técnico do laboratório.
+  // RF09: toda reserva cancelada gera um aviso para o técnico do laboratório.
+  // (Fica num método próprio para que o Stryker consiga gerar o mutante que apaga o aviso.)
+  private avisarTecnico(reserva: Reserva): void {
     const laboratorio = this.laboratorios.get(reserva.laboratorioId) as Laboratorio;
     this.opcoes.notificador.notificar(
       laboratorio.emailTecnico,
       MENSAGENS.avisoCancelamento(reserva.id, laboratorio.nome),
     );
-    return { ok: true, valor: copia(reserva) };
   }
 
   // RF10: reservas ativas de um laboratório em um dia, em ordem de horário.

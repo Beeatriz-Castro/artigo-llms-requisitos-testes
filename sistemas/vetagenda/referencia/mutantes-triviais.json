@@ -1,0 +1,690 @@
+[
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 64,
+    "coluna": 10,
+    "substituicao": "(ate.getTime() - de.getTime()) * HORA_MS"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 64,
+    "coluna": 11,
+    "substituicao": "ate.getTime() + de.getTime()"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "BlockStatement",
+    "linha": 73,
+    "coluna": 46,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "ConditionalExpression",
+    "linha": 75,
+    "coluna": 5,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 75,
+    "coluna": 5,
+    "substituicao": "a.getFullYear() !== b.getFullYear()"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 76,
+    "coluna": 5,
+    "substituicao": "a.getMonth() !== b.getMonth()"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 77,
+    "coluna": 5,
+    "substituicao": "a.getDate() !== b.getDate()"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ArithmeticOperator",
+    "linha": 83,
+    "coluna": 10,
+    "substituicao": "d.getHours() / 60"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "BlockStatement",
+    "linha": 88,
+    "coluna": 75,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 90,
+    "coluna": 7,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 90,
+    "coluna": 7,
+    "substituicao": "diaDaSemana !== DOMINGO"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 94,
+    "coluna": 7,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 94,
+    "coluna": 7,
+    "substituicao": "comeca >= ABERTURA_MIN"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 94,
+    "coluna": 32,
+    "substituicao": "termina <= fechamento"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "BooleanLiteral",
+    "linha": 95,
+    "coluna": 10,
+    "substituicao": "comeca < ALMOCO_FIM_MIN && termina > ALMOCO_INICIO_MIN"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 95,
+    "coluna": 12,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "LogicalOperator",
+    "linha": 95,
+    "coluna": 12,
+    "substituicao": "comeca < ALMOCO_FIM_MIN || termina > ALMOCO_INICIO_MIN"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 95,
+    "coluna": 39,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 95,
+    "coluna": 39,
+    "substituicao": "termina <= ALMOCO_INICIO_MIN"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 98,
+    "coluna": 55,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ObjectLiteral",
+    "linha": 99,
+    "coluna": 10,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 110,
+    "coluna": 49,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 109,
+    "coluna": 55,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 110,
+    "coluna": 56,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 111,
+    "coluna": 57,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 111,
+    "coluna": 64,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 112,
+    "coluna": 54,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 112,
+    "coluna": 47,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 121,
+    "coluna": 29,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 124,
+    "coluna": 9,
+    "substituicao": "usuario"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 124,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 126,
+    "coluna": 9,
+    "substituicao": "animal"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 126,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 128,
+    "coluna": 9,
+    "substituicao": "veterinario"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 128,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "ConditionalExpression",
+    "linha": 134,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "ConditionalExpression",
+    "linha": 134,
+    "coluna": 20,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "LogicalOperator",
+    "linha": 134,
+    "coluna": 9,
+    "substituicao": "ehTutor || animal.tutorId !== usuarioId"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "EqualityOperator",
+    "linha": 134,
+    "coluna": 20,
+    "substituicao": "animal.tutorId === usuarioId"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 150,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 150,
+    "coluna": 9,
+    "substituicao": "antecedenciaH >= 0"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 151,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "LogicalOperator",
+    "linha": 151,
+    "coluna": 9,
+    "substituicao": "ehTutor || antecedenciaH < ANTECEDENCIA_MINIMA_TUTOR_H"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 151,
+    "coluna": 20,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 151,
+    "coluna": 20,
+    "substituicao": "antecedenciaH >= ANTECEDENCIA_MINIMA_TUTOR_H"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 154,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 154,
+    "coluna": 9,
+    "substituicao": "antecedenciaH <= ANTECEDENCIA_MAXIMA_H"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "BooleanLiteral",
+    "linha": 157,
+    "coluna": 9,
+    "substituicao": "dentroDoFuncionamento(inicio, duracaoMin)"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 157,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF06",
+    "mutador": "ConditionalExpression",
+    "linha": 165,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF06",
+    "mutador": "MethodExpression",
+    "linha": 165,
+    "coluna": 9,
+    "substituicao": "this.atendimentos.every(a => sobrepoe(a) && a.veterinarioId === veterinarioId)"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF06",
+    "mutador": "ConditionalExpression",
+    "linha": 168,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF06",
+    "mutador": "MethodExpression",
+    "linha": 168,
+    "coluna": 9,
+    "substituicao": "this.atendimentos.every(a => sobrepoe(a) && a.animalId === animalId)"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF07",
+    "mutador": "ConditionalExpression",
+    "linha": 179,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF07",
+    "mutador": "EqualityOperator",
+    "linha": 179,
+    "coluna": 9,
+    "substituicao": "futurosDoAnimal < LIMITE_ATENDIMENTOS_FUTUROS"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 184,
+    "coluna": 38,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "StringLiteral",
+    "linha": 191,
+    "coluna": 15,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 194,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF01",
+    "mutador": "BooleanLiteral",
+    "linha": 194,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 200,
+    "coluna": 48,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 197,
+    "coluna": 89,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ConditionalExpression",
+    "linha": 200,
+    "coluna": 55,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "EqualityOperator",
+    "linha": 200,
+    "coluna": 55,
+    "substituicao": "a.id !== atendimentoId"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 203,
+    "coluna": 9,
+    "substituicao": "usuario"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 203,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 204,
+    "coluna": 9,
+    "substituicao": "atendimento"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 204,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 205,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "FORA",
+    "mutador": "EqualityOperator",
+    "linha": 205,
+    "coluna": 9,
+    "substituicao": "atendimento.status !== \"CANCELADO\""
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF08",
+    "mutador": "ConditionalExpression",
+    "linha": 214,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF08",
+    "mutador": "EqualityOperator",
+    "linha": 214,
+    "coluna": 11,
+    "substituicao": "animal.tutorId === usuarioId"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF08",
+    "mutador": "ConditionalExpression",
+    "linha": 216,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF08",
+    "mutador": "EqualityOperator",
+    "linha": 216,
+    "coluna": 11,
+    "substituicao": "antecedenciaH >= ANTECEDENCIA_CANCELAMENTO_H"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF08",
+    "mutador": "BooleanLiteral",
+    "linha": 231,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF08",
+    "mutador": "ObjectLiteral",
+    "linha": 231,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "BlockStatement",
+    "linha": 235,
+    "coluna": 66,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "ArrowFunction",
+    "linha": 238,
+    "coluna": 9,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "ConditionalExpression",
+    "linha": 239,
+    "coluna": 11,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 239,
+    "coluna": 11,
+    "substituicao": "a.status !== \"AGENDADO\""
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "StringLiteral",
+    "linha": 239,
+    "coluna": 24,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 239,
+    "coluna": 38,
+    "substituicao": "a.veterinarioId !== veterinarioId"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 18,
+    "coluna": 17,
+    "substituicao": "60 / MINUTO_MS"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 17,
+    "coluna": 19,
+    "substituicao": "60 / 1000"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF04",
+    "mutador": "ArithmeticOperator",
+    "linha": 21,
+    "coluna": 31,
+    "substituicao": "60 / 24"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ArithmeticOperator",
+    "linha": 25,
+    "coluna": 31,
+    "substituicao": "18 / 60"
+  },
+  {
+    "arquivo": "src/sistema-vetagenda.ts",
+    "requisito": "RF05",
+    "mutador": "ArithmeticOperator",
+    "linha": 27,
+    "coluna": 27,
+    "substituicao": "12 / 60"
+  }
+]

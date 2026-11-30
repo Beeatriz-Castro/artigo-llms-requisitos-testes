@@ -1,0 +1,474 @@
+[
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ArithmeticOperator",
+    "linha": 41,
+    "coluna": 10,
+    "substituicao": "(ate.getTime() - de.getTime()) * HORA_MS"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ArithmeticOperator",
+    "linha": 41,
+    "coluna": 11,
+    "substituicao": "ate.getTime() + de.getTime()"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "BlockStatement",
+    "linha": 45,
+    "coluna": 46,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 47,
+    "coluna": 5,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 47,
+    "coluna": 5,
+    "substituicao": "a.getFullYear() !== b.getFullYear()"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 48,
+    "coluna": 5,
+    "substituicao": "a.getMonth() !== b.getMonth()"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 49,
+    "coluna": 5,
+    "substituicao": "a.getDate() !== b.getDate()"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ArithmeticOperator",
+    "linha": 55,
+    "coluna": 10,
+    "substituicao": "d.getHours() / 60"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 58,
+    "coluna": 43,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ObjectLiteral",
+    "linha": 59,
+    "coluna": 10,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 68,
+    "coluna": 55,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 69,
+    "coluna": 49,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 69,
+    "coluna": 56,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 70,
+    "coluna": 49,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 70,
+    "coluna": 56,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 73,
+    "coluna": 91,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 75,
+    "coluna": 9,
+    "substituicao": "this.usuarios.has(usuarioId)"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 75,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 76,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 76,
+    "coluna": 9,
+    "substituicao": "this.maquinas.has(maquinaId)"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ConditionalExpression",
+    "linha": 83,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "EqualityOperator",
+    "linha": 83,
+    "coluna": 9,
+    "substituicao": "antecedenciaH >= 0"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ConditionalExpression",
+    "linha": 84,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "EqualityOperator",
+    "linha": 84,
+    "coluna": 9,
+    "substituicao": "antecedenciaH <= ANTECEDENCIA_MAXIMA_H"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ConditionalExpression",
+    "linha": 88,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "EqualityOperator",
+    "linha": 88,
+    "coluna": 9,
+    "substituicao": "comeca >= ABERTURA_MIN"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "EqualityOperator",
+    "linha": 88,
+    "coluna": 34,
+    "substituicao": "comeca + DURACAO_LAVAGEM_MIN <= FECHAMENTO_MIN"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF01",
+    "mutador": "MethodExpression",
+    "linha": 93,
+    "coluna": 21,
+    "substituicao": "this.reservas.every(r => r.status === \"ATIVA\" && r.maquinaId === maquinaId && inicio.getTime() < r.fim.getTime() && r.inicio.getTime() < fim.getTime())"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF01",
+    "mutador": "ConditionalExpression",
+    "linha": 100,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 102,
+    "coluna": 30,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF01",
+    "mutador": "StringLiteral",
+    "linha": 108,
+    "coluna": 15,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF01",
+    "mutador": "BooleanLiteral",
+    "linha": 111,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 111,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 114,
+    "coluna": 77,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 117,
+    "coluna": 40,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ConditionalExpression",
+    "linha": 117,
+    "coluna": 47,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 120,
+    "coluna": 9,
+    "substituicao": "usuario"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "EqualityOperator",
+    "linha": 117,
+    "coluna": 47,
+    "substituicao": "r.id !== reservaId"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 120,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 121,
+    "coluna": 9,
+    "substituicao": "reserva"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 121,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 122,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "FORA",
+    "mutador": "EqualityOperator",
+    "linha": 122,
+    "coluna": 9,
+    "substituicao": "reserva.status !== \"CANCELADA\""
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF03",
+    "mutador": "ConditionalExpression",
+    "linha": 128,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF03",
+    "mutador": "EqualityOperator",
+    "linha": 128,
+    "coluna": 11,
+    "substituicao": "reserva.usuarioId === usuarioId"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF03",
+    "mutador": "ConditionalExpression",
+    "linha": 129,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF03",
+    "mutador": "EqualityOperator",
+    "linha": 129,
+    "coluna": 11,
+    "substituicao": "this.opcoes.relogio.agora().getTime() < reserva.inicio.getTime()"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF03",
+    "mutador": "ObjectLiteral",
+    "linha": 145,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF03",
+    "mutador": "BooleanLiteral",
+    "linha": 145,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "BlockStatement",
+    "linha": 149,
+    "coluna": 60,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "ArrowFunction",
+    "linha": 151,
+    "coluna": 15,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 151,
+    "coluna": 22,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 151,
+    "coluna": 22,
+    "substituicao": "r.status !== \"ATIVA\""
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "StringLiteral",
+    "linha": 151,
+    "coluna": 35,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 151,
+    "coluna": 46,
+    "substituicao": "r.maquinaId !== maquinaId"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 9,
+    "coluna": 19,
+    "substituicao": "60 / 1000"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 10,
+    "coluna": 17,
+    "substituicao": "60 / MINUTO_MS"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ArithmeticOperator",
+    "linha": 12,
+    "coluna": 31,
+    "substituicao": "7 / 24"
+  },
+  {
+    "arquivo": "src/sistema-lavanderia.ts",
+    "requisito": "RF02",
+    "mutador": "ArithmeticOperator",
+    "linha": 14,
+    "coluna": 24,
+    "substituicao": "22 / 60"
+  }
+]

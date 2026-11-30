@@ -1,7 +1,8 @@
 // IMPLEMENTAÇÃO DE REFERÊNCIA do VetAgenda — NÃO entregar aos participantes.
 // Cada regra está marcada com o requisito do gabarito (RF01–RF10).
-// As verificações marcadas "Fora da entrevista" (ids inexistentes, cancelar duas vezes)
-// só evitam erros de execução; a cliente não falou delas.
+// As marcações ligam cada mutante ao seu requisito: "// RFxx", "// Fora da entrevista"
+// (validação que a cliente não pediu: ids inexistentes, cancelar duas vezes) e "// Geral"
+// (código usado por vários requisitos). Revise com: npm run mapa
 
 import {
   Animal,
@@ -58,14 +59,17 @@ function falha<T>(erro: string): Resultado<T> {
   return { ok: false, erro };
 }
 
+// Geral: usado pelo RF04 e pelo RF08.
 function horasEntre(de: Date, ate: Date): number {
   return (ate.getTime() - de.getTime()) / HORA_MS;
 }
 
+// RF02: o fim é o início mais a duração do tipo de atendimento.
 function somarMinutos(data: Date, minutos: number): Date {
   return new Date(data.getTime() + minutos * MINUTO_MS);
 }
 
+// RF10: atendimentos do mesmo dia da agenda consultada.
 function mesmoDia(a: Date, b: Date): boolean {
   return (
     a.getFullYear() === b.getFullYear() &&
@@ -74,6 +78,7 @@ function mesmoDia(a: Date, b: Date): boolean {
   );
 }
 
+// RF05: minutos desde a meia-noite, para comparar com o horário de funcionamento.
 function minutosDoDia(d: Date): number {
   return d.getHours() * 60 + d.getMinutes();
 }
@@ -122,8 +127,10 @@ export class SistemaVetAgenda {
     const veterinario = this.veterinarios.get(veterinarioId);
     if (!veterinario) return falha(MENSAGENS.veterinarioInexistente);
 
-    // RF01: o tutor só agenda para os próprios animais; a recepção agenda para qualquer um.
+    // Geral: perfil de quem agenda (usado pelo RF01 e pelo RF04).
     const ehTutor = usuario.perfil === "TUTOR";
+
+    // RF01: o tutor só agenda para os próprios animais; a recepção agenda para qualquer um.
     if (ehTutor && animal.tutorId !== usuarioId) return falha(MENSAGENS.animalDeOutroTutor);
 
     // RF02: a duração vem do tipo de atendimento; ninguém escolhe o fim.
@@ -173,6 +180,7 @@ export class SistemaVetAgenda {
       return falha(MENSAGENS.limiteAtendimentos);
     }
 
+    // RF01: registra o atendimento agendado.
     const atendimento: Atendimento = {
       id: `A${this.proximoId++}`,
       animalId,
@@ -187,13 +195,16 @@ export class SistemaVetAgenda {
   }
 
   cancelarAtendimento(usuarioId: string, atendimentoId: string): Resultado<Atendimento> {
-    // Fora da entrevista: usuário e atendimento precisam existir; não se cancela duas vezes.
+    // Geral: localiza o usuário e o atendimento.
     const usuario = this.usuarios.get(usuarioId);
-    if (!usuario) return falha(MENSAGENS.usuarioInexistente);
     const atendimento = this.atendimentos.find((a) => a.id === atendimentoId);
+
+    // Fora da entrevista: usuário e atendimento precisam existir; não se cancela duas vezes.
+    if (!usuario) return falha(MENSAGENS.usuarioInexistente);
     if (!atendimento) return falha(MENSAGENS.atendimentoInexistente);
     if (atendimento.status === "CANCELADO") return falha(MENSAGENS.jaCancelado);
 
+    // Geral: animal e perfil de quem cancela (usados pelo RF08 e pelo RF09).
     const animal = this.animais.get(atendimento.animalId) as Animal;
     const ehRecepcao = usuario.perfil === "RECEPCAO";
 
@@ -215,6 +226,8 @@ export class SistemaVetAgenda {
         MENSAGENS.avisoCancelamento(animal.nome, atendimento.inicio),
       );
     }
+
+    // RF08: devolve o atendimento cancelado.
     return { ok: true, valor: copia(atendimento) };
   }
 

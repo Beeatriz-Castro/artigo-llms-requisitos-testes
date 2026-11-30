@@ -1,0 +1,38 @@
+{
+  "llm": "deepseek",
+  "fornecedor": "DeepSeek",
+  "modo": "manual",
+  "site": "chat.deepseek.com",
+  "modelo": "DeepSeek-V4.1-Flash-1017",
+  "versao": "DeepSeek-V4.1-Flash-1017",
+  "sistema": "piloto",
+  "caminho": "A",
+  "repeticao": 1,
+  "data": "2026-11-30T14:00:55-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "bde97f6a97c252ebc50bde06a7b218b07b866ffa",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-11-30T14:00:55-03:00",
+      "registrado_em": "2026-11-30T14:11:48-03:00",
+      "modelo_tela": "DeepSeek-V4.1-Flash-1017",
+      "prompt_sha256": "2531e0587a7298dab6b38534db2754f1444e6bf7116583c83cd1decbb61d2ade",
+      "caracteres_prompt": 2472,
+      "caracteres_resposta": 6880
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-11-30T14:11:48-03:00",
+      "registrado_em": "2026-11-30T14:12:27-03:00",
+      "modelo_tela": "DeepSeek-V4.1-Flash-1017",
+      "prompt_sha256": "7f8bfaa7a05ba8b980a34c77c6b99e04dc500872da41d450b4331afa966655ee",
+      "caracteres_prompt": 11900,
+      "caracteres_resposta": 15008,
+      "extracao": "resposta inteira (sem bloco de código)"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

@@ -1,0 +1,21 @@
+{
+  "llm": "deepseek",
+  "fornecedor": "DeepSeek",
+  "modo": "manual",
+  "site": "chat.deepseek.com",
+  "modelo": null,
+  "versao": null,
+  "sistema": "piloto",
+  "caminho": "B",
+  "repeticao": 1,
+  "data": "2026-11-30T14:12:27-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "bde97f6a97c252ebc50bde06a7b218b07b866ffa",
+  "alteracoes_sem_commit": false,
+  "etapas": {},
+  "em_andamento": {
+    "etapa": "testes",
+    "preparado_em": "2026-11-30T14:12:27-03:00"
+  },
+  "completa": false
+}

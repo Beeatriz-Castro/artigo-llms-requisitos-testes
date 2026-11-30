@@ -151,4 +151,4 @@ Em RNF01, a pontuação 2 exige a disponibilidade contínua ("sempre no ar"); s�
 - **Dados dos testes:** tutores Carla (`tutor1`, dona de rex e mimi) e Diego (`tutor2`, dono de thor); recepção (`recepcao`); veterinários `CG1` e `CG2` (clínicos gerais), `DERM` e `ORTO` (especialistas).
 - **Data "atual" padrão nos testes:** segunda-feira, 01/03/2027, 8h (03/03/2027 é quarta; 06/03/2027, sábado; 07/03/2027, domingo; 60 dias depois é 30/04/2027, 8h).
 - **Suíte de referência:** 59 testes; 234 mutantes, 1 equivalente (anotado em `mutantes-equivalentes.json`), 100% em `npm run referencia`.
-- **Fora da entrevista:** cerca de 20 dos 234 mutantes estão em verificações que a cliente não mencionou (ids inexistentes e cancelar duas vezes). Tratar como no ReservaLab, quando o grupo decidir a T27.
+- **Fora da entrevista:** 19 dos 234 mutantes estão em verificações que a cliente não mencionou (ids inexistentes e cancelar duas vezes). Estão marcados como "fora da entrevista": entram só no escore de mutação geral, não na cobertura de requisitos (T27).

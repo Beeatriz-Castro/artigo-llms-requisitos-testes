@@ -1,0 +1,618 @@
+[
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 50,
+    "coluna": 10,
+    "substituicao": "(ate.getTime() - de.getTime()) * HORA_MS"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 50,
+    "coluna": 11,
+    "substituicao": "ate.getTime() + de.getTime()"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 54,
+    "coluna": 46,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ConditionalExpression",
+    "linha": 56,
+    "coluna": 5,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "EqualityOperator",
+    "linha": 56,
+    "coluna": 5,
+    "substituicao": "a.getFullYear() !== b.getFullYear()"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "EqualityOperator",
+    "linha": 57,
+    "coluna": 5,
+    "substituicao": "a.getMonth() !== b.getMonth()"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "BlockStatement",
+    "linha": 63,
+    "coluna": 40,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "EqualityOperator",
+    "linha": 58,
+    "coluna": 5,
+    "substituicao": "a.getDate() !== b.getDate()"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "ArithmeticOperator",
+    "linha": 64,
+    "coluna": 10,
+    "substituicao": "d.getHours() / 60"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "BooleanLiteral",
+    "linha": 70,
+    "coluna": 7,
+    "substituicao": "mesmoDia(inicio, fim)"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "BlockStatement",
+    "linha": 69,
+    "coluna": 66,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 70,
+    "coluna": 7,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 72,
+    "coluna": 7,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 72,
+    "coluna": 7,
+    "substituicao": "diaDaSemana !== 0"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 74,
+    "coluna": 10,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 74,
+    "coluna": 10,
+    "substituicao": "minutosDoDia(inicio) < ABERTURA_MIN"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 74,
+    "coluna": 50,
+    "substituicao": "minutosDoDia(fim) > fechamento"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 77,
+    "coluna": 43,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ObjectLiteral",
+    "linha": 78,
+    "coluna": 10,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 87,
+    "coluna": 55,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 88,
+    "coluna": 57,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 88,
+    "coluna": 64,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 89,
+    "coluna": 56,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 89,
+    "coluna": 49,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 97,
+    "coluna": 25,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 100,
+    "coluna": 9,
+    "substituicao": "usuario"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 100,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 102,
+    "coluna": 9,
+    "substituicao": "laboratorio"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 102,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF01",
+    "mutador": "ConditionalExpression",
+    "linha": 105,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF01",
+    "mutador": "EqualityOperator",
+    "linha": 105,
+    "coluna": 9,
+    "substituicao": "usuario.perfil !== \"COORDENACAO\""
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 108,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "EqualityOperator",
+    "linha": 108,
+    "coluna": 9,
+    "substituicao": "fim.getTime() > inicio.getTime()"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF03",
+    "mutador": "ConditionalExpression",
+    "linha": 113,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF03",
+    "mutador": "ConditionalExpression",
+    "linha": 114,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF02",
+    "mutador": "ConditionalExpression",
+    "linha": 117,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF02",
+    "mutador": "EqualityOperator",
+    "linha": 117,
+    "coluna": 9,
+    "substituicao": "duracaoH <= DURACAO_MAXIMA_PROFESSOR_H"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 122,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 122,
+    "coluna": 9,
+    "substituicao": "antecedenciaH >= ANTECEDENCIA_MINIMA_H"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 123,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "BooleanLiteral",
+    "linha": 126,
+    "coluna": 9,
+    "substituicao": "dentroDoFuncionamento(inicio, fim)"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 123,
+    "coluna": 9,
+    "substituicao": "antecedenciaH <= ANTECEDENCIA_MAXIMA_H"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 126,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF06",
+    "mutador": "MethodExpression",
+    "linha": 129,
+    "coluna": 24,
+    "substituicao": "this.reservas.every(r => r.status === \"ATIVA\" && r.laboratorioId === laboratorioId && inicio.getTime() < r.fim.getTime() && r.inicio.getTime() < fim.getTime())"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF06",
+    "mutador": "ConditionalExpression",
+    "linha": 136,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF07",
+    "mutador": "ConditionalExpression",
+    "linha": 145,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF07",
+    "mutador": "EqualityOperator",
+    "linha": 145,
+    "coluna": 9,
+    "substituicao": "futurasAtivas < LIMITE_RESERVAS_FUTURAS"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 148,
+    "coluna": 30,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF01",
+    "mutador": "StringLiteral",
+    "linha": 154,
+    "coluna": 15,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 157,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF01",
+    "mutador": "BooleanLiteral",
+    "linha": 157,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 160,
+    "coluna": 77,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 163,
+    "coluna": 40,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ConditionalExpression",
+    "linha": 163,
+    "coluna": 47,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "EqualityOperator",
+    "linha": 163,
+    "coluna": 47,
+    "substituicao": "r.id !== reservaId"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 166,
+    "coluna": 9,
+    "substituicao": "usuario"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 166,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 167,
+    "coluna": 9,
+    "substituicao": "reserva"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 167,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 168,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "FORA",
+    "mutador": "EqualityOperator",
+    "linha": 168,
+    "coluna": 9,
+    "substituicao": "reserva.status !== \"CANCELADA\""
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF08",
+    "mutador": "ConditionalExpression",
+    "linha": 172,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF08",
+    "mutador": "EqualityOperator",
+    "linha": 172,
+    "coluna": 11,
+    "substituicao": "reserva.usuarioId === usuarioId"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF08",
+    "mutador": "ConditionalExpression",
+    "linha": 174,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF08",
+    "mutador": "EqualityOperator",
+    "linha": 174,
+    "coluna": 11,
+    "substituicao": "antecedenciaH >= ANTECEDENCIA_CANCELAMENTO_H"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF08",
+    "mutador": "ObjectLiteral",
+    "linha": 179,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF08",
+    "mutador": "BooleanLiteral",
+    "linha": 179,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF10",
+    "mutador": "BlockStatement",
+    "linha": 193,
+    "coluna": 64,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF10",
+    "mutador": "ArrowFunction",
+    "linha": 196,
+    "coluna": 9,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF10",
+    "mutador": "ConditionalExpression",
+    "linha": 196,
+    "coluna": 16,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 196,
+    "coluna": 16,
+    "substituicao": "r.status !== \"ATIVA\""
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF10",
+    "mutador": "StringLiteral",
+    "linha": 196,
+    "coluna": 29,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 196,
+    "coluna": 40,
+    "substituicao": "r.laboratorioId !== laboratorioId"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 8,
+    "coluna": 17,
+    "substituicao": "60 * 60 / 1000"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 8,
+    "coluna": 17,
+    "substituicao": "60 / 60"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF04",
+    "mutador": "ArithmeticOperator",
+    "linha": 12,
+    "coluna": 31,
+    "substituicao": "30 / 24"
+  },
+  {
+    "arquivo": "src/sistema-reservas.ts",
+    "requisito": "RF05",
+    "mutador": "ArithmeticOperator",
+    "linha": 16,
+    "coluna": 31,
+    "substituicao": "22 / 60"
+  }
+]

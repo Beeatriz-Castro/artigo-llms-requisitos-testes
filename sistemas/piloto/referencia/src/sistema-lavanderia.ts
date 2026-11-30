@@ -1,7 +1,8 @@
 // IMPLEMENTAÇÃO DE REFERÊNCIA do LavaFácil (sistema piloto) — NÃO entregar às LLMs.
 // Cada regra está marcada com o requisito do gabarito (RF01–RF04).
-// As verificações marcadas "Fora da entrevista" (ids inexistentes, cancelar duas vezes)
-// só evitam erros de execução; o cliente não falou delas.
+// As marcações ligam cada mutante ao seu requisito: "// RFxx", "// Fora da entrevista"
+// (validação que o cliente não pediu: ids inexistentes, cancelar duas vezes) e "// Geral"
+// (código usado por vários requisitos). Revise com: npm run mapa
 
 import { Maquina, OpcoesSistema, Reserva, Resultado, Usuario } from "./tipos";
 
@@ -35,10 +36,12 @@ function falha<T>(erro: string): Resultado<T> {
   return { ok: false, erro };
 }
 
+// RF02: antecedência em horas.
 function horasEntre(de: Date, ate: Date): number {
   return (ate.getTime() - de.getTime()) / HORA_MS;
 }
 
+// RF04: reservas do mesmo dia da consulta.
 function mesmoDia(a: Date, b: Date): boolean {
   return (
     a.getFullYear() === b.getFullYear() &&
@@ -47,6 +50,7 @@ function mesmoDia(a: Date, b: Date): boolean {
   );
 }
 
+// RF02: minutos desde a meia-noite, para comparar com o horário de funcionamento.
 function minutosDoDia(d: Date): number {
   return d.getHours() * 60 + d.getMinutes();
 }
@@ -108,10 +112,12 @@ export class SistemaLavanderia {
   }
 
   cancelarReserva(usuarioId: string, reservaId: string): Resultado<Reserva> {
-    // Fora da entrevista: usuário e reserva precisam existir; não se cancela duas vezes.
+    // Geral: localiza o usuário e a reserva.
     const usuario = this.usuarios.get(usuarioId);
-    if (!usuario) return falha(MENSAGENS.usuarioInexistente);
     const reserva = this.reservas.find((r) => r.id === reservaId);
+
+    // Fora da entrevista: usuário e reserva precisam existir; não se cancela duas vezes.
+    if (!usuario) return falha(MENSAGENS.usuarioInexistente);
     if (!reserva) return falha(MENSAGENS.reservaInexistente);
     if (reserva.status === "CANCELADA") return falha(MENSAGENS.jaCancelada);
 

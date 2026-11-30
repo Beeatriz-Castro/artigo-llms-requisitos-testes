@@ -2,7 +2,7 @@
   {
     "arquivo": "src/sistema-reservas.ts",
     "mutador": "ArrayDeclaration",
-    "linha": 79,
+    "linha": 84,
     "coluna": 42,
     "substituicao": "[\"Stryker was here\"]",
     "motivo": "Um item extra que não é reserva nunca passa pelos filtros de status, id ou laboratório; nenhuma operação observável muda."

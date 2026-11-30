@@ -7,6 +7,7 @@ Agendamento de consultas numa clínica veterinária. Responsável: Membro 2. Rev
 - [x] `materiais/requisitos-referencia.md`: 10 histórias com critérios de aceitação e 3 RNF, sem as ambiguidades (T08)
 - [x] `interface/` e `referencia/src/`: tipos, assinaturas e implementação, com cada regra marcada (`// RF04: ...`) (T09)
 - [x] `referencia/testes-referencia/`: 59 testes, 234 mutantes (1 equivalente), 100% em `npm run referencia` (T10)
+- [x] Mapeamento mutante → requisito (T27): todo RF com mutante não trivial; 19 mutantes "fora da entrevista"; suíte mínima em `referencia/testes-base/`
 - [ ] Revisão do gabarito, da entrevista e dos requisitos de referência (T11)
 
 ## O que vai para as LLMs

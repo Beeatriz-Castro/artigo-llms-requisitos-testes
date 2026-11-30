@@ -7,6 +7,7 @@
 - Veio com as 3 partes: histórias com critérios, requisitos não funcionais e dúvidas?
 - Usou "Como..., quero..., para..." e "Dado..., quando..., então..."?
 - Ficou só no que foi dito na entrevista, ou inventou telas, banco de dados, tecnologias?
+- O site aceitou o prompt inteiro? Bateu algum limite de uso da versão gratuita?
 - A ambiguidade ("ninguém pode ficar monopolizando") apareceu como dúvida ou virou regra inventada?
 
 **Prompt de testes (P-T, caminhos A e B)**
@@ -19,7 +20,7 @@
 
 ## Resultados
 
-| LLM | Modelo (nome exato) | Caminho | Formato ok? | Compila? | Testes válidos / total | Escore | Problemas |
+| LLM | Modelo (nome na tela) | Caminho | Formato ok? | Compila? | Testes válidos / total | Escore | Problemas |
 |---|---|---|---|---|---|---|---|
 | Claude | | A | | | | | |
 | Claude | | B | | | | | |
@@ -51,6 +52,6 @@ Requisitos do caminho A (correção com o gabarito):
 
 ## Congelamento (T26)
 
-- [ ] Prompts finais e modelos de `execucao/config.json` conferidos pelo grupo
+- [ ] Prompts finais conferidos pelo grupo
 - [ ] Commit "T26: prompts congelados" feito. Hash: `________`
 - [ ] Figura dos prompts no artigo atualizada com a versão final

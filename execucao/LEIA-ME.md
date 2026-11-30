@@ -1,86 +1,71 @@
-# Execução pelas APIs (T25)
+# Execução das conversas com as LLMs
 
-O `executar.mjs` envia os prompts às quatro LLMs e salva cada resposta com modelo, versão, data, sistema, caminho e repetição. Não precisa instalar nada além do Node (versão 18 ou mais nova).
+Há dois jeitos de rodar. O grupo usa o **gratuito**, pelos sites. O pago, pelas APIs, fica pronto caso o projeto consiga créditos um dia. Os dois salvam tudo no mesmo formato, então a avaliação é igual.
 
 | Arquivo | Para que serve |
 |---|---|
-| `executar.mjs` | envia os prompts e salva as respostas em `saidas/` |
-| `config.json` | modelos e parâmetros de cada LLM (congelar junto com os prompts na T26) |
-| `exemplo.env` | modelo do arquivo de chaves |
+| `manual.mjs` | **modo gratuito**: prepara cada prompt, você cola no site e cola a resposta de volta |
+| `executar.mjs`, `config.json`, `exemplo.env` | modo pago (APIs) |
 | `preparar-avaliacao.mjs` | copia os testes salvos para a pasta de avaliação do sistema |
-| `montar-prompt.mjs` | alternativa manual: monta o prompt para colar no chat |
-| `prompts.mjs`, `provedores.mjs` | partes internas (montagem dos prompts e chamadas às APIs) |
+| `montar-prompt.mjs` | só monta um prompt avulso, sem registrar nada |
+| `prompts.mjs`, `comum.mjs`, `provedores.mjs` | partes internas |
 
-Todos os comandos abaixo são rodados na **raiz do repositório**.
+Todos os comandos são rodados na **raiz do repositório**.
 
-## 1. Chaves de API (uma vez)
+## Modo gratuito (sites)
 
-1. Crie uma chave em cada plataforma: Anthropic (platform.claude.com), Google AI Studio (aistudio.google.com), DeepSeek (platform.deepseek.com) e OpenAI (platform.openai.com). Coloque créditos e, se der, um limite de gasto. Cada membro pode cuidar da chave da sua LLM.
-2. Crie o arquivo de chaves e preencha:
-   ```
-   cp execucao/exemplo.env .env
-   ```
-   O `.env` **nunca** vai para o GitHub (o `.gitignore` bloqueia). Não cole chaves em nenhum outro arquivo.
-3. Confira se tudo responde:
-   ```
-   node execucao/executar.mjs --testar
-   ```
-   Cada LLM deve mostrar "funcionou" e o nome do modelo que respondeu.
+### Antes de começar (uma vez)
 
-## 2. Modelos
+1. Crie uma conta gratuita no site da sua LLM: claude.ai, gemini.google.com, chat.deepseek.com ou chatgpt.com.
+2. **Desligue a memória e as instruções personalizadas** nas configurações, ou use o modo de conversa temporária, se o site tiver. Assim uma conversa não influencia a outra.
+3. Opcional (Fedora): `sudo dnf install wl-clipboard`. Com isso, o script já deixa o prompt copiado para você só colar.
 
-Estão em `config.json`. Escolha do grupo, conferida nas páginas oficiais em 30/11/2026: o modelo mais capaz de uso geral de cada fornecedor.
+### Como funciona cada conversa
 
-| LLM | Modelo no `config.json` | Alternativa mais barata |
-|---|---|---|
-| Claude | `claude-fable-5-2` | `claude-opus-5-5` |
-| Gemini | `gemini-4-argon` | `gemini-3.8-flash` |
-| DeepSeek | `deepseek-v4-pro` | `deepseek-flash` |
-| ChatGPT | `gpt-6.2-astra` | `gpt-6.2-sol` |
-
-Para trocar, mude o `"modelo"` no `config.json` **antes do piloto**. Depois do piloto, não mude mais. O `meta.json` de cada rodada guarda os tokens gastos, então dá para calcular o custo real depois do piloto.
-
-## 3. Rodar
-
-Sempre olhe o plano antes (não gasta nada):
+Cada membro roda a sua LLM. Por exemplo, para o Claude no piloto:
 
 ```
-node execucao/executar.mjs --sistema piloto --rep 1 --simular
+node execucao/manual.mjs --llm claude --sistema piloto --rep 1
 ```
 
-Piloto (12 chamadas):
+O script diz qual é a conversa da vez e o que fazer:
 
-```
-node execucao/executar.mjs --sistema piloto --rep 1
-```
+1. Abra uma conversa **nova** no site.
+2. Cole o prompt. Ele já está copiado, ou está em `execucao/prompt-pronto.txt`.
+3. Espere a resposta terminar e copie a resposta **inteira** pelo botão de copiar da própria resposta. Não selecione com o mouse, porque isso pode perder as marcas do código.
+4. Cole no arquivo que o script indicou, por exemplo `saidas/claude/piloto/A-r1/requisitos.md`, e salve (Ctrl+S).
+5. Rode o **mesmo comando** de novo. Ele pergunta o nome do modelo que aparece na tela, registra a resposta e já prepara a próxima conversa.
 
-Execução de verdade, depois de congelar os prompts (240 chamadas):
+Repita até aparecer "Tudo pronto".
 
-```
-node execucao/executar.mjs --sistema reservalab,vetagenda,ru-agendado,emprestacampus
-```
+- **Nome do modelo:** escreva exatamente como o site mostra, por exemplo no seletor de modelo. Na conversa seguinte, basta apertar Enter para repetir o mesmo nome.
+- **Ver o progresso:** acrescente `--status` ao comando.
+- **Bateu o limite do site?** Pare e continue outro dia com o mesmo comando. O script lembra onde parou.
+- **Colou errado?** Se ainda não registrou, apague o conteúdo do arquivo e cole de novo. Se já registrou, apague a pasta da rodada (por exemplo `saidas/claude/piloto/A-r1/`) e rode o comando de novo.
+- O script recusa respostas que parecem erradas: o próprio prompt colado no lugar da resposta, uma mensagem curta de limite do site, ou testes sem código. Se a resposta estiver mesmo certa, rode com `--aceitar`.
 
-- Só uma LLM: `--llm gemini`. Só um caminho: `--caminho B`. Só algumas repetições: `--rep 1-2`.
-- As quatro LLMs rodam ao mesmo tempo, cada uma com uma rodada por vez.
-- **Parou no meio** (internet caiu, Ctrl+C, erro)? Rode o mesmo comando de novo. Rodadas prontas são puladas, e uma rodada pela metade continua de onde parou.
-- `--refazer` apaga e refaz as rodadas escolhidas. Só use se tiver certeza (por exemplo, no piloto depois de mudar um prompt).
+### Quantas conversas
 
-## 4. O que fica salvo
+- Piloto: 3 por LLM (`--sistema piloto --rep 1`).
+- Execução de verdade: 60 por LLM, que são 4 sistemas × 5 repetições × 3 conversas (2 no caminho A e 1 no caminho B):
+  ```
+  node execucao/manual.mjs --llm claude --sistema reservalab,vetagenda,ru-agendado,emprestacampus
+  ```
+  Tentem fazer tudo num período curto, de no máximo duas semanas, porque os sites podem trocar de modelo sem aviso.
+
+## O que fica salvo
 
 Cada rodada fica em `saidas/<llm>/<sistema>/<caminho>-r<repetição>/`:
 
 | Arquivo | Conteúdo |
 |---|---|
-| `requisitos.md` | resposta inteira da conversa 1 (só no caminho A) |
-| `testes.test.ts` | arquivo de testes tirado da resposta da conversa de testes |
-| `resposta-testes.md` | resposta inteira da conversa de testes, sem cortes |
+| `requisitos.md` | resposta inteira da conversa de requisitos (só no caminho A) |
+| `resposta-testes.md` | resposta inteira da conversa de testes |
+| `testes.test.ts` | arquivo de testes tirado da resposta |
 | `prompt-requisitos.txt`, `prompt-testes.txt` | o texto exato enviado |
-| `resposta-*.json` | resposta original da API, completa |
-| `meta.json` | modelo pedido, versão que respondeu, data e hora, sistema, caminho, repetição, parâmetros, tokens, tempo, tentativas, se a resposta foi cortada e o commit do repositório |
+| `meta.json` | LLM, modelo (nome na tela), data e hora, sistema, caminho, repetição e commit do repositório |
 
-No `meta.json`, `"modelo"` é o que foi pedido e `"versao"` é o que a API informou ter usado.
-
-## 5. Avaliar os testes
+## Avaliar os testes
 
 ```
 node execucao/preparar-avaliacao.mjs piloto
@@ -89,10 +74,18 @@ npm ci                  # só na primeira vez
 npm run avaliar-todos
 ```
 
+## Modo pago (APIs), se um dia houver créditos
+
+1. `cp execucao/exemplo.env .env` e cole as chaves (o `.env` nunca vai para o GitHub).
+2. Confira os modelos em `config.json` e teste com `node execucao/executar.mjs --testar`.
+3. Rode com `node execucao/executar.mjs --sistema piloto --rep 1`. Use `--simular` antes para ver o plano sem gastar nada.
+
+O `executar.mjs` faz as conversas sozinho, as 4 LLMs ao mesmo tempo, e salva também a resposta original da API e os tokens gastos.
+
 ## Regras fixas (descrever no artigo)
 
-- Cada chamada é uma conversa nova: uma única mensagem com o prompt, sem histórico e sem mensagem de sistema.
-- Parâmetros no padrão de cada fornecedor. Única exceção: `max_tokens` = 32000 no Claude, porque a API da Anthropic exige esse valor.
+- Cada conversa é nova, com memória e personalização desligadas. Só se envia o prompt, sem outras mensagens.
+- Versão gratuita de cada site, com as configurações padrão. O modelo registrado é o nome mostrado na tela.
+- A resposta é copiada inteira pelo botão de copiar do site.
 - Do texto da resposta de testes, salva-se o bloco de código. Se houver vários blocos, salva-se o maior, e o caso é marcado para conferência. Se não houver bloco, salva-se a resposta inteira.
-- Erros temporários (limite de uso, servidor ocupado) têm até 4 tentativas, com esperas de 15 s, 1 min e 3 min. Respostas cortadas não são refeitas; ficam marcadas no `meta.json` (`"truncada": true`).
 - Ordem das rodadas: repetição, depois sistema, depois caminho. Assim as cinco repetições se espalham no tempo.

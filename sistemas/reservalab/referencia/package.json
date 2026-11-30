@@ -7,7 +7,9 @@
     "test": "jest",
     "referencia": "node scripts/referencia.mjs",
     "avaliar": "node scripts/avaliar.mjs",
-    "avaliar-todos": "node scripts/avaliar.mjs --todos"
+    "avaliar-todos": "node scripts/avaliar.mjs --todos",
+    "mapa": "node scripts/mapa.mjs",
+    "triviais": "node scripts/triviais.mjs"
   },
   "devDependencies": {
     "@stryker-mutator/core": "9.6.1",

@@ -2,7 +2,7 @@
   {
     "arquivo": "src/sistema-vetagenda.ts",
     "mutador": "ArrayDeclaration",
-    "linha": 101,
+    "linha": 106,
     "coluna": 50,
     "substituicao": "[\"Stryker was here\"]",
     "motivo": "Um item extra que não é atendimento nunca passa pelos filtros de status, id ou veterinário (o campo status dele é undefined); nenhuma operação observável muda."

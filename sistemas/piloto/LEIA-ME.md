@@ -5,40 +5,36 @@ Reserva das máquinas de lavar da residência universitária. Serve **só** para
 - [x] `materiais/`: entrevista, gabarito (4 RF, 1 RNF, 1 ambiguidade) e requisitos de referência
 - [x] `interface/`: tipos, classe `SistemaLavanderia` sem regras e arquivo-base de testes
 - [x] `referencia/`: implementação, 29 testes, 143 mutantes (1 equivalente), 100% em `npm run referencia`
+- [x] Mapeamento mutante → requisito (T27) e suíte mínima em `referencia/testes-base/`
 - [ ] Rodar o piloto nas 4 LLMs e preencher `registro-piloto.md` (T24)
 - [ ] Ajustar os prompts, se precisar, e congelar (T26)
 
 ## Passo a passo do piloto
 
-Uma repetição para cada LLM (Claude, Gemini, DeepSeek e ChatGPT), nos dois caminhos: 12 chamadas no total. Os comandos são rodados na raiz do repositório.
+Feito pelos sites gratuitos. São 3 conversas por LLM (Claude, Gemini, DeepSeek e ChatGPT), 12 no total. Cada membro pode fazer as da sua LLM. Os comandos são rodados na raiz do repositório.
 
-**1. Preparar as chaves e conferir os modelos** (uma vez). Veja `execucao/LEIA-ME.md`, partes 1 e 2, e rode:
+**1. Preparar o site** (uma vez). Crie a conta gratuita e desligue a memória e as instruções personalizadas, ou use a conversa temporária. Detalhes em `execucao/LEIA-ME.md`.
 
-```
-node execucao/executar.mjs --testar
-```
-
-**2. Rodar o piloto:**
+**2. Fazer as 3 conversas.** Troque `claude` pelo nome da sua LLM (`gemini`, `deepseek` ou `chatgpt`):
 
 ```
-node execucao/executar.mjs --sistema piloto --rep 1
+node execucao/manual.mjs --llm claude --sistema piloto --rep 1
 ```
 
-As respostas ficam em `saidas/<llm>/piloto/A-r1/` e `B-r1/`. Os avisos no fim mostram o que precisa ser conferido, como uma resposta cortada ou com vários blocos de código.
+O script mostra o que fazer: abrir uma conversa nova, colar o prompt, copiar a resposta para o arquivo indicado e rodar o mesmo comando de novo. Repita até aparecer "Tudo pronto". Ele pergunta o nome do modelo que aparece na tela, e é importante anotar certo.
 
-**3. Avaliar os testes:**
+**3. Avaliar os testes** (quando as 4 LLMs terminarem):
 
 ```
 node execucao/preparar-avaliacao.mjs piloto
 cd sistemas/piloto/referencia
 npm ci                  # só na primeira vez
 npm run avaliar-todos
+cd ../../..
 ```
 
 O resultado de cada rodada fica em `referencia/resultados/<llm>-<rodada>/resumo.json`, e o resumo geral em `referencia/resultados/resumo.csv`.
 
 **4. Corrigir os requisitos do caminho A** (`saidas/<llm>/piloto/A-r1/requisitos.md`) com o `materiais/gabarito.md`. É um bom treino da correção manual, com só 6 itens por resposta.
 
-**5. Preencher `registro-piloto.md`** e decidir se os prompts precisam de ajuste. Se mudar algum prompt, refaça o piloto com `--refazer`. Quando estiver tudo certo, congele os prompts e o `execucao/config.json` (T26).
-
-Sem chave de API, dá para fazer o piloto à mão: `node execucao/montar-prompt.mjs piloto R` (ou `T-B`, ou `T-A <requisitos.md>`) gera o prompt em `execucao/prompt-pronto.txt` para colar numa conversa nova.
+**5. Preencher `registro-piloto.md`** e decidir se os prompts precisam de ajuste. Se mudar algum prompt, apague as pastas `saidas/<llm>/piloto/` e refaça o piloto. Quando estiver tudo certo, congele os prompts (T26).
