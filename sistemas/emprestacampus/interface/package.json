@@ -1,0 +1,14 @@
+{
+  "name": "emprestacampus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VetAgenda — Tarefa 2: escrever testes a partir dos seus requisitos",
+  "scripts": {
+    "verificar": "tsc --noEmit -p .",
+    "test": "npm run verificar"
+  },
+  "devDependencies": {
+    "@types/jest": "29.5.14",
+    "typescript": "5.9.3"
+  }
+}
