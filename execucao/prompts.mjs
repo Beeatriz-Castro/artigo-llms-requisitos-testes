@@ -9,7 +9,19 @@ export const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 
 export class ErroPrompt extends Error {}
 
-const ler = (arquivo) => fs.readFileSync(arquivo, "utf8").trimEnd();
+// Lê um arquivo do sistema; se faltar, explica qual (o sistema provavelmente ainda não está pronto).
+function ler(arquivo) {
+  if (!fs.existsSync(arquivo)) {
+    const relativo = path.relative(raiz, arquivo);
+    const sistema = relativo.match(/^sistemas[\\/]([^\\/]+)/)?.[1];
+    throw new ErroPrompt(
+      sistema
+        ? `o sistema "${sistema}" ainda não está pronto: falta ${relativo}. Rode só com os sistemas prontos (por exemplo, --sistema reservalab,vetagenda).`
+        : `falta o arquivo ${relativo}.`,
+    );
+  }
+  return fs.readFileSync(arquivo, "utf8").trimEnd();
+}
 
 // Troca o marcador por uma função para que "$" dentro do código não seja interpretado.
 function trocar(texto, marcador, valor) {
@@ -18,7 +30,7 @@ function trocar(texto, marcador, valor) {
 }
 
 function unicoArquivo(pasta, filtro) {
-  const arquivos = fs.readdirSync(pasta).filter(filtro);
+  const arquivos = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter(filtro) : [];
   if (arquivos.length !== 1) {
     throw new ErroPrompt(`esperava 1 arquivo em ${path.relative(raiz, pasta)}, achei ${arquivos.length}.`);
   }

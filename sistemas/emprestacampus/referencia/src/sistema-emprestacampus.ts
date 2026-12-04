@@ -1,3 +1,8 @@
+// IMPLEMENTAÇÃO DE REFERÊNCIA do EmprestaCampus — NÃO entregar às LLMs.
+// As marcações ligam cada mutante ao seu requisito: "// RFxx", "// Fora da entrevista"
+// (validação que a cliente não pediu) e "// Geral" (código usado por vários requisitos).
+// Revise com: npm run mapa
+
 import {
   Emprestimo,
   Equipamento,
@@ -8,9 +13,35 @@ import {
   Usuario,
 } from "./tipos";
 
+// Geral: unidades de tempo usadas por vários requisitos.
 const UM_MINUTO_MS = 60 * 1000;
 const UMA_HORA_MS = 60 * UM_MINUTO_MS;
-const QUINZE_DIAS_MS = 15 * 24 * UMA_HORA_MS;
+const QUINZE_DIAS_MS = 15 * 24 * UMA_HORA_MS; // RF04: antecedência máxima de 15 dias
+
+// As mensagens não fazem parte da especificação (o prompt pede que os testes verifiquem só o
+// campo "ok"), por isso ficam fora da análise de mutação, como nos outros sistemas.
+// Stryker disable all
+const MENSAGENS = {
+  usuarioInexistente: "Usuário não encontrado",
+  equipamentoInexistente: "Equipamento não encontrado",
+  tecnicoNaoSolicita: "Técnicos não podem solicitar empréstimos",
+  mesmoDia: "Empréstimo deve começar e terminar no mesmo dia",
+  duracao: "Duração deve ser entre 1 e 6 horas",
+  estudanteProjetor: "Estudantes não podem emprestar projetores",
+  estudanteDuracao: "Estudantes podem emprestar por no máximo 3 horas",
+  antecedencia: "Antecedência deve ser entre 1 hora e 15 dias",
+  fimDeSemana: "Setor fechado aos sábados e domingos",
+  foraDoHorario: "Empréstimo fora do horário de funcionamento (8h às 20h)",
+  conflito: "Equipamento já possui empréstimo nesse horário",
+  limiteAtivos: "Limite de 2 empréstimos ativos por pessoa atingido",
+  emprestimoInexistente: "Empréstimo não encontrado",
+  jaCancelado: "Empréstimo já está cancelado",
+  semPermissaoCancelar: "Apenas o solicitante ou um técnico pode cancelar",
+  prazoCancelamento: "Cancelamento permitido apenas com 1 hora de antecedência",
+  assuntoCancelamento: "Empréstimo cancelado",
+  avisoCancelamento: (id: string) => `Seu empréstimo ${id} foi cancelado pelo setor.`,
+};
+// Stryker restore all
 
 export class SistemaEmprestaCampus {
   private readonly usuarios: Map<string, Usuario>;
@@ -36,36 +67,36 @@ export class SistemaEmprestaCampus {
     // Fora da entrevista: usuário inexistente
     const usuario = this.usuarios.get(usuarioId);
     if (!usuario) {
-      return { ok: false, erro: "Usuário não encontrado" };
+      return { ok: false, erro: MENSAGENS.usuarioInexistente };
     }
 
     // Fora da entrevista: equipamento inexistente
     const equipamento = this.equipamentos.get(equipamentoId);
     if (!equipamento) {
-      return { ok: false, erro: "Equipamento não encontrado" };
+      return { ok: false, erro: MENSAGENS.equipamentoInexistente };
     }
 
     // RF01: técnicos não solicitam empréstimos para si
     if (usuario.perfil === "TECNICO") {
-      return { ok: false, erro: "Técnicos não podem solicitar empréstimos" };
+      return { ok: false, erro: MENSAGENS.tecnicoNaoSolicita };
     }
 
     // RF02: duração mínima de 1 hora, máxima de 6 horas, no mesmo dia
     const duracaoMs = fim.getTime() - inicio.getTime();
     if (!this.mesmoDia(inicio, fim)) {
-      return { ok: false, erro: "Empréstimo deve começar e terminar no mesmo dia" };
+      return { ok: false, erro: MENSAGENS.mesmoDia };
     }
     if (duracaoMs < UMA_HORA_MS || duracaoMs > 6 * UMA_HORA_MS) {
-      return { ok: false, erro: "Duração deve ser entre 1 e 6 horas" };
+      return { ok: false, erro: MENSAGENS.duracao };
     }
 
     // RF03: estudantes não podem emprestar projetores e têm limite de 3 horas
     if (usuario.perfil === "ESTUDANTE") {
       if (equipamento.categoria === "PROJETOR") {
-        return { ok: false, erro: "Estudantes não podem emprestar projetores" };
+        return { ok: false, erro: MENSAGENS.estudanteProjetor };
       }
       if (duracaoMs > 3 * UMA_HORA_MS) {
-        return { ok: false, erro: "Estudantes podem emprestar por no máximo 3 horas" };
+        return { ok: false, erro: MENSAGENS.estudanteDuracao };
       }
     }
 
@@ -73,18 +104,18 @@ export class SistemaEmprestaCampus {
     const agora = this.relogio.agora();
     const antecedenciaMs = inicio.getTime() - agora.getTime();
     if (antecedenciaMs < UMA_HORA_MS || antecedenciaMs > QUINZE_DIAS_MS) {
-      return { ok: false, erro: "Antecedência deve ser entre 1 hora e 15 dias" };
+      return { ok: false, erro: MENSAGENS.antecedencia };
     }
 
     // RF05: segunda a sexta, das 8h às 20h
     const diaSemana = inicio.getDay();
     if (diaSemana === 0 || diaSemana === 6) {
-      return { ok: false, erro: "Setor fechado aos sábados e domingos" };
+      return { ok: false, erro: MENSAGENS.fimDeSemana };
     }
     const inicioMinutos = inicio.getHours() * 60 + inicio.getMinutes();
     const fimMinutos = fim.getHours() * 60 + fim.getMinutes();
     if (inicioMinutos < 8 * 60 || fimMinutos > 20 * 60) {
-      return { ok: false, erro: "Empréstimo fora do horário de funcionamento (8h às 20h)" };
+      return { ok: false, erro: MENSAGENS.foraDoHorario };
     }
 
     // RF06: sem sobreposição no mesmo equipamento (encostados permitidos; cancelados não contam)
@@ -96,7 +127,7 @@ export class SistemaEmprestaCampus {
         fim.getTime() > e.inicio.getTime()
     );
     if (conflito) {
-      return { ok: false, erro: "Equipamento já possui empréstimo nesse horário" };
+      return { ok: false, erro: MENSAGENS.conflito };
     }
 
     // RF07: no máximo 2 empréstimos ativos por pessoa
@@ -107,9 +138,10 @@ export class SistemaEmprestaCampus {
         e.fim.getTime() > agora.getTime()
     ).length;
     if (ativosUsuario >= 2) {
-      return { ok: false, erro: "Limite de 2 empréstimos ativos por pessoa atingido" };
+      return { ok: false, erro: MENSAGENS.limiteAtivos };
     }
 
+    // RF01: registra o empréstimo ativo.
     const emprestimo: Emprestimo = {
       id: `EMP-${this.proximoId++}`,
       usuarioId,
@@ -130,29 +162,29 @@ export class SistemaEmprestaCampus {
     // Fora da entrevista: usuário inexistente
     const usuario = this.usuarios.get(usuarioId);
     if (!usuario) {
-      return { ok: false, erro: "Usuário não encontrado" };
+      return { ok: false, erro: MENSAGENS.usuarioInexistente };
     }
 
     // Fora da entrevista: empréstimo inexistente
     const emprestimo = this.emprestimos.find((e) => e.id === emprestimoId);
     if (!emprestimo) {
-      return { ok: false, erro: "Empréstimo não encontrado" };
+      return { ok: false, erro: MENSAGENS.emprestimoInexistente };
     }
 
     // Fora da entrevista: cancelar empréstimo já cancelado
     if (emprestimo.status === "CANCELADO") {
-      return { ok: false, erro: "Empréstimo já está cancelado" };
+      return { ok: false, erro: MENSAGENS.jaCancelado };
     }
 
     // RF08: solicitante cancela o próprio até 1 hora antes; técnico cancela qualquer um a qualquer momento
     if (usuario.perfil !== "TECNICO") {
       if (emprestimo.usuarioId !== usuarioId) {
-        return { ok: false, erro: "Apenas o solicitante ou um técnico pode cancelar" };
+        return { ok: false, erro: MENSAGENS.semPermissaoCancelar };
       }
       const agora = this.relogio.agora();
       const antecedenciaMs = emprestimo.inicio.getTime() - agora.getTime();
       if (antecedenciaMs < UMA_HORA_MS) {
-        return { ok: false, erro: "Cancelamento permitido apenas com 1 hora de antecedência" };
+        return { ok: false, erro: MENSAGENS.prazoCancelamento };
       }
     }
 
@@ -163,11 +195,12 @@ export class SistemaEmprestaCampus {
       const solicitante = this.usuarios.get(emprestimo.usuarioId)!;
       this.notificador.enviar(
         solicitante.email,
-        "Empréstimo cancelado",
-        `Seu empréstimo ${emprestimo.id} foi cancelado pelo setor.`
+        MENSAGENS.assuntoCancelamento,
+        MENSAGENS.avisoCancelamento(emprestimo.id)
       );
     }
 
+    // RF08: devolve o empréstimo cancelado.
     return { ok: true, dados: emprestimo };
   }
 
@@ -183,6 +216,7 @@ export class SistemaEmprestaCampus {
       .sort((a, b) => a.inicio.getTime() - b.inicio.getTime());
   }
 
+  // Geral: usado pelo RF02 e pelo RF10.
   private mesmoDia(a: Date, b: Date): boolean {
     return (
       a.getFullYear() === b.getFullYear() &&

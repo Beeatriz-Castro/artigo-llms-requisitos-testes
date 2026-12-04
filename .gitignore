@@ -26,3 +26,6 @@ Thumbs.db
 .vscode/
 .idea/
 execucao/prompt-pronto.txt
+
+# Prompt montado por execucao/montar-prompt.mjs (gerado de novo a cada uso)
+execucao/prompt-pronto.txt

@@ -4,11 +4,12 @@ Empréstimo de equipamentos (notebooks, projetores). Responsável: Membro 4. Rev
 
 Use `../reservalab/` como modelo em tudo.
 
-- [ ] `materiais/gabarito.md`: 10 RF, 3 RNF, 4 ambiguidades, com a forma de pontuar cada item (T18)
-- [ ] `materiais/entrevista.md`: só a conversa, sem marcações (T19)
-- [ ] `materiais/requisitos-referencia.md`: o gabarito em histórias com critérios de aceitação, sem as ambiguidades (T20)
-- [ ] `interface/` e `referencia/src/`: tipos, assinaturas e implementação, com cada regra marcada (`// RF04: ...`) (T21)
-- [ ] `referencia/testes-referencia/`: 100% em `npm run referencia`; mutantes equivalentes anotados com o motivo (T22)
+- [x] `materiais/gabarito.md`: 10 RF, 3 RNF, 4 ambiguidades, com a forma de pontuar cada item (T18)
+- [x] `materiais/entrevista.md`: só a conversa, sem marcações (T19)
+- [x] `materiais/requisitos-referencia.md`: o gabarito em histórias com critérios de aceitação, sem as ambiguidades (T20)
+- [x] `interface/` e `referencia/src/`: tipos, assinaturas e implementação, com cada regra marcada (`// RF04: ...`) (T21)
+- [x] `referencia/testes-referencia/`: 100% em `npm run referencia`; mutantes equivalentes anotados com o motivo (T22): 40 testes, 243 mutantes (1 equivalente)
+- [x] Mapeamento mutante → requisito (T27): todo RF com mutante não trivial; 35 mutantes "fora da entrevista"; mensagens de erro fora do Stryker, como nos outros sistemas
 - [ ] Revisão do gabarito e da entrevista (T23)
 
 ## Para começar o código

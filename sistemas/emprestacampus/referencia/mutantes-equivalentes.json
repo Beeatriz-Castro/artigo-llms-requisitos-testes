@@ -2,7 +2,7 @@
   {
     "arquivo": "src/sistema-emprestacampus.ts",
     "mutador": "ArrayDeclaration",
-    "linha": 20,
+    "linha": 51,
     "coluna": 48,
     "substituicao": "[\"Stryker was here\"]",
     "motivo": "Um item string no array nunca passa nos filtros de status, equipamentoId ou usuarioId."
