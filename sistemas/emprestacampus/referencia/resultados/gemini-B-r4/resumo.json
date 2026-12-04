@@ -1,0 +1,212 @@
+{
+  "execucao": "gemini-B-r4",
+  "arquivos": "testes.test.ts",
+  "testes_escritos": 38,
+  "testes_validos": 38,
+  "testes_invalidos": 0,
+  "validade": 1,
+  "mutantes_considerados": 242,
+  "mutantes_mortos": 229,
+  "mutantes_sobreviventes": 10,
+  "mutantes_sem_cobertura": 3,
+  "escore_mutacao": 0.9462809917355371,
+  "escore_mutacao_entrevista": 0.9565217391304348,
+  "cobertura_requisitos": 1,
+  "requisitos_cobertos": "RF01;RF02;RF03;RF04;RF05;RF06;RF07;RF08;RF09;RF10",
+  "situacao": "avaliado",
+  "requisitos": {
+    "RF01": {
+      "considerados": 13,
+      "mortos": 12,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 6
+    },
+    "RF02": {
+      "considerados": 20,
+      "mortos": 18,
+      "nao_triviais": 13,
+      "mortos_nao_triviais": 11
+    },
+    "RF03": {
+      "considerados": 20,
+      "mortos": 20,
+      "nao_triviais": 15,
+      "mortos_nao_triviais": 15
+    },
+    "RF04": {
+      "considerados": 15,
+      "mortos": 15,
+      "nao_triviais": 8,
+      "mortos_nao_triviais": 8
+    },
+    "RF05": {
+      "considerados": 28,
+      "mortos": 27,
+      "nao_triviais": 20,
+      "mortos_nao_triviais": 19
+    },
+    "RF06": {
+      "considerados": 25,
+      "mortos": 24,
+      "nao_triviais": 23,
+      "mortos_nao_triviais": 22
+    },
+    "RF07": {
+      "considerados": 22,
+      "mortos": 22,
+      "nao_triviais": 20,
+      "mortos_nao_triviais": 20
+    },
+    "RF08": {
+      "considerados": 22,
+      "mortos": 22,
+      "nao_triviais": 16,
+      "mortos_nao_triviais": 16
+    },
+    "RF09": {
+      "considerados": 5,
+      "mortos": 5,
+      "nao_triviais": 5,
+      "mortos_nao_triviais": 5
+    },
+    "RF10": {
+      "considerados": 16,
+      "mortos": 16,
+      "nao_triviais": 10,
+      "mortos_nao_triviais": 10
+    },
+    "GERAL": {
+      "considerados": 21,
+      "mortos": 17,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 3
+    },
+    "FORA": {
+      "considerados": 35,
+      "mortos": 31,
+      "nao_triviais": 22,
+      "mortos_nao_triviais": 18
+    }
+  },
+  "observacoes": [],
+  "testes_que_falharam": [],
+  "mutantes_nao_detectados": [
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "BlockStatement",
+      "linha": 164,
+      "coluna": 19,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "ObjectLiteral",
+      "linha": 165,
+      "coluna": 14,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "BooleanLiteral",
+      "linha": 165,
+      "coluna": 20,
+      "substituicao": "true",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF02",
+      "mutador": "ConditionalExpression",
+      "linha": 86,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF02",
+      "mutador": "BlockStatement",
+      "linha": 86,
+      "coluna": 38,
+      "substituicao": "{}",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF05",
+      "mutador": "ArithmeticOperator",
+      "linha": 115,
+      "coluna": 27,
+      "substituicao": "inicio.getHours() * 60 - inicio.getMinutes()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "EqualityOperator",
+      "linha": 127,
+      "coluna": 9,
+      "substituicao": "fim.getTime() >= e.inicio.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF01",
+      "mutador": "UpdateOperator",
+      "linha": 146,
+      "coluna": 18,
+      "substituicao": "this.proximoId--",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 164,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 222,
+      "coluna": 7,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "LogicalOperator",
+      "linha": 222,
+      "coluna": 7,
+      "substituicao": "a.getFullYear() === b.getFullYear() || a.getMonth() === b.getMonth()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 222,
+      "coluna": 7,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 223,
+      "coluna": 7,
+      "substituicao": "true",
+      "status": "Survived"
+    }
+  ]
+}

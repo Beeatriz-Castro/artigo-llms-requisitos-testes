@@ -25,3 +25,11 @@ Definições:
 - **Propagou:** o requisito com defeito não foi coberto pelos testes da mesma execução do caminho A, ou seja, nenhum mutante não trivial dele foi morto. Arquivo de testes que não compila conta como não coberto, e a coluna `situacao_A` registra isso.
 - **TP** = requisitos com defeito que se propagaram ÷ requisitos com defeito.
 - **`cobertura_B`** mostra se o mesmo modelo testa aquela regra quando recebe os requisitos certos. Se ele também não testa no caminho B, a falha pode ser dificuldade do modelo, não propagação.
+
+## Testes gerados: as 160 execuções numa tabela
+
+`analise/resultados/testes-160.csv` junta os `sistemas/<sistema>/referencia/resultados/resumo.csv` dos quatro sistemas, uma linha por conjunto de testes (sistema, LLM, caminho, repetição).
+
+- Segue a regra do artigo: arquivo que **não compila** recebe validade, escore de mutação e cobertura **zero**. A coluna `situacao` mostra quais são (`não compila`), para contá-los à parte.
+- Duas execuções tinham testes inválidos que o script não conseguiu desativar sozinho (`test.each`). Elas foram desativadas à mão, numa cópia em `sistemas/<sistema>/referencia/testes-gerados/<execução>/ajuste-manual/`. A validade continua calculada com o arquivo original. A coluna `observacoes` indica essas execuções.
+- O relatório HTML do Stryker (`mutacao.html`) não vai para o GitHub, por ser grande; o `mutacao.json` de cada execução tem os mesmos dados.

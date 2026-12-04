@@ -1,0 +1,38 @@
+  ● Test suite failed to run
+
+    [96mtestes-avaliacao/testes.test.ts[0m:[93m192[0m:[93m26[0m - [91merror[0m[90m TS2551: [0mProperty 'solicitarEmpréstimo' does not exist on type 'SistemaEmprestaCampus'. Did you mean 'solicitarEmprestimo'?
+
+    [7m192[0m       const r1 = sistema.solicitarEmpréstimo("est1", "NB1", d("2027-03-01 10:00"), d("2027-03-01 12:00"));
+    [7m   [0m [91m                         ~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/sistema-emprestacampus.ts[0m:[93m61[0m:[93m3[0m
+        [7m61[0m   solicitarEmprestimo(
+        [7m  [0m [96m  ~~~~~~~~~~~~~~~~~~~[0m
+        'solicitarEmprestimo' is declared here.
+    [96mtestes-avaliacao/testes.test.ts[0m:[93m247[0m:[93m15[0m - [91merror[0m[90m TS2551: [0mProperty 'solicitarEmpréstimo' does not exist on type 'SistemaEmprestaCampus'. Did you mean 'solicitarEmprestimo'?
+
+    [7m247[0m       sistema.solicitarEmpréstimo("est1", "NB1", d("2027-03-01 10:00"), d("2027-03-01 12:00"));
+    [7m   [0m [91m              ~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/sistema-emprestacampus.ts[0m:[93m61[0m:[93m3[0m
+        [7m61[0m   solicitarEmprestimo(
+        [7m  [0m [96m  ~~~~~~~~~~~~~~~~~~~[0m
+        'solicitarEmprestimo' is declared here.
+    [96mtestes-avaliacao/testes.test.ts[0m:[93m408[0m:[93m15[0m - [91merror[0m[90m TS2551: [0mProperty 'solicitarEmpréstimo' does not exist on type 'SistemaEmprestaCampus'. Did you mean 'solicitarEmprestimo'?
+
+    [7m408[0m       sistema.solicitarEmpréstimo("est1", "NB1", d("2027-03-01 10:00"), d("2027-03-01 12:00"));
+    [7m   [0m [91m              ~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/sistema-emprestacampus.ts[0m:[93m61[0m:[93m3[0m
+        [7m61[0m   solicitarEmprestimo(
+        [7m  [0m [96m  ~~~~~~~~~~~~~~~~~~~[0m
+        'solicitarEmprestimo' is declared here.
+    [96mtestes-avaliacao/testes.test.ts[0m:[93m409[0m:[93m15[0m - [91merror[0m[90m TS2551: [0mProperty 'solicitarEmpréstimo' does not exist on type 'SistemaEmprestaCampus'. Did you mean 'solicitarEmprestimo'?
+
+    [7m409[0m       sistema.solicitarEmpréstimo("est2", "NB1", d("2027-03-01 13:00"), d("2027-03-01 15:00"));
+    [7m   [0m [91m              ~~~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/sistema-emprestacampus.ts[0m:[93m61[0m:[93m3[0m
+        [7m61[0m   solicitarEmprestimo(
+        [7m  [0m [96m  ~~~~~~~~~~~~~~~~~~~[0m
+        'solicitarEmprestimo' is declared here.

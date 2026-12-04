@@ -10,6 +10,9 @@
 // e reconstrói, com todas as execuções avaliadas:
 //   resultados/resumo.csv       uma linha por execução (validade, escores, cobertura de requisitos)
 //   resultados/requisitos.csv   uma linha por execução e requisito (mutantes, mortos, coberto)
+// Testes que falham na implementação de referência contam como inválidos e são marcados como skip
+// antes do Stryker. Se o script não conseguir marcá-los (test.each, títulos calculados), ponha uma
+// cópia marcada à mão em testes-gerados/<id>/ajuste-manual/ e rode de novo só essa execução.
 // O requisito de cada mutante vem das marcações no código (veja npm run mapa). Um requisito
 // está coberto quando os testes matam pelo menos um mutante NÃO TRIVIAL dele (npm run triviais).
 
@@ -134,7 +137,16 @@ function avaliar(id) {
   }
 
   // 2) Marca os testes inválidos como "skip" (o Stryker exige que todos passem).
-  if (resumo.testes_invalidos > 0) {
+  //    Quando o script não consegue marcar sozinho (test.each, títulos calculados), uma cópia marcada
+  //    à mão fica em testes-gerados/<id>/ajuste-manual/ e é usada no lugar. A validade continua
+  //    sendo a da execução 1, com o arquivo original.
+  const pastaAjuste = path.join(origem, "ajuste-manual");
+  if (resumo.testes_invalidos > 0 && fs.existsSync(pastaAjuste)) {
+    for (const a of fs.readdirSync(pastaAjuste).filter((a) => a.endsWith(".test.ts"))) {
+      fs.copyFileSync(path.join(pastaAjuste, a), path.join(pastaTrabalho, a));
+    }
+    resumo.observacoes.push(`Testes inválidos marcados como skip à mão (testes-gerados/${id}/ajuste-manual/).`);
+  } else if (resumo.testes_invalidos > 0) {
     for (const t of execucao1.testResults) {
       const falhas = new Set(
         t.assertionResults
@@ -147,6 +159,8 @@ function avaliar(id) {
         resumo.observacoes.push(`Testes falhos não localizados automaticamente: ${naoEncontrados.join(" | ")}`);
       }
     }
+  }
+  if (resumo.testes_invalidos > 0) {
     const execucao2 = rodarJest(path.join(destino, "jest-2-sem-invalidos.json"));
     if (execucao2.numFailedTests > 0) {
       resumo.observacoes.push("Ainda há testes falhando após marcar os inválidos; ajuste manualmente e rode de novo.");

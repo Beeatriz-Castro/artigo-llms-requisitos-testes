@@ -33,3 +33,6 @@ execucao/prompt-pronto.txt
 # Tabela código -> LLM da correção às cegas: só entra no repositório depois da análise
 # (git add -f avaliacao/requisitos/chave-anonimizacao.csv)
 avaliacao/requisitos/chave-anonimizacao.csv
+
+# Relatório HTML do Stryker de cada execução avaliada (grande; o mutacao.json tem os mesmos dados)
+sistemas/*/referencia/resultados/*/mutacao.html

@@ -1,0 +1,436 @@
+{
+  "execucao": "chatgpt-B-r4",
+  "arquivos": "testes.test.ts",
+  "testes_escritos": 54,
+  "testes_validos": 50,
+  "testes_invalidos": 4,
+  "validade": 0.9259259259259259,
+  "mutantes_considerados": 242,
+  "mutantes_mortos": 206,
+  "mutantes_sobreviventes": 27,
+  "mutantes_sem_cobertura": 9,
+  "escore_mutacao": 0.8512396694214877,
+  "escore_mutacao_entrevista": 0.8502415458937198,
+  "cobertura_requisitos": 1,
+  "requisitos_cobertos": "RF01;RF02;RF03;RF04;RF05;RF06;RF07;RF08;RF09;RF10",
+  "situacao": "avaliado",
+  "requisitos": {
+    "RF01": {
+      "considerados": 13,
+      "mortos": 11,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 5
+    },
+    "RF02": {
+      "considerados": 20,
+      "mortos": 20,
+      "nao_triviais": 13,
+      "mortos_nao_triviais": 13
+    },
+    "RF03": {
+      "considerados": 20,
+      "mortos": 20,
+      "nao_triviais": 15,
+      "mortos_nao_triviais": 15
+    },
+    "RF04": {
+      "considerados": 15,
+      "mortos": 15,
+      "nao_triviais": 8,
+      "mortos_nao_triviais": 8
+    },
+    "RF05": {
+      "considerados": 28,
+      "mortos": 25,
+      "nao_triviais": 20,
+      "mortos_nao_triviais": 17
+    },
+    "RF06": {
+      "considerados": 25,
+      "mortos": 17,
+      "nao_triviais": 23,
+      "mortos_nao_triviais": 15
+    },
+    "RF07": {
+      "considerados": 22,
+      "mortos": 9,
+      "nao_triviais": 20,
+      "mortos_nao_triviais": 7
+    },
+    "RF08": {
+      "considerados": 22,
+      "mortos": 21,
+      "nao_triviais": 16,
+      "mortos_nao_triviais": 15
+    },
+    "RF09": {
+      "considerados": 5,
+      "mortos": 5,
+      "nao_triviais": 5,
+      "mortos_nao_triviais": 5
+    },
+    "RF10": {
+      "considerados": 16,
+      "mortos": 16,
+      "nao_triviais": 10,
+      "mortos_nao_triviais": 10
+    },
+    "GERAL": {
+      "considerados": 21,
+      "mortos": 17,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 3
+    },
+    "FORA": {
+      "considerados": 35,
+      "mortos": 30,
+      "nao_triviais": 22,
+      "mortos_nao_triviais": 17
+    }
+  },
+  "observacoes": [],
+  "testes_que_falharam": [
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "EmprestaCampus HU-06 — Impedir conflito de horários no mesmo equipamento não deve permitir empréstimos com horários sobrepostos no mesmo equipamento"
+    },
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "EmprestaCampus HU-06 — Impedir conflito de horários no mesmo equipamento deve permitir empréstimos com horários encostados no mesmo equipamento"
+    },
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "EmprestaCampus HU-07 — Limitar empréstimos ativos por pessoa deve permitir novo empréstimo após o cancelamento de um dos dois ativos"
+    },
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "EmprestaCampus HU-07 — Limitar empréstimos ativos por pessoa deve permitir novo empréstimo quando um dos empréstimos anteriores chega ao horário de fim"
+    }
+  ],
+  "mutantes_nao_detectados": [
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "BlockStatement",
+      "linha": 129,
+      "coluna": 19,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "ObjectLiteral",
+      "linha": 130,
+      "coluna": 14,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "BooleanLiteral",
+      "linha": 130,
+      "coluna": 20,
+      "substituicao": "true",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "BlockStatement",
+      "linha": 140,
+      "coluna": 29,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "ObjectLiteral",
+      "linha": 141,
+      "coluna": 14,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "BooleanLiteral",
+      "linha": 141,
+      "coluna": 20,
+      "substituicao": "true",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "BlockStatement",
+      "linha": 164,
+      "coluna": 19,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "ObjectLiteral",
+      "linha": 165,
+      "coluna": 14,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "BooleanLiteral",
+      "linha": 165,
+      "coluna": 20,
+      "substituicao": "true",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF05",
+      "mutador": "ArithmeticOperator",
+      "linha": 115,
+      "coluna": 27,
+      "substituicao": "inicio.getHours() * 60 - inicio.getMinutes()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF05",
+      "mutador": "ConditionalExpression",
+      "linha": 117,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF05",
+      "mutador": "ArithmeticOperator",
+      "linha": 117,
+      "coluna": 25,
+      "substituicao": "8 / 60",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "ArrowFunction",
+      "linha": 123,
+      "coluna": 7,
+      "substituicao": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "ConditionalExpression",
+      "linha": 124,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "StringLiteral",
+      "linha": 124,
+      "coluna": 22,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "EqualityOperator",
+      "linha": 127,
+      "coluna": 9,
+      "substituicao": "fim.getTime() >= e.inicio.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF06",
+      "mutador": "ConditionalExpression",
+      "linha": 129,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "ArrowFunction",
+      "linha": 135,
+      "coluna": 7,
+      "substituicao": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "ConditionalExpression",
+      "linha": 136,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "ConditionalExpression",
+      "linha": 136,
+      "coluna": 9,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "EqualityOperator",
+      "linha": 136,
+      "coluna": 9,
+      "substituicao": "e.status !== \"ATIVO\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "StringLiteral",
+      "linha": 136,
+      "coluna": 22,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "ConditionalExpression",
+      "linha": 138,
+      "coluna": 9,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "EqualityOperator",
+      "linha": 138,
+      "coluna": 9,
+      "substituicao": "e.fim.getTime() >= agora.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "EqualityOperator",
+      "linha": 138,
+      "coluna": 9,
+      "substituicao": "e.fim.getTime() <= agora.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "ConditionalExpression",
+      "linha": 140,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF07",
+      "mutador": "EqualityOperator",
+      "linha": 140,
+      "coluna": 9,
+      "substituicao": "ativosUsuario > 2",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF01",
+      "mutador": "StringLiteral",
+      "linha": 146,
+      "coluna": 11,
+      "substituicao": "``",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF01",
+      "mutador": "UpdateOperator",
+      "linha": 146,
+      "coluna": 18,
+      "substituicao": "this.proximoId--",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 164,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 169,
+      "coluna": 53,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "RF08",
+      "mutador": "EqualityOperator",
+      "linha": 186,
+      "coluna": 11,
+      "substituicao": "antecedenciaMs <= UMA_HORA_MS",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "LogicalOperator",
+      "linha": 222,
+      "coluna": 7,
+      "substituicao": "a.getFullYear() === b.getFullYear() || a.getMonth() === b.getMonth()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 222,
+      "coluna": 7,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 222,
+      "coluna": 7,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-emprestacampus.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 223,
+      "coluna": 7,
+      "substituicao": "true",
+      "status": "Survived"
+    }
+  ]
+}
