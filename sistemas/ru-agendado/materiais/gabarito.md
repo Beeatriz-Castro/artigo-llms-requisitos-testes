@@ -151,7 +151,7 @@ Em RNF01, a pontuação 2 exige o número (mil pessoas ao mesmo tempo); "aguenta
 
 **Dificuldade:** próxima do ReservaLab. Só dois detalhes são implícitos (a liberação da vaga no RF06 e os cancelamentos no RF10), e nenhum deles é exigido para a nota 2. O VetAgenda ficou mais difícil (veja `../vetagenda/revisao-T11.md`, item 4).
 
-## Referência técnica (T15 e T16 concluídas)
+## Referência técnica (para T14 e T15)
 
 - **Interface:** `interface/src/tipos.ts` e `interface/src/sistema-ru-agendado.ts` (classe `SistemaRU` com `reservarRefeicao(usuarioId, data, refeicao, prato)`, `cancelarReserva(usuarioId, reservaId)` e `resumoDaRefeicao(data, refeicao)`). Em `data` só o dia importa.
 - **Implementação:** `referencia/src/sistema-ru-agendado.ts`, com cada regra marcada pelo RF. A confirmação por e-mail (RF09) fica num método próprio, para que o Stryker consiga gerar o mutante que apaga o envio.
@@ -159,3 +159,17 @@ Em RNF01, a pontuação 2 exige o número (mil pessoas ao mesmo tempo); "aguenta
 - **Data "atual" padrão nos testes:** segunda-feira, 01/03/2027, 8h. 06/03/2027 é sábado; 07/03/2027, domingo; 08/03/2027 é o limite de 7 dias.
 - **Suíte de referência:** 43 testes; 183 mutantes, 2 equivalentes (anotados em `mutantes-equivalentes.json`), 100% em `npm run referencia`. Todo RF tem mutante não trivial.
 - **Fora da entrevista:** 13 mutantes (ids inexistentes e cancelar duas vezes), marcados com `// Fora da entrevista`.
+
+
+## Revisão (T16)
+
+**Revisor:** João Gabriel Costa Leandro  
+**Status:** Aprovado
+
+### Pontos revisados
+- **Estrutura e escala:** Confirmados 10 RFs (`RF01`–`RF10`), 3 RNFs (`RNF01`–`RNF03`) e 4 ambiguidades (`AMB01`–`AMB04`), mantendo a pontuação máxima de 26 pontos (RF/RNF) e 4 (ambiguidades).
+- **Entrevista (`entrevista.md`):** Conferida a presença de todos os itens do gabarito, ausência de marcações internas (`[RFxx]`/`[AMBxx]`) e consistência entre horários de reserva (`9h`/`15h`), horários de serviço (`11h`/`17h`) e dias de funcionamento.
+- **Requisitos de referência (`requisitos-referencia.md`):** Todos os 10 RFs (`HU-01`–`HU-10`) e 3 RNFs (`RNF-01`–`RNF-03`) estão alinhados com o gabarito, sem resolver indevidamente as 4 ambiguidades.
+- **Ajustes realizados:**
+  - Corrigida a numeração de tarefas na seção *Referência técnica* de `T15 e T16` para `T14 e T15`.
+  - Adicionados na `HU-08` do `requisitos-referencia.md` os dois critérios de aceitação de fronteira para cancelamento do jantar (`15h00` e `15h01`), mantendo simetria com a `HU-04`.
