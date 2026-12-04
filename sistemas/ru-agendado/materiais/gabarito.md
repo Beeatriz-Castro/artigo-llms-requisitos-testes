@@ -58,7 +58,7 @@ Em cada item abaixo, **"Trecho"** é a fala de `entrevista.md` que contém a reg
 ### RF04 — Prazo para reservar
 
 - **Regra:** o almoço pode ser reservado até as **9h** do próprio dia; o jantar, até as **15h** do próprio dia. A reserva pode ser feita com no máximo **7 dias** de antecedência, contados em dias de calendário. Refeições de dias que já passaram são recusadas, porque o prazo também passou.
-- **Trecho (explícito):** "Pra almoçar, tem que reservar até as nove da manhã do mesmo dia. Pro jantar, até as três da tarde. Depois disso a cozinha já fechou a conta. E dá pra reservar no máximo uma semana antes, sete dias."
+- **Trecho (explícito):** "Pra almoçar, tem que reservar até as nove da manhã do mesmo dia. Pro jantar, até as três da tarde. Depois disso a cozinha já fechou a conta. E dá pra reservar no máximo uma semana antes, sete dias: se hoje é segunda, dá pra reservar até a outra segunda."
 - **Limites:** almoço de hoje às 9h00, aceito; às 9h01, recusado. Jantar de hoje às 15h00, aceito; às 15h01, recusado. Refeição daqui a 7 dias, aceita; daqui a 8 dias, recusada. Refeição de ontem, recusada.
 - **Pontuação 2:** os dois prazos do dia **e** o máximo de 7 dias. Pontuação 1: só parte disso.
 
@@ -151,31 +151,11 @@ Em RNF01, a pontuação 2 exige o número (mil pessoas ao mesmo tempo); "aguenta
 
 **Dificuldade:** próxima do ReservaLab. Só dois detalhes são implícitos (a liberação da vaga no RF06 e os cancelamentos no RF10), e nenhum deles é exigido para a nota 2. O VetAgenda ficou mais difícil (veja `../vetagenda/revisao-T11.md`, item 4).
 
-## Referência técnica (para T15 e T16)
+## Referência técnica (T15 e T16 concluídas)
 
-Esboço sugerido da interface, no mesmo estilo dos outros sistemas:
-
-```ts
-type Perfil = "ESTUDANTE" | "SERVIDOR" | "ADMINISTRACAO";
-type Refeicao = "ALMOCO" | "JANTAR";
-type Prato = "TRADICIONAL" | "VEGETARIANO";
-interface Usuario { id: string; nome: string; perfil: Perfil; email: string }
-interface Reserva { id: string; usuarioId: string; data: Date; // o dia, à meia-noite (horário local)
-  refeicao: Refeicao; prato: Prato; status: "ATIVA" | "CANCELADA" }
-interface OpcoesSistema { usuarios: Usuario[]; vagas: Record<Refeicao, number>;
-  notificador: Notificador; relogio: Relogio }
-// Resultado<T>, Notificador e Relogio iguais aos do ReservaLab.
-
-class SistemaRU {
-  reservarRefeicao(usuarioId, data, refeicao, prato): Resultado<Reserva>; // data: só o dia importa
-  cancelarReserva(usuarioId, reservaId): Resultado<Reserva>;
-  resumoDaRefeicao(data, refeicao): { tradicional: number; vegetariano: number };
-}
-```
-
-- **Data "atual" padrão nos testes:** segunda-feira, 01/03/2027, 8h. 06/03/2027 é sábado; 07/03/2027, domingo; 08/03/2027 é o limite de 7 dias; 09/03/2027 já passa do limite.
-- **Cuidado com as datas no arquivo-base:** `new Date("2027-03-03")` (só a data) é lido como meia-noite **UTC**, que em Fortaleza ainda é o dia 02. Crie no arquivo-base um ajudante `dia("2027-03-03")` que monte a data no horário local (`new Date(2027, 2, 3)`) e use `d("2027-03-01 09:00")` para o momento atual, como nos outros sistemas.
-- **Vagas no arquivo-base:** números pequenos, por exemplo `{ ALMOCO: 3, JANTAR: 2 }`, para que os testes consigam esgotá-las com poucos usuários. Inclua pelo menos 4 estudantes, 1 servidor e 1 pessoa da administração.
-- **Fora da entrevista:** ids inexistentes e cancelar duas vezes. Marque com `// Fora da entrevista` (T27).
-- Marque cada regra no código com o RF correspondente (`// RF04: ...`), escreva a suíte mínima em `referencia/testes-base/` e rode `npm run triviais` (veja o README).
-- Meta: cerca de 45 testes de referência e 100% em `npm run referencia`.
+- **Interface:** `interface/src/tipos.ts` e `interface/src/sistema-ru-agendado.ts` (classe `SistemaRU` com `reservarRefeicao(usuarioId, data, refeicao, prato)`, `cancelarReserva(usuarioId, reservaId)` e `resumoDaRefeicao(data, refeicao)`). Em `data` só o dia importa.
+- **Implementação:** `referencia/src/sistema-ru-agendado.ts`, com cada regra marcada pelo RF. A confirmação por e-mail (RF09) fica num método próprio, para que o Stryker consiga gerar o mutante que apaga o envio.
+- **Dados dos testes:** estudantes Lucas, Bia, Caio e Duda (`est1` a `est4`), servidor Prof. Marcos (`srv1`), administração (`adm`); vagas `{ ALMOCO: 3, JANTAR: 2 }`. O arquivo-base tem o ajudante `dia("2027-03-03")`, que monta a data no horário local.
+- **Data "atual" padrão nos testes:** segunda-feira, 01/03/2027, 8h. 06/03/2027 é sábado; 07/03/2027, domingo; 08/03/2027 é o limite de 7 dias.
+- **Suíte de referência:** 43 testes; 183 mutantes, 2 equivalentes (anotados em `mutantes-equivalentes.json`), 100% em `npm run referencia`. Todo RF tem mutante não trivial.
+- **Fora da entrevista:** 13 mutantes (ids inexistentes e cancelar duas vezes), marcados com `// Fora da entrevista`.

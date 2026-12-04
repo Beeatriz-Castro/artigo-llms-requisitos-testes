@@ -1,0 +1,18 @@
+[
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "mutador": "ArrayDeclaration",
+    "linha": 70,
+    "coluna": 42,
+    "substituicao": "[\"Stryker was here\"]",
+    "motivo": "Um item extra que não é reserva nunca passa pelos filtros de status, id, usuário, refeição ou dia (o campo status dele é undefined); nenhuma operação observável muda."
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "mutador": "UpdateOperator",
+    "linha": 134,
+    "coluna": 15,
+    "substituicao": "this.proximoId--",
+    "motivo": "Os ids passam a ser R1, R0, R-1...: continuam únicos, e o formato do id não faz parte da especificação (a interface só diz que é um texto)."
+  }
+]

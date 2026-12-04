@@ -6,7 +6,7 @@ Reserva das máquinas de lavar da residência universitária. Serve **só** para
 - [x] `interface/`: tipos, classe `SistemaLavanderia` sem regras e arquivo-base de testes
 - [x] `referencia/`: implementação, 29 testes, 143 mutantes (1 equivalente), 100% em `npm run referencia`
 - [x] Mapeamento mutante → requisito (T27) e suíte mínima em `referencia/testes-base/`
-- [ ] Rodar o piloto nas 4 LLMs e preencher `registro-piloto.md` (T24)
+- [ ] Rodar o piloto nas 4 LLMs e preencher `registro-piloto.md` (T24): 7 de 8 conversas feitas e avaliadas; falta o DeepSeek no caminho B
 - [ ] Ajustar os prompts, se precisar, e congelar (T26)
 
 ## Passo a passo do piloto

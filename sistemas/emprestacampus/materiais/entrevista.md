@@ -1,13 +1,6 @@
----
-title: "Entrevista — EmprestaCampus"
-lang: pt-BR
-geometry: margin=2.2cm
-fontsize: 10pt
----
+# EmprestaCampus — Transcrição da entrevista
 
-**Participantes:** Ana (analista de requisitos) e Sra. Cláudia (coordenadora do setor de empréstimo de equipamentos do campus).
-
----
+*Participantes: Ana (analista de requisitos) e Sra. Cláudia (coordenadora do setor de empréstimo de equipamentos do campus).*
 
 **Ana:** Olá, Cláudia! Obrigada por me receber. Como combinamos, quero entender como funciona hoje o empréstimo de equipamentos aqui no campus e o que você espera do novo sistema.
 
@@ -19,7 +12,7 @@ fontsize: 10pt
 
 **Ana:** E com quanto tempo de antecedência eles podem pedir?
 
-**Cláudia:** Tem que pedir com pelo menos uma hora de antecedência, pra dar tempo da gente separar e testar o aparelho. E no máximo quinze dias antes, pra ninguém reservar o semestre inteiro.
+**Cláudia:** Tem que pedir com pelo menos uma hora de antecedência, pra dar tempo da gente separar e testar o aparelho. E no máximo quinze dias antes, contando da hora do pedido, pra ninguém reservar o semestre inteiro.
 
 **Ana:** Qual é o horário de funcionamento do setor?
 

@@ -54,8 +54,9 @@ Registre tudo numa cópia de `avaliacao/requisitos/modelo-avaliacao.csv` (uma po
 
 ### RF04 — Antecedência mínima e máxima
 
-- **Trechos:** "pelo menos vinte e quatro horas de antecedência"; "no máximo trinta dias antes".
-- **Limites:** 24 horas exatas é aceito; menos é recusado. 30 dias exatos é aceito; mais é recusado.
+- **Trechos:** "pelo menos vinte e quatro horas de antecedência"; "no máximo trinta dias antes, contando da hora do pedido".
+- **Limites:** 24 horas exatas é aceito; menos é recusado. 30 dias exatos (30 × 24 horas a partir do pedido) é aceito; mais é recusado.
+- **Não exigido** (mas válido): a forma de contar os 30 dias.
 - **Pontuação 2:** os dois limites. Pontuação 1: só um.
 
 ### RF05 — Horário de funcionamento
@@ -65,7 +66,7 @@ Registre tudo numa cópia de `avaliacao/requisitos/modelo-avaliacao.csv` (uma po
 
 ### RF06 — Conflito de horário
 
-- **Trecho:** "Se já tem uma reserva naquele horário, o sistema tem que recusar a outra. Agora, se uma aula termina às dez e a outra começa às dez, tudo bem."
+- **Trecho:** "Se já tem uma reserva naquele horário, o sistema tem que recusar a outra. Agora, se uma aula termina às dez e a outra começa às dez, tudo bem, isso acontece direto."
 - **Pontuação 2:** recusa sobreposição **e** permite reservas encostadas.
 - **Não exigido** (mas válido): outro laboratório no mesmo horário; reserva cancelada não bloqueia.
 
@@ -76,7 +77,7 @@ Registre tudo numa cópia de `avaliacao/requisitos/modelo-avaliacao.csv` (uma po
 
 ### RF08 — Cancelamento
 
-- **Trecho:** "Quem reservou pode cancelar, mas só até duas horas antes de começar. Depois disso, só a coordenação pode cancelar, e a coordenação pode cancelar a qualquer momento."
+- **Trecho:** "Quem reservou pode cancelar, mas só até duas horas antes de começar. Depois disso, só a coordenação pode cancelar, e a coordenação pode cancelar a qualquer momento, por exemplo quando falta energia."
 - **Limites:** com 2 horas exatas de antecedência é aceito; com menos é recusado (para quem reservou).
 - **Pontuação 2:** prazo de 2 horas **e** a coordenação podendo cancelar a qualquer momento.
 

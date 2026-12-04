@@ -56,7 +56,7 @@ Em cada item abaixo, **"Trecho"** é a fala de `entrevista.md` que contém a reg
 ### RF04 — Antecedência
 
 - **Regra:** o tutor agenda com pelo menos **2 horas** de antecedência. A recepção pode agendar qualquer horário futuro, sem antecedência mínima ("encaixe"). Para todos, o limite é de **60 dias** de antecedência, e horário no passado é recusado.
-- **Trecho (explícito, com a exceção um pouco escondida):** "Pelo site, tem que marcar com pelo menos duas horas de antecedência, pra gente se organizar. Na recepção a gente encaixa, se tiver horário vago agora, a gente marca. E ninguém marca pra mais de dois meses, no máximo sessenta dias."
+- **Trecho (explícito, com a exceção um pouco escondida):** "Pelo site, tem que marcar com pelo menos duas horas de antecedência, pra gente se organizar. Na recepção a gente encaixa, se tiver horário vago agora, a gente marca. E ninguém marca pra mais de dois meses, no máximo sessenta dias, contando da hora em que marca."
 - **Limites:** tutor com 2 horas exatas é aceito; com menos, recusado. Recepção com 10 minutos é aceito. 60 dias exatos é aceito; mais, recusado. A recepção pode agendar para o horário exato de agora; um horário que já passou é recusado, inclusive para a recepção.
 - **Pontuação 2:** mínimo do tutor, máximo de 60 dias **e** a exceção da recepção. Pontuação 1: só parte disso.
 

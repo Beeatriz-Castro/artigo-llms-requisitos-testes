@@ -24,7 +24,7 @@
 
 **Ana:** Tem alguma regra de antecedência para marcar?
 
-**Luiza:** Tem. Pelo site, tem que marcar com pelo menos duas horas de antecedência, pra gente se organizar. Na recepção a gente encaixa, se tiver horário vago agora, a gente marca. E ninguém marca pra mais de dois meses, no máximo sessenta dias. Ah, e emergência a gente sempre encaixa, emergência não espera.
+**Luiza:** Tem. Pelo site, tem que marcar com pelo menos duas horas de antecedência, pra gente se organizar. Na recepção a gente encaixa, se tiver horário vago agora, a gente marca. E ninguém marca pra mais de dois meses, no máximo sessenta dias, contando da hora em que marca. Ah, e emergência a gente sempre encaixa, emergência não espera.
 
 **Ana:** Encaixa de que forma?
 

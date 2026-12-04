@@ -1,6 +1,11 @@
 import { SistemaEmprestaCampus } from "../src/sistema-emprestacampus";
 import { Equipamento, Notificador, Relogio, Usuario } from "../src/tipos";
 
+// ---------------------------------------------------------------------------
+// Preparação (pode usar e adaptar à vontade)
+// ---------------------------------------------------------------------------
+
+// Cria datas no horário local: d("2027-03-03 14:30") = 3 de março de 2027, 14h30.
 export function d(texto: string): Date {
   const [data, hora] = texto.split(" ");
   const [ano, mes, dia] = data.split("-").map(Number);
@@ -8,6 +13,9 @@ export function d(texto: string): Date {
   return new Date(ano, mes - 1, dia, h, m, 0, 0);
 }
 
+// Monta o sistema com os dados de exemplo. O momento atual começa em segunda-feira,
+// 1º de março de 2027, 8h. Para "avançar o tempo", use relogio.definir(d("2027-03-02 10:00")).
+// Os e-mails enviados ficam registrados em "avisos".
 export function criarAmbiente(agoraInicial: Date = d("2027-03-01 08:00")) {
   let atual = new Date(agoraInicial.getTime());
 
@@ -48,15 +56,14 @@ export function criarAmbiente(agoraInicial: Date = d("2027-03-01 08:00")) {
   return { sistema, relogio, avisos };
 }
 
-describe("SistemaEmprestaCampus", () => {
-  test("exemplo de solicitação válida", () => {
-    const { sistema } = criarAmbiente();
-    const res = sistema.solicitarEmprestimo(
-      "est1",
-      "NB1",
-      d("2027-03-01 09:00"),
-      d("2027-03-01 11:00")
-    );
-    expect(res.ok).toBe(true);
-  });
+// ---------------------------------------------------------------------------
+// Escreva seus testes abaixo.
+// - Cada teste deve verificar um requisito ou critério que você escreveu na Tarefa 1.
+// - Verifique sucesso ou falha pelo campo "ok":
+//     expect(resultado.ok).toBe(true);   ou   expect(resultado.ok).toBe(false);
+// - Não teste o texto das mensagens de erro (ele não é padronizado).
+// ---------------------------------------------------------------------------
+
+describe("EmprestaCampus", () => {
+  test.todo("escreva seus testes aqui");
 });

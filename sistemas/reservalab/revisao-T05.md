@@ -25,6 +25,8 @@
 
 4. **Observação: RNF01, "funcionar bem no celular".** É ao mesmo tempo um requisito e uma fala vaga. O gabarito dá nota 2 a quem tornar a frase verificável ou registrar a dúvida. Nada a mudar, mas os revisores precisam concordar.
 
+5. **Corrigido depois do piloto (04/12/2026): contagem dos 30 dias e dois trechos.** No piloto, os modelos tiveram dúvida sobre como contar os dias de antecedência (até o mesmo horário ou até o fim do último dia?), e um deles escreveu um teste inválido por isso. A fala passou a ser "no máximo trinta dias antes, contando da hora do pedido", que é como o código conta. O gabarito e os requisitos de referência foram ajustados. Dois trechos do gabarito (RF06 e RF08) também foram completados para ficarem iguais à fala da entrevista.
+
 ## Revisão independente (Membro 2 e orientador)
 
 Leiam primeiro **só a entrevista** (`materiais/entrevista.md`), como se fossem analistas, e anotem as regras e as dúvidas que encontrarem. Só depois abram o gabarito e comparem:

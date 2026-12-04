@@ -1,0 +1,522 @@
+[
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 54,
+    "coluna": 51,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF04",
+    "mutador": "ArithmeticOperator",
+    "linha": 61,
+    "coluna": 21,
+    "substituicao": "(utc(ate) - utc(de)) * DIA_MS"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 49,
+    "coluna": 31,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF04",
+    "mutador": "ArithmeticOperator",
+    "linha": 61,
+    "coluna": 22,
+    "substituicao": "utc(ate) + utc(de)"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ObjectLiteral",
+    "linha": 65,
+    "coluna": 10,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 64,
+    "coluna": 43,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 74,
+    "coluna": 49,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 73,
+    "coluna": 55,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrayDeclaration",
+    "linha": 74,
+    "coluna": 56,
+    "substituicao": "[]"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 77,
+    "coluna": 105,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 80,
+    "coluna": 9,
+    "substituicao": "usuario"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 80,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF01",
+    "mutador": "ConditionalExpression",
+    "linha": 83,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF01",
+    "mutador": "EqualityOperator",
+    "linha": 83,
+    "coluna": 9,
+    "substituicao": "usuario.perfil !== \"ADMINISTRACAO\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 96,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF05",
+    "mutador": "ConditionalExpression",
+    "linha": 97,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF05",
+    "mutador": "EqualityOperator",
+    "linha": 96,
+    "coluna": 9,
+    "substituicao": "diaDaSemana !== DOMINGO"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 102,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 102,
+    "coluna": 9,
+    "substituicao": "agora.getTime() <= noHorario(dia, PRAZO_RESERVA_H[refeicao]).getTime()"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF04",
+    "mutador": "ConditionalExpression",
+    "linha": 105,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF04",
+    "mutador": "EqualityOperator",
+    "linha": 105,
+    "coluna": 9,
+    "substituicao": "diasEntre(agora, dia) <= ANTECEDENCIA_MAXIMA_DIAS"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF02",
+    "mutador": "MethodExpression",
+    "linha": 108,
+    "coluna": 24,
+    "substituicao": "this.reservas.every(r => r.status === \"ATIVA\" && r.usuarioId === usuarioId && r.refeicao === refeicao && r.data.getTime() === dia.getTime())"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF02",
+    "mutador": "ConditionalExpression",
+    "linha": 115,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF06",
+    "mutador": "ConditionalExpression",
+    "linha": 121,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF06",
+    "mutador": "EqualityOperator",
+    "linha": 121,
+    "coluna": 9,
+    "substituicao": "ocupadas < this.opcoes.vagas[refeicao]"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF07",
+    "mutador": "ConditionalExpression",
+    "linha": 130,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF07",
+    "mutador": "EqualityOperator",
+    "linha": 130,
+    "coluna": 9,
+    "substituicao": "futuras < LIMITE_RESERVAS_FUTURAS"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 133,
+    "coluna": 30,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF01",
+    "mutador": "StringLiteral",
+    "linha": 139,
+    "coluna": 15,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF01",
+    "mutador": "ObjectLiteral",
+    "linha": 146,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF01",
+    "mutador": "BooleanLiteral",
+    "linha": 146,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "BlockStatement",
+    "linha": 155,
+    "coluna": 77,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ArrowFunction",
+    "linha": 158,
+    "coluna": 40,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ConditionalExpression",
+    "linha": 158,
+    "coluna": 47,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "EqualityOperator",
+    "linha": 158,
+    "coluna": 47,
+    "substituicao": "r.id !== reservaId"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 161,
+    "coluna": 9,
+    "substituicao": "usuario"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 161,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "BooleanLiteral",
+    "linha": 162,
+    "coluna": 9,
+    "substituicao": "reserva"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 162,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "ConditionalExpression",
+    "linha": 163,
+    "coluna": 9,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "FORA",
+    "mutador": "EqualityOperator",
+    "linha": 163,
+    "coluna": 9,
+    "substituicao": "reserva.status !== \"CANCELADA\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF08",
+    "mutador": "ConditionalExpression",
+    "linha": 168,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF08",
+    "mutador": "EqualityOperator",
+    "linha": 168,
+    "coluna": 11,
+    "substituicao": "reserva.usuarioId === usuarioId"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF08",
+    "mutador": "ConditionalExpression",
+    "linha": 170,
+    "coluna": 11,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF08",
+    "mutador": "EqualityOperator",
+    "linha": 170,
+    "coluna": 11,
+    "substituicao": "this.opcoes.relogio.agora().getTime() <= prazo.getTime()"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF08",
+    "mutador": "ObjectLiteral",
+    "linha": 175,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF08",
+    "mutador": "BooleanLiteral",
+    "linha": 175,
+    "coluna": 18,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "BlockStatement",
+    "linha": 179,
+    "coluna": 98,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "ArrowFunction",
+    "linha": 182,
+    "coluna": 7,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "ConditionalExpression",
+    "linha": 182,
+    "coluna": 14,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 182,
+    "coluna": 14,
+    "substituicao": "r.status !== \"ATIVA\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "StringLiteral",
+    "linha": 182,
+    "coluna": 27,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 182,
+    "coluna": 38,
+    "substituicao": "r.refeicao !== refeicao"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 182,
+    "coluna": 65,
+    "substituicao": "r.data.getTime() !== dia.getTime()"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "ObjectLiteral",
+    "linha": 184,
+    "coluna": 12,
+    "substituicao": "{}"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "ArrowFunction",
+    "linha": 185,
+    "coluna": 34,
+    "substituicao": "() => undefined"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "ConditionalExpression",
+    "linha": 185,
+    "coluna": 41,
+    "substituicao": "false"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 185,
+    "coluna": 41,
+    "substituicao": "r.prato !== \"TRADICIONAL\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "MethodExpression",
+    "linha": 186,
+    "coluna": 20,
+    "substituicao": "ativas"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "StringLiteral",
+    "linha": 185,
+    "coluna": 53,
+    "substituicao": "\"\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "ConditionalExpression",
+    "linha": 186,
+    "coluna": 41,
+    "substituicao": "true"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "RF10",
+    "mutador": "EqualityOperator",
+    "linha": 186,
+    "coluna": 41,
+    "substituicao": "r.prato !== \"VEGETARIANO\""
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 9,
+    "coluna": 16,
+    "substituicao": "24 * 60 * 60 / 1000"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 9,
+    "coluna": 16,
+    "substituicao": "24 * 60 / 60"
+  },
+  {
+    "arquivo": "src/sistema-ru-agendado.ts",
+    "requisito": "GERAL",
+    "mutador": "ArithmeticOperator",
+    "linha": 9,
+    "coluna": 16,
+    "substituicao": "24 / 60"
+  }
+]

@@ -29,7 +29,7 @@ Somente professores e monitores fazem reservas; alunos comuns e a coordenação 
 
 - Dado que faltam exatamente 24 horas para o início, quando o professor pede a reserva, então ela é aceita.
 - Dado que faltam menos de 24 horas para o início, quando o professor pede a reserva, então ela é recusada.
-- Dado que faltam exatamente 30 dias para o início, quando o professor pede a reserva, então ela é aceita.
+- Dado que faltam exatamente 30 dias (contados a partir da hora do pedido) para o início, quando o professor pede a reserva, então ela é aceita.
 - Dado que faltam mais de 30 dias para o início, quando o professor pede a reserva, então ela é recusada.
 
 **HU-05:** Como coordenadora, quero que as reservas fiquem inteiras dentro do horário de funcionamento dos laboratórios, para que ninguém reserve um laboratório fechado.

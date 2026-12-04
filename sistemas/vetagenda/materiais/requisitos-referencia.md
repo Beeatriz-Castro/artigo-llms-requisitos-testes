@@ -35,7 +35,7 @@ O tutor só agenda para os próprios animais. A recepção agenda para qualquer 
 - Dado que faltam menos de 2 horas para o início (por exemplo, 10 minutos), quando a recepção pede o agendamento, então ele é aceito.
 - Dado que o início é exatamente o momento atual, quando a recepção pede o agendamento, então ele é aceito.
 - Dado um horário de início que já passou, quando a recepção pede o agendamento, então ele é recusado.
-- Dado que faltam exatamente 60 dias para o início, quando o tutor pede o agendamento, então ele é aceito.
+- Dado que faltam exatamente 60 dias (contados a partir da hora do pedido) para o início, quando o tutor pede o agendamento, então ele é aceito.
 - Dado que faltam mais de 60 dias para o início, quando o tutor ou a recepção pedem o agendamento, então ele é recusado.
 
 **HU-05:** Como dona da clínica, quero que os atendimentos fiquem inteiros dentro do horário de funcionamento, sem ocupar a pausa do almoço, para que ninguém agende com a clínica fechada.

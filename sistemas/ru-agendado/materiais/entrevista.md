@@ -20,7 +20,7 @@
 
 **Ana:** Até quando dá pra reservar?
 
-**Fátima:** Pra almoçar, tem que reservar até as nove da manhã do mesmo dia. Pro jantar, até as três da tarde. Depois disso a cozinha já fechou a conta. E dá pra reservar no máximo uma semana antes, sete dias. Ah, e aluno da assistência estudantil tem prioridade, isso é importante.
+**Fátima:** Pra almoçar, tem que reservar até as nove da manhã do mesmo dia. Pro jantar, até as três da tarde. Depois disso a cozinha já fechou a conta. E dá pra reservar no máximo uma semana antes, sete dias: se hoje é segunda, dá pra reservar até a outra segunda. Ah, e aluno da assistência estudantil tem prioridade, isso é importante.
 
 **Ana:** Prioridade de que forma?
 
