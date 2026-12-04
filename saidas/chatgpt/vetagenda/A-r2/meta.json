@@ -21,11 +21,18 @@
       "prompt_sha256": "bbdc9c92651f71891c0f9e47ac0bc76ec8785086319dc6bbffeaad0642b93671",
       "caracteres_prompt": 4705,
       "caracteres_resposta": 19172
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T16:52:54-03:00",
+      "registrado_em": "2026-12-04T17:37:05-03:00",
+      "modelo_tela": "GPT-6",
+      "prompt_sha256": "a9b4750a80368a412bc8b83d9eb2c6aff902f369f7150396290fcf239d4eefb1",
+      "caracteres_prompt": 25254,
+      "caracteres_resposta": 27636,
+      "extracao": "bloco de código"
     }
   },
-  "em_andamento": {
-    "etapa": "testes",
-    "preparado_em": "2026-12-04T16:52:54-03:00"
-  },
-  "completa": false
+  "em_andamento": null,
+  "completa": true
 }

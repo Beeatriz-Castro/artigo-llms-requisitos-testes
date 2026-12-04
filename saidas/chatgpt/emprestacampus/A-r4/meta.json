@@ -1,0 +1,38 @@
+{
+  "llm": "chatgpt",
+  "fornecedor": "OpenAI",
+  "modo": "manual",
+  "site": "chatgpt.com",
+  "modelo": "GPT-6",
+  "versao": "GPT-6",
+  "sistema": "emprestacampus",
+  "caminho": "A",
+  "repeticao": 4,
+  "data": "2026-12-04T18:48:00-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "cd51089dca713f3c0d8029d5d6a6149b7864eb21",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-12-04T18:48:00-03:00",
+      "registrado_em": "2026-12-04T18:49:02-03:00",
+      "modelo_tela": "GPT-6",
+      "prompt_sha256": "ad2bf8c51a63d1929d36ca16fb1bb8f37c047f0058a7de0ac26c1fa69079be5a",
+      "caracteres_prompt": 4759,
+      "caracteres_resposta": 16584
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T18:49:02-03:00",
+      "registrado_em": "2026-12-04T18:52:41-03:00",
+      "modelo_tela": "GPT-6",
+      "prompt_sha256": "2d7dd3d15e3b412080f3a212f3d6356b0458af377817f3da6bb0d542d1435a0d",
+      "caracteres_prompt": 22077,
+      "caracteres_resposta": 23971,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

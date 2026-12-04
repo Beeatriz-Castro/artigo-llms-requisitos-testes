@@ -1,0 +1,38 @@
+{
+  "llm": "deepseek",
+  "fornecedor": "DeepSeek",
+  "modo": "manual",
+  "site": "chat.deepseek.com",
+  "modelo": "DeepSeek-V4.1-Flash-1017",
+  "versao": "DeepSeek-V4.1-Flash-1017",
+  "sistema": "reservalab",
+  "caminho": "A",
+  "repeticao": 5,
+  "data": "2026-12-04T19:31:30-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "cd51089dca713f3c0d8029d5d6a6149b7864eb21",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-12-04T19:31:30-03:00",
+      "registrado_em": "2026-12-04T19:32:38-03:00",
+      "modelo_tela": "DeepSeek-V4.1-Flash-1017",
+      "prompt_sha256": "4e7819107058b289394bad97e7b36abc4d5829bd76f4082d0c18263c95bb9b33",
+      "caracteres_prompt": 4745,
+      "caracteres_resposta": 13599
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T19:32:38-03:00",
+      "registrado_em": "2026-12-04T19:33:15-03:00",
+      "modelo_tela": "DeepSeek-V4.1-Flash-1017",
+      "prompt_sha256": "e91b0b5f8e91d9444f2544ee4426e6dee9729ff7c68e17bea51bbe65a8c48362",
+      "caracteres_prompt": 18958,
+      "caracteres_resposta": 17739,
+      "extracao": "resposta inteira (sem bloco de código)"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

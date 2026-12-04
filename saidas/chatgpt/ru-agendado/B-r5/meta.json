@@ -1,0 +1,29 @@
+{
+  "llm": "chatgpt",
+  "fornecedor": "OpenAI",
+  "modo": "manual",
+  "site": "chatgpt.com",
+  "modelo": "GPT-6",
+  "versao": "GPT-6",
+  "sistema": "ru-agendado",
+  "caminho": "B",
+  "repeticao": 5,
+  "data": "2026-12-04T19:11:16-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "cd51089dca713f3c0d8029d5d6a6149b7864eb21",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T19:11:16-03:00",
+      "registrado_em": "2026-12-04T19:13:03-03:00",
+      "modelo_tela": "GPT-6",
+      "prompt_sha256": "82fdcf6ba0c1cbb10c8066c2ce6c22d1d502d4c8c724506f950e7fa13bf429a1",
+      "caracteres_prompt": 14212,
+      "caracteres_resposta": 27313,
+      "extracao": "resposta inteira (sem bloco de código)"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}
