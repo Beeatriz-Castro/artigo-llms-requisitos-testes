@@ -1,0 +1,38 @@
+{
+  "llm": "chatgpt",
+  "fornecedor": "OpenAI",
+  "modo": "manual",
+  "site": "chatgpt.com",
+  "modelo": "GPT-6",
+  "versao": "GPT-6",
+  "sistema": "reservalab",
+  "caminho": "A",
+  "repeticao": 4,
+  "data": "2026-12-04T18:22:37-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "cd51089dca713f3c0d8029d5d6a6149b7864eb21",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-12-04T18:22:37-03:00",
+      "registrado_em": "2026-12-04T18:23:51-03:00",
+      "modelo_tela": "GPT-6",
+      "prompt_sha256": "4e7819107058b289394bad97e7b36abc4d5829bd76f4082d0c18263c95bb9b33",
+      "caracteres_prompt": 4745,
+      "caracteres_resposta": 19587
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T18:23:51-03:00",
+      "registrado_em": "2026-12-04T18:26:05-03:00",
+      "modelo_tela": "GPT-6",
+      "prompt_sha256": "19291a75bbd479bed5aa041d477508c3e20c8b88635594b3143482087111693f",
+      "caracteres_prompt": 24946,
+      "caracteres_resposta": 23981,
+      "extracao": "resposta inteira (sem bloco de código)"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}
