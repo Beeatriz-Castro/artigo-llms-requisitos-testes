@@ -29,7 +29,7 @@ Avaliação automática feita em 04/12/2026 (`npm run avaliar-todos`). "Escore" 
 | Gemini | 4 Hydrogen | A | Sim | Sim | 16/16 | 91,5% | Poucos testes (16) |
 | Gemini | 4 Hydrogen | B | Sim | Sim | 27/27 | 94,4% | — |
 | DeepSeek | DeepSeek-V4.1-Flash-1017 | A | Sim | Sim | 28/30 | 86,6% | (1) contou os 7 dias por data, não por hora (teste do limite inválido); (2) transformou a regra de monopólio, que ele mesmo marcou como dúvida, num teste que falha |
-| DeepSeek | | B | | | | | **Conversa ainda não feita** |
+| DeepSeek | DeepSeek-V4.1-Flash-1017 | B | Sim | Sim | 27/27 | 91,5% | — |
 | ChatGPT | GPT-6 | A | Sim | Sim | 49/52 | 93,0% | (1) dois testes reservaram às 7h do "dia atual", que já passou (o relógio está em 8h); (2) inventou que a zeladoria não pode reservar |
 | ChatGPT | GPT-6 | B | Sim | Sim | 34/34 | 94,4% | — |
 
@@ -73,7 +73,7 @@ Os 4 documentos vieram com as 3 partes pedidas, nos formatos "Como..., quero...,
 
 Fazer **depois** da conversa que falta (DeepSeek, caminho B), se ela também vier no formato certo:
 
-- [ ] Conversa do DeepSeek no caminho B feita e avaliada
+- [x] Conversa do DeepSeek no caminho B feita e avaliada
 - [ ] Prompts finais conferidos pelo grupo
 - [ ] Commit "T26: prompts congelados" com a tag `prompts-v1`. Hash: `________`
-- [ ] Figura dos prompts no artigo conferida com a versão final
+- [x] Figura dos prompts no artigo conferida com a versão final
