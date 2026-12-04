@@ -20,7 +20,8 @@ function ler(arquivo) {
         : `falta o arquivo ${relativo}.`,
     );
   }
-  return fs.readFileSync(arquivo, "utf8").trimEnd();
+  // \r\n -> \n: no Windows os arquivos ficam com CRLF; assim o prompt é igual em qualquer computador.
+  return fs.readFileSync(arquivo, "utf8").replace(/\r\n/g, "\n").trimEnd();
 }
 
 // Troca o marcador por uma função para que "$" dentro do código não seja interpretado.

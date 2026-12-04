@@ -10,6 +10,7 @@
 //
 // Veja execucao/LEIA-ME.md.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import readline from "node:readline/promises";
 import { spawnSync } from "node:child_process";
@@ -132,12 +133,22 @@ async function perguntarModelo(op, nomeLLM, sugestao) {
 
 // Tenta copiar o prompt para a área de transferência (Linux, macOS ou Windows).
 function copiar(texto) {
+  if (process.platform === "win32") {
+    // O "clip" do Windows estraga os acentos (lê o texto na codificação antiga do console).
+    // Por isso o texto vai para um arquivo UTF-8 e o PowerShell o coloca na área de transferência.
+    const temporario = path.join(os.tmpdir(), "prompt-llm.txt");
+    fs.writeFileSync(temporario, texto, "utf8");
+    const comando = `Get-Content -LiteralPath '${temporario.replace(/'/g, "''")}' -Raw -Encoding UTF8 | Set-Clipboard`;
+    const r = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", comando], {
+      stdio: "ignore",
+      timeout: 15000,
+    });
+    return r.status === 0;
+  }
   const opcoes =
     process.platform === "darwin"
       ? [["pbcopy", []]]
-      : process.platform === "win32"
-        ? [["clip", []]]
-        : [["wl-copy", []], ["xclip", ["-selection", "clipboard"]], ["xsel", ["--clipboard", "--input"]]];
+      : [["wl-copy", []], ["xclip", ["-selection", "clipboard"]], ["xsel", ["--clipboard", "--input"]]];
   for (const [comando, args] of opcoes) {
     const r = spawnSync(comando, args, { input: texto, stdio: ["pipe", "ignore", "ignore"], timeout: 5000 });
     if (r.status === 0) return true;
@@ -147,7 +158,14 @@ function copiar(texto) {
 
 // No terminal do VS Code, abre o arquivo onde a resposta deve ser colada.
 function abrirNoVSCode(arquivo) {
-  if (process.env.TERM_PROGRAM === "vscode") spawnSync("code", ["-r", arquivo], { stdio: "ignore", timeout: 10000 });
+  if (process.env.TERM_PROGRAM !== "vscode") return;
+  const opcoes = { stdio: "ignore", timeout: 10000 };
+  if (process.platform === "win32") {
+    // No Windows o comando "code" é um .cmd, que precisa ser chamado pelo cmd.exe.
+    spawnSync("cmd.exe", ["/d", "/s", "/c", `"code -r "${arquivo}""`], { ...opcoes, windowsVerbatimArguments: true });
+  } else {
+    spawnSync("code", ["-r", arquivo], opcoes);
+  }
 }
 
 const relativo = (arquivo) => path.relative(raiz, arquivo);
@@ -258,8 +276,10 @@ async function principal() {
 
     // Etapa já preparada: registrar a resposta, se já foi colada.
     if (meta.em_andamento?.etapa === etapa && fs.existsSync(arquivoPrompt)) {
-      const prompt = fs.readFileSync(arquivoPrompt, "utf8");
-      const resposta = fs.existsSync(arquivoResposta) ? fs.readFileSync(arquivoResposta, "utf8").trim() : "";
+      const prompt = fs.readFileSync(arquivoPrompt, "utf8").replace(/\r\n/g, "\n");
+      const resposta = fs.existsSync(arquivoResposta)
+        ? fs.readFileSync(arquivoResposta, "utf8").replace(/\r\n/g, "\n").trim()
+        : "";
       if (!resposta) {
         const copiado = copiar(prompt);
         fs.writeFileSync(path.join(raiz, "execucao", "prompt-pronto.txt"), prompt, "utf8");
@@ -303,7 +323,7 @@ async function principal() {
       etapa === "requisitos"
         ? null
         : rodada.caminho === "A"
-          ? fs.readFileSync(path.join(rodada.pasta, "requisitos.md"), "utf8")
+          ? fs.readFileSync(path.join(rodada.pasta, "requisitos.md"), "utf8").replace(/\r\n/g, "\n")
           : requisitosReferencia(rodada.sistema);
     const prompt = etapa === "requisitos" ? promptRequisitos(rodada.sistema) : promptTestes(rodada.sistema, requisitos);
     fs.mkdirSync(rodada.pasta, { recursive: true });
