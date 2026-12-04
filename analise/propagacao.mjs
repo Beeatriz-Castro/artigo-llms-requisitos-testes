@@ -48,7 +48,11 @@ const sistemaEscolhido = (s) => (sistemasPedidos ? sistemasPedidos.includes(s) :
 
 // 1) Chave e correções.
 const arquivoChave = path.join(pastaRequisitos, "chave-anonimizacao.csv");
-if (!fs.existsSync(arquivoChave)) parar("falta avaliacao/requisitos/chave-anonimizacao.csv (rode node avaliacao/anonimizar.mjs).");
+if (!fs.existsSync(arquivoChave))
+  parar(
+    "falta avaliacao/requisitos/chave-anonimizacao.csv. Peça a chave a quem a guarda e coloque-a nessa pasta " +
+      "(só depois que as correções estiverem prontas; veja avaliacao/LEIA-ME.md).",
+  );
 const chave = new Map(lerCsv(arquivoChave).map((c) => [c.codigo_anonimo, c]));
 
 const correcoes = fs

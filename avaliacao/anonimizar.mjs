@@ -12,6 +12,12 @@
 //     uma por item do gabarito (RF, RNF, AMB), para o avaliador preencher;
 //   - guarda a ligação código -> LLM em avaliacao/requisitos/chave-anonimizacao.csv.
 // Rodar de novo só acrescenta os documentos novos: códigos e notas já preenchidas não mudam.
+//
+//   --amostra 0.25   sorteia 25% dos documentos de cada sistema (pelo menos um de cada LLM) para o
+//                    segundo avaliador e cria avaliacao/requisitos/correcao-<sistema>-avaliador2.csv.
+//                    O sorteio usa a chave, por isso é feito aqui, sem ninguém precisar abri-la.
+//
+// A chave fica no .gitignore: ela NÃO vai para o GitHub até a análise (veja avaliacao/LEIA-ME.md).
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -35,10 +41,14 @@ function parar(mensagem) {
 }
 
 let sistemasPedidos = null;
+let fracaoAmostra = null;
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--sistema" && args[i + 1]) sistemasPedidos = args[++i].split(",").map((s) => s.trim());
-  else parar(`opção desconhecida: ${args[i]}. Uso: node avaliacao/anonimizar.mjs [--sistema nome1,nome2]`);
+  else if (args[i] === "--amostra" && args[i + 1]) {
+    fracaoAmostra = Number(args[++i]);
+    if (!(fracaoAmostra > 0 && fracaoAmostra <= 1)) parar("--amostra precisa ser um número entre 0 e 1 (ex.: 0.25).");
+  } else parar(`opção desconhecida: ${args[i]}. Uso: node avaliacao/anonimizar.mjs [--sistema nome1,nome2] [--amostra 0.25]`);
 }
 
 // Itens do gabarito: RF, RNF e AMB, em ordem.
@@ -101,6 +111,22 @@ for (const llm of fs.existsSync(pastaSaidas) ? fs.readdirSync(pastaSaidas) : [])
   }
 }
 
+// Proteção: se já existem documentos anonimizados mas a chave não está aqui (ela não vai para o
+// GitHub), rodar de novo daria códigos novos a tudo e estragaria a correção. Então para.
+const pastaDocumentos = path.join(pastaRequisitos, "documentos");
+const jaAnonimizou =
+  fs.existsSync(pastaDocumentos) &&
+  fs.readdirSync(pastaDocumentos).some((s) => {
+    const p = path.join(pastaDocumentos, s);
+    return fs.statSync(p).isDirectory() && fs.readdirSync(p).some((a) => a.endsWith(".md"));
+  });
+if (jaAnonimizou && !fs.existsSync(arquivoChave)) {
+  parar(
+    "os documentos já foram anonimizados, mas a chave (avaliacao/requisitos/chave-anonimizacao.csv) não está aqui.\n" +
+      "Ela fica com quem guarda a chave e só volta na análise. Não rode este script sem ela.",
+  );
+}
+
 const chave = fs.existsSync(arquivoChave) ? lerCsv(arquivoChave) : [];
 const jaFeitos = new Set(chave.map((c) => c.origem));
 const usados = new Set(chave.map((c) => c.codigo_anonimo));
@@ -146,7 +172,41 @@ for (const [sistema, codigos] of Object.entries(porSistema)) {
 }
 escreverCsv(arquivoChave, COLUNAS_CHAVE, chave);
 
+// Amostra do segundo avaliador: por sistema, um documento de cada LLM e o resto ao acaso.
+if (fracaoAmostra) {
+  const sistemas = [...new Set(chave.map((c) => c.sistema))].filter((s) =>
+    sistemasPedidos ? sistemasPedidos.includes(s) : s !== "piloto",
+  );
+  for (const sistema of sistemas) {
+    const arquivo2 = path.join(pastaRequisitos, `correcao-${sistema}-avaliador2.csv`);
+    if (fs.existsSync(arquivo2)) {
+      console.log(`${sistema}: a amostra do segundo avaliador já existe (correcao-${sistema}-avaliador2.csv); não foi sorteada de novo.`);
+      continue;
+    }
+    const docs = chave.filter((c) => c.sistema === sistema);
+    const total = Math.max(1, Math.round(docs.length * fracaoAmostra));
+    const embaralhar = (lista) => {
+      for (let i = lista.length - 1; i > 0; i--) {
+        const j = crypto.randomInt(i + 1);
+        [lista[i], lista[j]] = [lista[j], lista[i]];
+      }
+      return lista;
+    };
+    const escolhidos = [];
+    for (const llm of embaralhar([...new Set(docs.map((d) => d.llm))])) {
+      if (escolhidos.length < total) escolhidos.push(embaralhar(docs.filter((d) => d.llm === llm))[0]);
+    }
+    for (const d of embaralhar(docs.filter((d) => !escolhidos.includes(d)))) {
+      if (escolhidos.length < total) escolhidos.push(d);
+    }
+    const codigos = escolhidos.map((d) => d.codigo_anonimo).sort();
+    escreverCsv(arquivo2, COLUNAS_CORRECAO, codigos.flatMap((c) => linhasDeCorrecao(c, sistema)));
+    console.log(`${sistema}: ${codigos.length} de ${docs.length} documentos sorteados para o segundo avaliador (correcao-${sistema}-avaliador2.csv)`);
+  }
+}
+
 if (novos.length === 0) console.log("Nenhum documento novo para anonimizar.");
 const comNomes = chave.filter((c) => Number(c.nomes_trocados) > 0 && novos.some((n) => n.origem === c.origem));
 if (comNomes.length) console.log(`Em ${comNomes.length} documento(s), nomes de modelos foram trocados por [modelo].`);
-console.log("A chave (código -> LLM) está em avaliacao/requisitos/chave-anonimizacao.csv. Quem corrige não deve abri-la.");
+console.log("A chave (código -> LLM) está em avaliacao/requisitos/chave-anonimizacao.csv.");
+console.log("Ela não vai para o GitHub (.gitignore). Entregue a quem guarda a chave e apague a sua cópia; quem corrige não abre.");

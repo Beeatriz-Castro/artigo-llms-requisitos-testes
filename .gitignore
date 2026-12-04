@@ -29,3 +29,7 @@ execucao/prompt-pronto.txt
 
 # Prompt montado por execucao/montar-prompt.mjs (gerado de novo a cada uso)
 execucao/prompt-pronto.txt
+
+# Tabela código -> LLM da correção às cegas: só entra no repositório depois da análise
+# (git add -f avaliacao/requisitos/chave-anonimizacao.csv)
+avaliacao/requisitos/chave-anonimizacao.csv
