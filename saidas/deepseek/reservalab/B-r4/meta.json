@@ -8,20 +8,20 @@
   "sistema": "reservalab",
   "caminho": "B",
   "repeticao": 4,
-  "data": "2026-12-04T16:32:04-03:00",
+  "data": "2026-12-04T19:49:20-03:00",
   "parametros": "padrão da versão gratuita do site",
-  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "commit": "07e47864e612b9a2e4a7e3a37502eb1a81ae8607",
   "alteracoes_sem_commit": false,
   "etapas": {
     "testes": {
       "arquivo": "testes.test.ts",
-      "preparado_em": "2026-12-04T16:32:04-03:00",
-      "registrado_em": "2026-12-04T19:22:02-03:00",
+      "preparado_em": "2026-12-04T19:49:20-03:00",
+      "registrado_em": "2026-12-04T19:50:17-03:00",
       "modelo_tela": "DeepSeek-V4.1-Flash-1017",
       "prompt_sha256": "62e294b3f5ac6bf09b18bab9c6fe7ef0ad6aa5a28c7a8f6ada77b331dd2cd5c6",
       "caracteres_prompt": 12960,
-      "caracteres_resposta": 23514,
-      "extracao": "bloco de código"
+      "caracteres_resposta": 17104,
+      "extracao": "resposta inteira (sem bloco de código)"
     }
   },
   "em_andamento": null,

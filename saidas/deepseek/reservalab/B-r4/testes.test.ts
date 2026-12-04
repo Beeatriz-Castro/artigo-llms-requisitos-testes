@@ -1,12 +1,12 @@
-
+// arquivo: testes/sistema-reservas.test.ts
 import { SistemaReservas } from "../src/sistema-reservas";
 import { Laboratorio, Notificador, Usuario } from "../src/tipos";
 
 // ---------------------------------------------------------------------------
-// Preparação
+// Preparação (pode usar e adaptar à vontade)
 // ---------------------------------------------------------------------------
 
-// Cria datas no horário local.
+// Cria datas no horário local: d("2027-03-03 14:30") = 3 de março de 2027, 14h30.
 const d = (texto: string) => new Date(texto.replace(" ", "T"));
 
 const laboratorios: Laboratorio[] = [
@@ -22,14 +22,15 @@ const usuarios: Usuario[] = [
   { id: "coord", nome: "Profa. Helena", perfil: "COORDENACAO" },
 ];
 
+// Momento atual para o sistema. Para "avançar o tempo" dentro de um teste,
+// basta mudar esta variável (ex.: agora = d("2027-03-02 10:00");).
 let agora: Date;
 let notificador: { notificar: jest.Mock };
 let sistema: SistemaReservas;
 
 beforeEach(() => {
-  agora = d("2027-03-01 08:00");
-  notificador = { notificar: jest.fn() };
-
+  agora = d("2027-03-01 08:00"); // segunda-feira, 1º de março de 2027, 8h
+  notificador = { notificar: jest.fn() }; // registra as notificações enviadas
   sistema = new SistemaReservas({
     laboratorios,
     usuarios,
@@ -39,824 +40,353 @@ beforeEach(() => {
 });
 
 // ---------------------------------------------------------------------------
-// Funções auxiliares
-// ---------------------------------------------------------------------------
-
-const solicitar = (
-  usuarioId = "prof1",
-  laboratorioId = "INF1",
-  inicio = d("2027-03-03 10:00"),
-  fim = d("2027-03-03 12:00"),
-) => sistema.solicitarReserva(usuarioId, laboratorioId, inicio, fim);
-
-const reservar = (
-  usuarioId = "prof1",
-  laboratorioId = "INF1",
-  inicio = d("2027-03-03 10:00"),
-  fim = d("2027-03-03 12:00"),
-) => {
-  const resultado = solicitar(usuarioId, laboratorioId, inicio, fim);
-  expect(resultado.ok).toBe(true);
-
-  if (!resultado.ok) {
-    throw new Error("Não foi possível preparar a reserva do teste.");
-  }
-
-  return resultado.valor;
-};
-
-const cancelar = (usuarioId: string, reservaId: string) =>
-  sistema.cancelarReserva(usuarioId, reservaId);
-
-// ---------------------------------------------------------------------------
-// Testes
+// Escreva seus testes abaixo.
+// - Cada teste deve verificar um requisito ou critério que você escreveu na Tarefa 1.
+// - Verifique sucesso ou falha pelo campo "ok":
+//     expect(resultado.ok).toBe(true);   ou   expect(resultado.ok).toBe(false);
+// - Não teste o texto das mensagens de erro (ele não é padronizado).
 // ---------------------------------------------------------------------------
 
 describe("ReservaLab", () => {
-
   // -------------------------------------------------------------------------
-  // HU-01 - Solicitação de reservas e permissões
+  // HU-01: Professores e monitores fazem reservas; coordenação não.
   // -------------------------------------------------------------------------
-
-  describe("HU-01 - Solicitação de reservas", () => {
-    test("deve permitir que um professor reserve um laboratório disponível", () => {
-      const resultado = solicitar();
-
-      expect(resultado.ok).toBe(true);
-
-      if (resultado.ok) {
-        expect(resultado.valor.status).toBe("ATIVA");
-        expect(resultado.valor.usuarioId).toBe("prof1");
-        expect(resultado.valor.laboratorioId).toBe("INF1");
+  describe("HU-01 — quem pode reservar", () => {
+    test("professor com laboratório livre e pedido válido tem reserva aceita e ativa", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(true);
+      if (r.ok) {
+        expect(r.valor.status).toBe("ATIVA");
+        expect(r.valor.laboratorioId).toBe("INF1");
+        expect(r.valor.usuarioId).toBe("prof1");
       }
     });
 
-    test("deve permitir que um monitor reserve um laboratório disponível", () => {
-      const resultado = solicitar("mon1");
-
-      expect(resultado.ok).toBe(true);
-    });
-
-    test("deve recusar uma reserva solicitada pela coordenação", () => {
-      const resultado = solicitar("coord");
-
-      expect(resultado.ok).toBe(false);
-    });
-
-    test("deve recusar uma reserva solicitada por um usuário inexistente", () => {
-      const resultado = solicitar("aluno1");
-
-      expect(resultado.ok).toBe(false);
-    });
-
-    test("deve recusar uma reserva para um laboratório inexistente", () => {
-      const resultado = solicitar("prof1", "LAB_INEXISTENTE");
-
-      expect(resultado.ok).toBe(false);
+    test("coordenação não pode fazer reserva", () => {
+      const r = sistema.solicitarReserva("coord", "INF1", d("2027-03-03 10:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(false);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-02 - Duração máxima de quatro horas
+  // HU-02: no máximo 4 horas por reserva.
   // -------------------------------------------------------------------------
-
-  describe("HU-02 - Duração máxima das reservas", () => {
-    test("deve aceitar uma reserva de exatamente quatro horas", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 14:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+  describe("HU-02 — limite de 4 horas", () => {
+    test("professor pode reservar exatamente 4 horas", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 14:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve recusar uma reserva com duração superior a quatro horas", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 14:01"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("professor não pode reservar mais de 4 horas", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 14:01"));
+      expect(r.ok).toBe(false);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-03 - Restrições específicas para monitores
+  // HU-03: monitores só em informática e no máximo 2 horas.
   // -------------------------------------------------------------------------
-
-  describe("HU-03 - Reservas de monitores", () => {
-    test("deve aceitar uma reserva de exatamente duas horas em informática", () => {
-      const resultado = solicitar(
-        "mon1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+  describe("HU-03 — regras de monitor", () => {
+    test("monitor pode reservar exatamente 2 horas em laboratório de informática", () => {
+      const r = sistema.solicitarReserva("mon1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve recusar uma reserva de monitor superior a duas horas", () => {
-      const resultado = solicitar(
-        "mon1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:01"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("monitor não pode reservar mais de 2 horas", () => {
+      const r = sistema.solicitarReserva("mon1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 12:01"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve recusar uma reserva de monitor em laboratório que não seja de informática", () => {
-      const resultado = solicitar(
-        "mon1",
-        "QUI",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("monitor não pode reservar laboratório que não é de informática", () => {
+      const r = sistema.solicitarReserva("mon1", "QUI", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve aceitar uma reserva de professor de três horas em laboratório que não seja de informática", () => {
-      const resultado = solicitar(
-        "prof1",
-        "QUI",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 13:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("professor pode reservar 3 horas em laboratório que não é de informática", () => {
+      const r = sistema.solicitarReserva("prof1", "QUI", d("2027-03-03 10:00"), d("2027-03-03 13:00"));
+      expect(r.ok).toBe(true);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-04 - Antecedência mínima e máxima
+  // HU-04: antecedência entre 24h e 30 dias.
   // -------------------------------------------------------------------------
-
-  describe("HU-04 - Antecedência das reservas", () => {
-    test("deve aceitar uma reserva com exatamente 24 horas de antecedência", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-02 08:00"),
-        d("2027-03-02 10:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+  describe("HU-04 — antecedência", () => {
+    // agora = 2027-03-01 08:00
+    test("exatamente 24 horas de antecedência é aceito", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-02 08:00"), d("2027-03-02 10:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve recusar uma reserva com menos de 24 horas de antecedência", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-02 07:59"),
-        d("2027-03-02 09:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("menos de 24 horas de antecedência é recusado", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-02 07:59"), d("2027-03-02 09:59"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve aceitar uma reserva com exatamente 30 dias de antecedência", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-31 08:00"),
-        d("2027-03-31 10:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("exatamente 30 dias de antecedência é aceito", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-31 08:00"), d("2027-03-31 10:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve recusar uma reserva com mais de 30 dias de antecedência", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-31 08:01"),
-        d("2027-03-31 10:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("mais de 30 dias de antecedência é recusado", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-31 08:01"), d("2027-03-31 10:01"));
+      expect(r.ok).toBe(false);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-05 - Horários de funcionamento
+  // HU-05: horário de funcionamento.
+  // Seg-Sex 7h-22h; Sáb 7h-12h; Dom fechado. Não pode atravessar dias.
   // -------------------------------------------------------------------------
-
-  describe("HU-05 - Horários de funcionamento dos laboratórios", () => {
-    test("deve aceitar uma reserva de segunda a sexta começando às 7h", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 07:00"),
-        d("2027-03-03 09:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+  describe("HU-05 — horário de funcionamento", () => {
+    // 2027-03-03 é quarta-feira; 2027-03-06 é sábado; 2027-03-07 é domingo.
+    test("segunda a sexta: 7h às 9h é aceito", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 07:00"), d("2027-03-03 09:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve aceitar uma reserva de segunda a sexta terminando às 22h", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 20:00"),
-        d("2027-03-03 22:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("segunda a sexta: 20h às 22h é aceito", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 20:00"), d("2027-03-03 22:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve recusar uma reserva que começa antes das 7h em dia útil", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 06:59"),
-        d("2027-03-03 08:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("segunda a sexta: começar antes das 7h é recusado", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 06:59"), d("2027-03-03 08:59"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve recusar uma reserva que termina depois das 22h em dia útil", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 21:00"),
-        d("2027-03-03 22:01"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("segunda a sexta: terminar depois das 22h é recusado", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 21:00"), d("2027-03-03 22:01"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve aceitar uma reserva no sábado dentro do horário de funcionamento", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-06 08:00"),
-        d("2027-03-06 12:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("sábado: 8h ao meio-dia é aceito", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-06 08:00"), d("2027-03-06 12:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve recusar uma reserva no sábado que termina depois do meio-dia", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-06 10:00"),
-        d("2027-03-06 12:01"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("sábado: terminar depois do meio-dia é recusado", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-06 11:00"), d("2027-03-06 12:01"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve recusar qualquer reserva no domingo", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-07 10:00"),
-        d("2027-03-07 12:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("domingo: qualquer horário é recusado", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-07 10:00"), d("2027-03-07 12:00"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve recusar uma reserva que começa em um dia e termina no seguinte", () => {
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 21:00"),
-        d("2027-03-04 01:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("reserva que atravessa dias é recusada", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 21:00"), d("2027-03-04 08:00"));
+      expect(r.ok).toBe(false);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-06 - Conflitos de horário
+  // HU-06: conflito de horários no mesmo laboratório.
   // -------------------------------------------------------------------------
-
-  describe("HU-06 - Conflitos entre reservas", () => {
-    test("deve recusar uma reserva com sobreposição parcial no início", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = solicitar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 09:00"),
-        d("2027-03-03 11:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+  describe("HU-06 — conflitos de horário", () => {
+    beforeEach(() => {
+      const base = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 12:00"));
+      expect(base.ok).toBe(true);
     });
 
-    test("deve recusar uma reserva com sobreposição parcial no final", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = solicitar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 11:00"),
-        d("2027-03-03 13:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("sobreposição no início (11h-13h) é recusada", () => {
+      const r = sistema.solicitarReserva("prof2", "INF1", d("2027-03-03 11:00"), d("2027-03-03 13:00"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve aceitar uma reserva que começa exatamente quando a anterior termina", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = solicitar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 12:00"),
-        d("2027-03-03 13:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("sobreposição no fim (9h-11h) é recusada", () => {
+      const r = sistema.solicitarReserva("prof2", "INF1", d("2027-03-03 09:00"), d("2027-03-03 11:00"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve aceitar uma reserva que termina exatamente quando a anterior começa", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = solicitar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 08:00"),
-        d("2027-03-03 10:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("começar quando a outra termina (12h-13h) é aceito", () => {
+      const r = sistema.solicitarReserva("prof2", "INF1", d("2027-03-03 12:00"), d("2027-03-03 13:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve aceitar reservas simultâneas em laboratórios diferentes", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = solicitar(
-        "prof2",
-        "INF2",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("terminar quando a outra começa (8h-10h) é aceito", () => {
+      const r = sistema.solicitarReserva("prof2", "INF1", d("2027-03-03 08:00"), d("2027-03-03 10:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve permitir uma nova reserva no horário de uma reserva cancelada", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
+    test("outro laboratório no mesmo horário é aceito", () => {
+      const r = sistema.solicitarReserva("prof2", "INF2", d("2027-03-03 10:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(true);
+    });
 
-      const cancelamento = cancelar("prof1", reserva.id);
-      expect(cancelamento.ok).toBe(true);
+    test("após cancelamento, o horário fica livre", () => {
+      const listar = sistema.listarReservas("INF1", d("2027-03-03 00:00"));
+      const reservaId = listar[0].id;
+      const cancel = sistema.cancelarReserva("prof1", reservaId);
+      expect(cancel.ok).toBe(true);
 
-      const resultado = solicitar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+      const r = sistema.solicitarReserva("prof2", "INF1", d("2027-03-03 10:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(true);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-07 - Limite de três reservas futuras por pessoa
+  // HU-07: limite de 3 reservas futuras por pessoa.
   // -------------------------------------------------------------------------
+  describe("HU-07 — limite de reservas futuras", () => {
+    const criarTres = (usuarioId: string) => {
+      const pedidos: Array<[string, string, string]> = [
+        ["2027-03-03 08:00", "2027-03-03 09:00", "INF1"],
+        ["2027-03-03 09:00", "2027-03-03 10:00", "INF1"],
+        ["2027-03-03 10:00", "2027-03-03 11:00", "INF1"],
+      ];
+      for (const [ini, fim, lab] of pedidos) {
+        const r = sistema.solicitarReserva(usuarioId, lab, d(ini), d(fim));
+        expect(r.ok).toBe(true);
+      }
+    };
 
-  describe("HU-07 - Limite de reservas futuras por usuário", () => {
-    test("deve recusar uma quarta reserva futura para o mesmo professor", () => {
-      reservar("prof1", "INF1", d("2027-03-03 08:00"), d("2027-03-03 09:00"));
-      reservar("prof1", "INF2", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
-      reservar("prof1", "QUI", d("2027-03-03 12:00"), d("2027-03-03 13:00"));
-
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-04 08:00"),
-        d("2027-03-04 09:00"),
-      );
-
-      expect(resultado.ok).toBe(false);
+    test("quarta reserva futura do mesmo professor é recusada", () => {
+      criarTres("prof1");
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 11:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(false);
     });
 
-    test("deve permitir que outro professor reserve mesmo quando o primeiro atingiu o limite", () => {
-      reservar("prof1", "INF1", d("2027-03-03 08:00"), d("2027-03-03 09:00"));
-      reservar("prof1", "INF2", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
-      reservar("prof1", "QUI", d("2027-03-03 12:00"), d("2027-03-03 13:00"));
-
-      const resultado = solicitar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 08:00"),
-        d("2027-03-03 09:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+    test("outro professor ainda pode reservar", () => {
+      criarTres("prof1");
+      const r = sistema.solicitarReserva("prof2", "INF1", d("2027-03-03 11:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve permitir uma nova reserva após o cancelamento de uma das três reservas futuras", () => {
-      const reserva1 = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 08:00"),
-        d("2027-03-03 09:00"),
-      );
+    test("após cancelar uma, o professor pode pedir outra", () => {
+      criarTres("prof1");
+      const listar = sistema.listarReservas("INF1", d("2027-03-03 00:00"));
+      const cancel = sistema.cancelarReserva("prof1", listar[0].id);
+      expect(cancel.ok).toBe(true);
 
-      reservar("prof1", "INF2", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
-      reservar("prof1", "QUI", d("2027-03-03 12:00"), d("2027-03-03 13:00"));
-
-      const cancelamento = cancelar("prof1", reserva1.id);
-      expect(cancelamento.ok).toBe(true);
-
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-04 08:00"),
-        d("2027-03-04 09:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 11:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(true);
     });
 
-    test("deve permitir uma nova reserva quando uma das três reservas já começou", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-02 09:00"),
-        d("2027-03-02 11:00"),
-      );
+    test("reserva que já começou não conta para o limite", () => {
+      criarTres("prof1");
+      // Avança o tempo para depois do início da primeira reserva (08:00).
+      agora = d("2027-03-03 08:30");
 
-      agora = d("2027-03-02 10:00");
-
-      reservar(
-        "prof1",
-        "INF2",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 11:00"),
-      );
-
-      reservar(
-        "prof1",
-        "QUI",
-        d("2027-03-04 10:00"),
-        d("2027-03-04 11:00"),
-      );
-
-      const resultado = solicitar(
-        "prof1",
-        "INF1",
-        d("2027-03-05 10:00"),
-        d("2027-03-05 11:00"),
-      );
-
-      expect(resultado.ok).toBe(true);
+      const r = sistema.solicitarReserva("prof1", "QUI", d("2027-03-03 11:00"), d("2027-03-03 12:00"));
+      expect(r.ok).toBe(true);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-08 - Cancelamento de reservas
+  // HU-08: cancelamento.
   // -------------------------------------------------------------------------
+  describe("HU-08 — cancelamento", () => {
+    const criarReserva = (usuarioId: string, ini: string, fim: string, lab = "INF1"): string => {
+      const r = sistema.solicitarReserva(usuarioId, lab, d(ini), d(fim));
+      expect(r.ok).toBe(true);
+      if (!r.ok) throw new Error("reserva deveria ter sido criada");
+      return r.valor.id;
+    };
 
-  describe("HU-08 - Cancelamento de reservas", () => {
-    test("deve permitir que o responsável cancele sua reserva exatamente duas horas antes do início", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
+    test("autor cancela com exatamente 2 horas de antecedência", () => {
+      const id = criarReserva("prof1", "2027-03-03 10:00", "2027-03-03 11:00");
       agora = d("2027-03-03 08:00");
-
-      const resultado = cancelar("prof1", reserva.id);
-
-      expect(resultado.ok).toBe(true);
-
-      if (resultado.ok) {
-        expect(resultado.valor.status).toBe("CANCELADA");
-      }
+      const r = sistema.cancelarReserva("prof1", id);
+      expect(r.ok).toBe(true);
+      if (r.ok) expect(r.valor.status).toBe("CANCELADA");
     });
 
-    test("deve recusar o cancelamento pelo responsável com menos de duas horas de antecedência", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
+    test("autor não cancela com menos de 2 horas de antecedência", () => {
+      const id = criarReserva("prof1", "2027-03-03 10:00", "2027-03-03 11:00");
       agora = d("2027-03-03 08:01");
-
-      const resultado = cancelar("prof1", reserva.id);
-
-      expect(resultado.ok).toBe(false);
+      const r = sistema.cancelarReserva("prof1", id);
+      expect(r.ok).toBe(false);
     });
 
-    test("deve recusar o cancelamento por outro professor", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = cancelar("prof2", reserva.id);
-
-      expect(resultado.ok).toBe(false);
+    test("outro professor não pode cancelar reserva alheia", () => {
+      const id = criarReserva("prof1", "2027-03-03 10:00", "2027-03-03 11:00");
+      agora = d("2027-03-03 07:00");
+      const r = sistema.cancelarReserva("prof2", id);
+      expect(r.ok).toBe(false);
     });
 
-    test("deve permitir que a coordenação cancele uma reserva com menos de duas horas de antecedência", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      agora = d("2027-03-03 09:00");
-
-      const resultado = cancelar("coord", reserva.id);
-
-      expect(resultado.ok).toBe(true);
-
-      if (resultado.ok) {
-        expect(resultado.valor.status).toBe("CANCELADA");
-      }
+    test("coordenação cancela mesmo com menos de 2 horas", () => {
+      const id = criarReserva("prof1", "2027-03-03 10:00", "2027-03-03 11:00");
+      agora = d("2027-03-03 09:30");
+      const r = sistema.cancelarReserva("coord", id);
+      expect(r.ok).toBe(true);
     });
 
-    test("deve permitir que a coordenação cancele uma reserva que já começou", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
+    test("coordenação cancela reserva já iniciada", () => {
+      const id = criarReserva("prof1", "2027-03-03 10:00", "2027-03-03 11:00");
       agora = d("2027-03-03 10:30");
-
-      const resultado = cancelar("coord", reserva.id);
-
-      expect(resultado.ok).toBe(true);
-    });
-
-    test("deve recusar o cancelamento de uma reserva inexistente", () => {
-      const resultado = cancelar("prof1", "RESERVA_INEXISTENTE");
-
-      expect(resultado.ok).toBe(false);
-    });
-
-    test("deve recusar o cancelamento de uma reserva já cancelada pelo responsável", () => {
-      const reserva = reservar();
-
-      const primeiroCancelamento = cancelar("prof1", reserva.id);
-      expect(primeiroCancelamento.ok).toBe(true);
-
-      const segundoCancelamento = cancelar("prof1", reserva.id);
-
-      expect(segundoCancelamento.ok).toBe(false);
+      const r = sistema.cancelarReserva("coord", id);
+      expect(r.ok).toBe(true);
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-09 - Notificação ao técnico
+  // HU-09: notificação ao técnico em cancelamentos.
   // -------------------------------------------------------------------------
+  describe("HU-09 — notificação do técnico", () => {
+    test("cancelamento bem-sucedido notifica o técnico do laboratório", () => {
+      const r = sistema.solicitarReserva("prof1", "QUI", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
+      expect(r.ok).toBe(true);
+      if (!r.ok) return;
 
-  describe("HU-09 - Notificações de cancelamento", () => {
-    test("deve notificar o técnico responsável pelo laboratório após um cancelamento", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = cancelar("prof1", reserva.id);
-
-      expect(resultado.ok).toBe(true);
-      expect(notificador.notificar).toHaveBeenCalledTimes(1);
-      expect(notificador.notificar).toHaveBeenCalledWith(
-        "tec.inf1@ufc.br",
-        expect.any(String),
-      );
-    });
-
-    test("deve notificar o técnico correspondente ao laboratório da reserva", () => {
-      const reserva = reservar(
-        "prof1",
-        "QUI",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = cancelar("coord", reserva.id);
-
-      expect(resultado.ok).toBe(true);
-      expect(notificador.notificar).toHaveBeenCalledTimes(1);
+      const cancel = sistema.cancelarReserva("prof1", r.valor.id);
+      expect(cancel.ok).toBe(true);
       expect(notificador.notificar).toHaveBeenCalledWith(
         "tec.qui@ufc.br",
         expect.any(String),
       );
     });
 
-    test("não deve enviar notificações quando o cancelamento é recusado", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
+    test("cancelamento recusado não gera notificação", () => {
+      const r = sistema.solicitarReserva("prof1", "QUI", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
+      expect(r.ok).toBe(true);
+      if (!r.ok) return;
 
-      agora = d("2027-03-03 09:00");
-
-      const resultado = cancelar("prof1", reserva.id);
-
-      expect(resultado.ok).toBe(false);
-      expect(notificador.notificar).not.toHaveBeenCalled();
-    });
-
-    test("não deve notificar o técnico quando outro professor tenta cancelar a reserva", () => {
-      const reserva = reservar();
-
-      const resultado = cancelar("prof2", reserva.id);
-
-      expect(resultado.ok).toBe(false);
+      agora = d("2027-03-03 09:30");
+      const cancel = sistema.cancelarReserva("prof1", r.valor.id);
+      expect(cancel.ok).toBe(false);
       expect(notificador.notificar).not.toHaveBeenCalled();
     });
   });
 
   // -------------------------------------------------------------------------
-  // HU-10 - Consulta e ordenação das reservas
+  // HU-10: listagem por laboratório e dia.
   // -------------------------------------------------------------------------
+  describe("HU-10 — listagem de reservas", () => {
+    test("reservas aparecem em ordem de horário de início", () => {
+      sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
+      sistema.solicitarReserva("prof2", "INF1", d("2027-03-03 08:00"), d("2027-03-03 09:00"));
+      sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 13:00"), d("2027-03-03 14:00"));
 
-  describe("HU-10 - Consulta de reservas por laboratório e data", () => {
-    test("deve retornar as reservas de um laboratório em ordem crescente de horário de início", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 14:00"),
-        d("2027-03-03 15:00"),
-      );
-
-      reservar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 08:00"),
-        d("2027-03-03 09:00"),
-      );
-
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 11:00"),
-      );
-
-      const resultado = sistema.listarReservas(
-        "INF1",
-        d("2027-03-03 00:00"),
-      );
-
-      expect(resultado).toHaveLength(3);
-      expect(resultado[0].inicio.getTime()).toBe(d("2027-03-03 08:00").getTime());
-      expect(resultado[1].inicio.getTime()).toBe(d("2027-03-03 10:00").getTime());
-      expect(resultado[2].inicio.getTime()).toBe(d("2027-03-03 14:00").getTime());
+      const lista = sistema.listarReservas("INF1", d("2027-03-03 00:00"));
+      expect(lista.map((r) => r.inicio.getTime())).toEqual([
+        d("2027-03-03 08:00").getTime(),
+        d("2027-03-03 10:00").getTime(),
+        d("2027-03-03 13:00").getTime(),
+      ]);
     });
 
-    test("não deve retornar reservas canceladas", () => {
-      const reserva = reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
+    test("reserva cancelada não aparece na listagem", () => {
+      const r = sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
+      expect(r.ok).toBe(true);
+      if (!r.ok) return;
 
-      reservar(
-        "prof2",
-        "INF1",
-        d("2027-03-03 14:00"),
-        d("2027-03-03 16:00"),
-      );
-
-      const cancelamento = cancelar("prof1", reserva.id);
-      expect(cancelamento.ok).toBe(true);
-
-      const resultado = sistema.listarReservas(
-        "INF1",
-        d("2027-03-03 00:00"),
-      );
-
-      expect(resultado).toHaveLength(1);
-      expect(resultado[0].status).toBe("ATIVA");
+      sistema.cancelarReserva("prof1", r.valor.id);
+      const lista = sistema.listarReservas("INF1", d("2027-03-03 00:00"));
+      expect(lista).toHaveLength(0);
     });
 
-    test("não deve retornar reservas de outros laboratórios", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
+    test("reservas de outros laboratórios ou de outros dias não aparecem", () => {
+      sistema.solicitarReserva("prof1", "INF1", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
+      sistema.solicitarReserva("prof2", "INF2", d("2027-03-03 10:00"), d("2027-03-03 11:00"));
+      sistema.solicitarReserva("prof2", "INF1", d("2027-03-04 10:00"), d("2027-03-04 11:00"));
 
-      reservar(
-        "prof2",
-        "INF2",
-        d("2027-03-03 14:00"),
-        d("2027-03-03 16:00"),
-      );
-
-      const resultado = sistema.listarReservas(
-        "INF1",
-        d("2027-03-03 00:00"),
-      );
-
-      expect(resultado).toHaveLength(1);
-      expect(resultado[0].laboratorioId).toBe("INF1");
-    });
-
-    test("não deve retornar reservas de outros dias", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      reservar(
-        "prof2",
-        "INF1",
-        d("2027-03-04 10:00"),
-        d("2027-03-04 12:00"),
-      );
-
-      const resultado = sistema.listarReservas(
-        "INF1",
-        d("2027-03-03 00:00"),
-      );
-
-      expect(resultado).toHaveLength(1);
-      expect(resultado[0].inicio.getDate()).toBe(3);
-    });
-
-    test("deve retornar uma lista vazia quando não existem reservas para o laboratório e dia consultados", () => {
-      const resultado = sistema.listarReservas(
-        "INF1",
-        d("2027-03-03 00:00"),
-      );
-
-      expect(resultado).toEqual([]);
-    });
-
-    test("não deve retornar reservas de um laboratório diferente mesmo que estejam no mesmo dia e horário", () => {
-      reservar(
-        "prof1",
-        "INF1",
-        d("2027-03-03 10:00"),
-        d("2027-03-03 12:00"),
-      );
-
-      const resultado = sistema.listarReservas(
-        "QUI",
-        d("2027-03-03 00:00"),
-      );
-
-      expect(resultado).toHaveLength(0);
+      const lista = sistema.listarReservas("INF1", d("2027-03-03 00:00"));
+      expect(lista).toHaveLength(1);
+      expect(lista[0].laboratorioId).toBe("INF1");
+      expect(lista[0].inicio.getTime()).toBe(d("2027-03-03 10:00").getTime());
     });
   });
-
 });

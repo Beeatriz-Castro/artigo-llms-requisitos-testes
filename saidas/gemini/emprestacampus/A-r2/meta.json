@@ -30,7 +30,8 @@
       "prompt_sha256": "aa72b20d8f4ed28f6ba4242d9bb5515482b45db04f33fd55b99d99cd8d82b92c",
       "caracteres_prompt": 16155,
       "caracteres_resposta": 17707,
-      "extracao": "maior de 8 blocos de código (conferir)"
+      "extracao": "código partido em 8 blocos pela cópia: marcas ``` removidas",
+      "reextraido_em": "2026-12-04T22:48:16.508Z"
     }
   },
   "em_andamento": null,

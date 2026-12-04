@@ -21,7 +21,8 @@
       "prompt_sha256": "e497eedc28bf1c684cdb9168dc244a082e4cff3d012a4cea9db41e178a0c1f4d",
       "caracteres_prompt": 16053,
       "caracteres_resposta": 22477,
-      "extracao": "maior de 10 blocos de código (conferir)"
+      "extracao": "código partido em 10 blocos pela cópia: marcas ``` removidas",
+      "reextraido_em": "2026-12-04T22:48:16.530Z"
     }
   },
   "em_andamento": null,
