@@ -27,7 +27,7 @@
 | Gemini | | A | | | | | |
 | Gemini | | B | | | | | |
 | DeepSeek | | A | | | | | |
-| DeepSeek | | B | | | | | |
+| DeepSeek | DeepSeek-V4.1-Flash-1017 | B | Sim | Sim | 27/27 | 91,5% | — |
 | ChatGPT | | A | | | | | |
 | ChatGPT | | B | | | | | |
 

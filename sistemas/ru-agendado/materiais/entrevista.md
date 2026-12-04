@@ -4,7 +4,7 @@
 
 **Ana:** Bom dia, dona Fátima. Obrigada por receber a gente. Como funciona hoje o restaurante universitário?
 
-**Fátima:** Bom dia! Hoje ninguém reserva nada. O aluno chega, pega a fila e come. O problema é que a gente nunca sabe quantas pessoas vêm. Tem dia que sobra comida e vai tudo pro lixo, e tem dia que falta e o pessoal do fim da fila fica sem almoço.
+**Fátima:** Bom dia! Hoje ninguém reserva nada. O aluno chega, pega a fila e come. O problema é que a gente nunca sabe quantas pessoas vêm. Tem dia que sobra comida e vai tudo pro lixo, e tem dia que falta e o pessoal do fim da fila fica sem almoço.   
 
 **Ana:** E a ideia é que o sistema resolva isso?
 
