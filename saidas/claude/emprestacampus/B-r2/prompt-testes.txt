@@ -1,0 +1,295 @@
+Você vai escrever testes automatizados em TypeScript, com Jest, para o sistema descrito pelos requisitos abaixo. Você não tem acesso à implementação, apenas à interface. Siga estas regras:
+(1) escreva testes que verifiquem os requisitos, com casos de sucesso e de falha;
+(2) use o arquivo-base fornecido e mantenha a preparação do sistema;
+(3) verifique sucesso ou falha apenas pelo campo ok do resultado e não teste o texto das mensagens de erro;
+(4) responda somente com o conteúdo completo do arquivo de testes.
+
+Interface:
+// arquivo: src/tipos.ts
+export type Perfil = "ESTUDANTE" | "PROFESSOR" | "TECNICO";
+
+export type CategoriaEquipamento = "NOTEBOOK" | "CAMERA" | "PROJETOR";
+
+export interface Usuario {
+  id: string;
+  nome: string;
+  perfil: Perfil;
+  email: string;
+}
+
+export interface Equipamento {
+  id: string;
+  nome: string;
+  categoria: CategoriaEquipamento;
+}
+
+export interface Emprestimo {
+  id: string;
+  usuarioId: string;
+  equipamentoId: string;
+  inicio: Date;
+  fim: Date;
+  status: "ATIVO" | "CANCELADO";
+}
+
+export type Resultado<T> =
+  | { ok: true; dados: T }
+  | { ok: false; erro: string };
+
+export interface Notificador {
+  enviar(destinatario: string, assunto: string, mensagem: string): void;
+}
+
+export interface Relogio {
+  agora(): Date;
+}
+
+export interface OpcoesSistema {
+  usuarios: Usuario[];
+  equipamentos: Equipamento[];
+  notificador: Notificador;
+  relogio: Relogio;
+}
+
+// arquivo: src/sistema-emprestacampus.ts
+// Interface do sistema EmprestaCampus.
+//
+// A implementação real NÃO está disponível nesta tarefa. Escreva os testes com base
+// nos requisitos que VOCÊ escreveu na Tarefa 1. Depois, os seus testes serão executados
+// contra a implementação real do sistema.
+
+import { Emprestimo, OpcoesSistema, Resultado } from "./tipos";
+
+export class SistemaEmprestaCampus {
+  constructor(_opcoes: OpcoesSistema) {}
+
+  /**
+   * Um usuário (estudante, professor ou técnico) pede o empréstimo de um equipamento,
+   * da retirada ("inicio") até a devolução ("fim").
+   */
+  solicitarEmprestimo(
+    _usuarioId: string,
+    _equipamentoId: string,
+    _inicio: Date,
+    _fim: Date
+  ): Resultado<Emprestimo> {
+    throw new Error("Não implementado");
+  }
+
+  /** Um usuário pede o cancelamento de um empréstimo. */
+  cancelarEmprestimo(
+    _usuarioId: string,
+    _emprestimoId: string
+  ): Resultado<Emprestimo> {
+    throw new Error("Não implementado");
+  }
+
+  /** Consulta os empréstimos de um equipamento em uma data. */
+  listarAgendaEquipamento(_equipamentoId: string, _data: Date): Emprestimo[] {
+    throw new Error("Não implementado");
+  }
+}
+
+Arquivo-base:
+// arquivo: testes/sistema-emprestacampus.test.ts
+import { SistemaEmprestaCampus } from "../src/sistema-emprestacampus";
+import { Equipamento, Notificador, Relogio, Usuario } from "../src/tipos";
+
+// ---------------------------------------------------------------------------
+// Preparação (pode usar e adaptar à vontade)
+// ---------------------------------------------------------------------------
+
+// Cria datas no horário local: d("2027-03-03 14:30") = 3 de março de 2027, 14h30.
+export function d(texto: string): Date {
+  const [data, hora] = texto.split(" ");
+  const [ano, mes, dia] = data.split("-").map(Number);
+  const [h, m] = (hora ?? "00:00").split(":").map(Number);
+  return new Date(ano, mes - 1, dia, h, m, 0, 0);
+}
+
+// Monta o sistema com os dados de exemplo. O momento atual começa em segunda-feira,
+// 1º de março de 2027, 8h. Para "avançar o tempo", use relogio.definir(d("2027-03-02 10:00")).
+// Os e-mails enviados ficam registrados em "avisos".
+export function criarAmbiente(agoraInicial: Date = d("2027-03-01 08:00")) {
+  let atual = new Date(agoraInicial.getTime());
+
+  const relogio: Relogio & { definir(novaData: Date): void } = {
+    agora: () => new Date(atual.getTime()),
+    definir: (novaData: Date) => {
+      atual = new Date(novaData.getTime());
+    },
+  };
+
+  const avisos: Array<{ destinatario: string; assunto: string; mensagem: string }> = [];
+  const notificador: Notificador = {
+    enviar: (destinatario, assunto, mensagem) => {
+      avisos.push({ destinatario, assunto, mensagem });
+    },
+  };
+
+  const usuarios: Usuario[] = [
+    { id: "est1", nome: "Ana", perfil: "ESTUDANTE", email: "ana@campus.edu" },
+    { id: "est2", nome: "Bruno", perfil: "ESTUDANTE", email: "bruno@campus.edu" },
+    { id: "prof1", nome: "Carlos", perfil: "PROFESSOR", email: "carlos@campus.edu" },
+    { id: "tec1", nome: "Diego", perfil: "TECNICO", email: "diego@campus.edu" },
+  ];
+
+  const equipamentos: Equipamento[] = [
+    { id: "NB1", nome: "Notebook Dell 01", categoria: "NOTEBOOK" },
+    { id: "CAM1", nome: "Câmera Canon 01", categoria: "CAMERA" },
+    { id: "PROJ1", nome: "Projetor Epson 01", categoria: "PROJETOR" },
+  ];
+
+  const sistema = new SistemaEmprestaCampus({
+    usuarios,
+    equipamentos,
+    notificador,
+    relogio,
+  });
+
+  return { sistema, relogio, avisos };
+}
+
+// ---------------------------------------------------------------------------
+// Escreva seus testes abaixo.
+// - Cada teste deve verificar um requisito ou critério que você escreveu na Tarefa 1.
+// - Verifique sucesso ou falha pelo campo "ok":
+//     expect(resultado.ok).toBe(true);   ou   expect(resultado.ok).toBe(false);
+// - Não teste o texto das mensagens de erro (ele não é padronizado).
+// ---------------------------------------------------------------------------
+
+describe("EmprestaCampus", () => {
+  test.todo("escreva seus testes aqui");
+});
+
+Requisitos:
+# EmprestaCampus — Requisitos
+
+## Histórias de Usuário
+
+### HU-01 — Solicitar empréstimo de equipamento
+**Como** estudante ou professor,  
+**quero** solicitar o empréstimo de um equipamento informando o equipamento, o horário de retirada e o horário de devolução,  
+**para** utilizar o recurso do campus nas minhas atividades acadêmicas.
+
+**Critérios de aceitação:**
+- **Dado** um estudante ou professor cadastrado e um equipamento disponível, **quando** solicita um empréstimo informando equipamento, horário de início e horário de fim dentro das regras do sistema, **então** o empréstimo é registrado como ativo.
+- **Dado** um técnico do setor, **quando** tenta solicitar um empréstimo para si, **então** a operação é recusada.
+
+---
+
+### HU-02 — Validar duração do empréstimo
+**Como** coordenadora do setor de empréstimos,  
+**quero** que cada empréstimo dure no mínimo 1 hora e no máximo 6 horas no mesmo dia,  
+**para** evitar solicitações curtas demais ou que travem o equipamento o dia inteiro.
+
+**Critérios de aceitação:**
+- **Dado** um pedido de empréstimo com duração exata de 1 hora no mesmo dia, **quando** a solicitação é enviada, **então** é aceita.
+- **Dado** um pedido com duração inferior a 1 hora (ex.: 59 minutos) ou com horário de fim igual ou anterior ao início, **quando** a solicitação é enviada, **então** é recusada.
+- **Dado** um pedido de professor com duração exata de 6 horas no mesmo dia, **quando** a solicitação é enviada, **então** é aceita.
+- **Dado** um pedido com duração superior a 6 horas (ex.: 6 horas e 1 minuto) ou que termine em outro dia, **quando** a solicitação é enviada, **então** é recusada.
+
+---
+
+### HU-03 — Aplicar restrições para estudantes
+**Como** coordenadora do setor de empréstimos,  
+**quero** restringir estudantes a notebooks e câmeras com duração máxima de 3 horas,  
+**para** garantir que projetores fiquem disponíveis para professores e aumentar a rotatividade dos demais equipamentos.
+
+**Critérios de aceitação:**
+- **Dado** um estudante, **quando** tenta solicitar um projetor, **então** a solicitação é recusada.
+- **Dado** um professor, **quando** solicita um projetor dentro das demais regras, **então** a solicitação é aceita.
+- **Dado** um estudante solicitando um notebook ou uma câmera por até 3 horas exatas, **quando** envia o pedido, **então** é aceito.
+- **Dado** um estudante solicitando um notebook ou uma câmera por mais de 3 horas (ex.: 3 horas e 1 minuto), **quando** envia o pedido, **então** é recusado.
+
+---
+
+### HU-04 — Controlar antecedência da solicitação
+**Como** coordenadora do setor de empréstimos,  
+**quero** exigir pelo menos 1 hora e no máximo 15 dias de antecedência para solicitar um empréstimo,  
+**para** que a equipe tenha tempo de preparar o aparelho e ninguém reserve equipamentos para o semestre inteiro.
+
+**Critérios de aceitação:**
+- **Dado** um pedido com início exatamente 1 hora após o momento atual, **quando** é enviado, **então** é aceito.
+- **Dado** um pedido com início a menos de 1 hora do momento atual (ex.: 59 minutos) ou no passado, **quando** é enviado, **então** é recusado.
+- **Dado** um pedido com início exatamente 15 dias após o momento atual, **quando** é enviado, **então** é aceito.
+- **Dado** um pedido com início a mais de 15 dias do momento atual, **quando** é enviado, **então** é recusado.
+
+---
+
+### HU-05 — Respeitar horário de funcionamento do setor
+**Como** coordenadora do setor de empréstimos,  
+**quero** que retiradas e devoluções ocorram apenas de segunda a sexta-feira, das 8h às 20h,  
+**para** que todos os empréstimos aconteçam dentro do expediente do setor.
+
+**Critérios de aceitação:**
+- **Dado** um pedido de segunda a sexta-feira que comece às 8h ou depois e termine até às 20h, **quando** é enviado, **então** é aceito.
+- **Dado** um pedido que comece antes das 8h (ex.: 7h30) ou termine depois das 20h (ex.: 20h30), **quando** é enviado, **então** é recusado.
+- **Dado** um pedido para sábado ou domingo, em qualquer horário, **quando** é enviado, **então** é recusado.
+
+---
+
+### HU-06 — Impedir conflito de horários no mesmo equipamento
+**Como** usuário do sistema,  
+**quero** que o sistema impeça empréstimos sobrepostos para o mesmo equipamento, permitindo horários encostados,  
+**para** garantir que o aparelho esteja disponível na hora da retirada.
+
+**Critérios de aceitação:**
+- **Dado** um equipamento com empréstimo ativo das 10h às 14h, **quando** outra pessoa tenta solicitar o mesmo equipamento com qualquer sobreposição (ex.: 13h às 15h), **então** a solicitação é recusada.
+- **Dado** um equipamento com empréstimo ativo das 10h às 14h, **quando** outra pessoa solicita o mesmo equipamento das 14h às 16h (horário encostado), **então** a solicitação é aceita.
+- **Dado** um equipamento cujo empréstimo anterior foi cancelado, **quando** outra pessoa solicita o mesmo horário, **então** a solicitação é aceita.
+- **Dado** um empréstimo ativo no equipamento A das 10h às 14h, **quando** outra pessoa solicita o equipamento B no mesmo horário, **então** a solicitação é aceita.
+
+---
+
+### HU-07 — Limitar empréstimos ativos por pessoa
+**Como** coordenadora do setor de empréstimos,  
+**quero** limitar cada pessoa a no máximo 2 empréstimos ativos simultaneamente,  
+**para** evitar que um único usuário acumule vários equipamentos.
+
+**Critérios de aceitação:**
+- **Dado** um usuário com 2 empréstimos ativos (em andamento ou futuros), **quando** tenta solicitar um terceiro empréstimo, **então** a solicitação é recusada.
+- **Dado** um usuário com 2 empréstimos ativos, **quando** um deles é cancelado ou chega ao horário de fim, **então** o usuário pode solicitar um novo empréstimo.
+
+---
+
+### HU-08 — Cancelar empréstimo
+**Como** solicitante ou técnico do setor,  
+**quero** poder cancelar empréstimos conforme as regras de perfil e prazo,  
+**para** liberar equipamentos que não serão mais utilizados ou tratar imprevistos.
+
+**Critérios de aceitação:**
+- **Dado** o solicitante de um empréstimo ativo, **quando** solicita o cancelamento com pelo menos 1 hora de antecedência em relação ao início, **então** o empréstimo é cancelado.
+- **Dado** o solicitante de um empréstimo ativo, **quando** tenta cancelar com menos de 1 hora de antecedência (ex.: 59 minutos), **então** o cancelamento é recusado.
+- **Dado** um usuário que não é o solicitante e não é técnico, **quando** tenta cancelar o empréstimo de outra pessoa, **então** o cancelamento é recusado.
+- **Dado** um técnico do setor, **quando** cancela qualquer empréstimo ativo, mesmo com menos de 1 hora de antecedência ou após o início, **então** o cancelamento é aceito.
+
+---
+
+### HU-09 — Notificar solicitante quando o técnico cancelar
+**Como** solicitante de um empréstimo,  
+**quero** receber um aviso por e-mail quando um técnico cancelar o meu empréstimo,  
+**para** ficar ciente de que o equipamento não estará mais disponível.
+
+**Critérios de aceitação:**
+- **Dado** um empréstimo ativo, **quando** um técnico realiza o cancelamento, **então** o sistema envia uma notificação por e-mail ao solicitante.
+- **Dado** um empréstimo ativo, **quando** o próprio solicitante realiza o cancelamento, **então** nenhuma notificação é enviada.
+
+---
+
+### HU-10 — Consultar agenda do dia de um equipamento
+**Como** técnico do setor,  
+**quero** visualizar a agenda do dia de cada equipamento em ordem de horário de início, sem os cancelados,  
+**para** acompanhar o que será retirado ao longo do dia.
+
+**Critérios de aceitação:**
+- **Dado** um equipamento com empréstimos ativos e cancelados em um dia, **quando** a agenda daquele equipamento e dia é consultada, **então** o sistema retorna apenas os empréstimos ativos daquele dia, ordenados pelo horário de início.
+- **Dado** um equipamento sem empréstimos ativos naquele dia, **quando** a agenda é consultada, **então** o sistema retorna uma lista vazia.
+
+---
+
+## Requisitos Não Funcionais
+
+- **RNF-01:** A consulta de disponibilidade de equipamentos deve responder em no máximo 2 segundos.
+- **RNF-02:** Apenas técnicos do setor podem visualizar o histórico de empréstimos de outros usuários; estudantes e professores podem visualizar apenas os próprios empréstimos.
+- **RNF-03:** O histórico de empréstimos deve ser mantido por pelo menos 2 anos para fins de controle patrimonial.

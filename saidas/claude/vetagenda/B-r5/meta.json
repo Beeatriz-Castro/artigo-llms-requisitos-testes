@@ -1,0 +1,29 @@
+{
+  "llm": "claude",
+  "fornecedor": "Anthropic",
+  "modo": "manual",
+  "site": "claude.ai",
+  "modelo": "Opus 5.5",
+  "versao": "Opus 5.5",
+  "sistema": "vetagenda",
+  "caminho": "B",
+  "repeticao": 5,
+  "data": "2026-12-04T15:47:03-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "7719ee0ba825559087c9b430f5649ebf04da1df8",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T15:47:03-03:00",
+      "registrado_em": "2026-12-04T15:48:38-03:00",
+      "modelo_tela": "Opus 5.5",
+      "prompt_sha256": "e497eedc28bf1c684cdb9168dc244a082e4cff3d012a4cea9db41e178a0c1f4d",
+      "caracteres_prompt": 16053,
+      "caracteres_resposta": 21490,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

@@ -1,0 +1,38 @@
+{
+  "llm": "claude",
+  "fornecedor": "Anthropic",
+  "modo": "manual",
+  "site": "claude.ai",
+  "modelo": "Opus 5.5",
+  "versao": "Opus 5.5",
+  "sistema": "emprestacampus",
+  "caminho": "A",
+  "repeticao": 4,
+  "data": "2026-12-04T15:36:00-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "7719ee0ba825559087c9b430f5649ebf04da1df8",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-12-04T15:36:00-03:00",
+      "registrado_em": "2026-12-04T15:37:08-03:00",
+      "modelo_tela": "Opus 5.5",
+      "prompt_sha256": "ad2bf8c51a63d1929d36ca16fb1bb8f37c047f0058a7de0ac26c1fa69079be5a",
+      "caracteres_prompt": 4759,
+      "caracteres_resposta": 8753
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T15:37:08-03:00",
+      "registrado_em": "2026-12-04T15:38:52-03:00",
+      "modelo_tela": "Opus 5.5",
+      "prompt_sha256": "d92ab40e65f7cfdb5c0190f6348b1572441a97fc7daabfc1dcacbaad9e274a5e",
+      "caracteres_prompt": 14246,
+      "caracteres_resposta": 24100,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}
