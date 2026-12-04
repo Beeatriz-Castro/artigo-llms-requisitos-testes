@@ -6,10 +6,11 @@ Use `../reservalab/` como modelo em tudo.
 
 - [x] `materiais/gabarito.md`: 10 RF, 3 RNF, 4 ambiguidades, com a forma de pontuar cada item e as falas sugeridas para a entrevista (T12)
 - [x] `materiais/entrevista.md`: só a conversa, sem marcações (T13)
-- [ ] `materiais/requisitos-referencia.md`: o gabarito em histórias com critérios de aceitação, sem as ambiguidades (T14)
-- [ ] `interface/` e `referencia/src/`: tipos, assinaturas e implementação, com cada regra marcada (`// RF04: ...`) (T15)
-- [ ] `referencia/testes-referencia/`: 100% em `npm run referencia`; mutantes equivalentes anotados com o motivo (T16)
-- [ ] Revisão do gabarito e da entrevista (T17)
+- [x] `materiais/requisitos-referencia.md`: o gabarito em histórias com critérios de aceitação, sem as ambiguidades (T14)
+- [x] `interface/` e `referencia/src/`: tipos, assinaturas e implementação, com cada regra marcada (`// RF04: ...`) (T15)
+- [x] `referencia/testes-referencia/`: 100% em `npm run referencia`; mutantes equivalentes anotados com o motivo (T16): 43 testes, 183 mutantes (2 equivalentes)
+- [x] Mapeamento mutante → requisito (T27): todo RF com mutante não trivial; 13 mutantes "fora da entrevista"; suíte mínima em `referencia/testes-base/`
+- [ ] Revisão do gabarito e da entrevista (T17): pré-revisão feita em `revisao-T17.md`; falta a aprovação do Membro 4 e do orientador
 
 ## Para começar o código
 

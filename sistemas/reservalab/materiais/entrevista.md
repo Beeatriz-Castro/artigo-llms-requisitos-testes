@@ -16,7 +16,7 @@
 
 **Ana:** Existe alguma regra para fazer uma reserva?
 
-**Helena:** Tem algumas. Primeiro, ninguém pode ficar com o laboratório o dia todo: cada reserva pode ter no máximo quatro horas. E tem que pedir com pelo menos vinte e quatro horas de antecedência, porque o técnico precisa preparar o laboratório. Também não quero que reservem com muita antecedência e depois esqueçam, então no máximo trinta dias antes.
+**Helena:** Tem algumas. Primeiro, ninguém pode ficar com o laboratório o dia todo: cada reserva pode ter no máximo quatro horas. E tem que pedir com pelo menos vinte e quatro horas de antecedência, porque o técnico precisa preparar o laboratório. Também não quero que reservem com muita antecedência e depois esqueçam, então no máximo trinta dias antes, contando da hora do pedido.
 
 **Ana:** E se duas pessoas quiserem o mesmo laboratório no mesmo horário?
 

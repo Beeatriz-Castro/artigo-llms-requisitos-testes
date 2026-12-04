@@ -27,6 +27,8 @@
 
 5. **Observação: validações fora da entrevista.** Como no ReservaLab, 19 dos 234 mutantes estão em validações que a cliente não pediu (ids inexistentes e cancelar duas vezes). Eles estão marcados como "fora da entrevista" e não entram na cobertura de requisitos (T27). Nada a mudar.
 
+6. **Corrigido depois do piloto (04/12/2026): contagem dos 60 dias.** No piloto, os modelos tiveram dúvida sobre como contar os dias de antecedência, e um deles escreveu um teste inválido por isso. A fala passou a ser "no máximo sessenta dias, contando da hora em que marca", que é como o código conta. O gabarito e os requisitos de referência foram ajustados.
+
 ## Revisão independente (Membro 3 e orientador)
 
 Leiam primeiro **só a entrevista** (`materiais/entrevista.md`), como se fossem analistas, e anotem as regras e as dúvidas que encontrarem. Só depois abram o gabarito e comparem:

@@ -10,7 +10,7 @@ Use `../reservalab/` como modelo em tudo.
 - [x] `interface/` e `referencia/src/`: tipos, assinaturas e implementação, com cada regra marcada (`// RF04: ...`) (T21)
 - [x] `referencia/testes-referencia/`: 100% em `npm run referencia`; mutantes equivalentes anotados com o motivo (T22): 40 testes, 243 mutantes (1 equivalente)
 - [x] Mapeamento mutante → requisito (T27): todo RF com mutante não trivial; 35 mutantes "fora da entrevista"; mensagens de erro fora do Stryker, como nos outros sistemas
-- [ ] Revisão do gabarito e da entrevista (T23)
+- [ ] Revisão do gabarito e da entrevista (T23): pré-revisão feita em `revisao-T23.md`; falta a aprovação de Maria Beatriz e do orientador
 
 ## Para começar o código
 

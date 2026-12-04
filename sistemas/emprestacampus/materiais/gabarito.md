@@ -58,7 +58,7 @@ Em cada item abaixo, **"Trecho"** é a fala de `entrevista.md` que contém a reg
 ### RF04 — Antecedência
 
 - **Regra:** o empréstimo deve ser solicitado com pelo menos **1 hora** de antecedência e no máximo **15 dias** de antecedência. Horários no passado são recusados.
-- **Trecho (explícito):** "Tem que pedir com pelo menos uma hora de antecedência, pra dar tempo da gente separar e testar o aparelho. E no máximo quinze dias antes, pra ninguém reservar o semestre inteiro."
+- **Trecho (explícito):** "Tem que pedir com pelo menos uma hora de antecedência, pra dar tempo da gente separar e testar o aparelho. E no máximo quinze dias antes, contando da hora do pedido, pra ninguém reservar o semestre inteiro."
 - **Limites:** com 1 hora exata de antecedência, aceito; com 59 minutos, recusado. Com 15 dias exatos de antecedência, aceito; com mais de 15 dias, recusado. Horário no passado, recusado.
 - **Pontuação 2:** mínimo de 1 hora **e** máximo de 15 dias. Pontuação 1: só um dos limites.
 

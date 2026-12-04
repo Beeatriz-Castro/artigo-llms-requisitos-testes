@@ -1,8 +1,8 @@
-# Requisitos de Referência — EmprestaCampus
+# EmprestaCampus — Requisitos
 
 ## Histórias de Usuário
 
-### HU01 — Solicitar empréstimo de equipamento (RF01)
+### HU-01 — Solicitar empréstimo de equipamento
 **Como** estudante ou professor,  
 **quero** solicitar o empréstimo de um equipamento informando o equipamento, o horário de retirada e o horário de devolução,  
 **para** utilizar o recurso do campus nas minhas atividades acadêmicas.
@@ -13,7 +13,7 @@
 
 ---
 
-### HU02 — Validar duração do empréstimo (RF02)
+### HU-02 — Validar duração do empréstimo
 **Como** coordenadora do setor de empréstimos,  
 **quero** que cada empréstimo dure no mínimo 1 hora e no máximo 6 horas no mesmo dia,  
 **para** evitar solicitações curtas demais ou que travem o equipamento o dia inteiro.
@@ -26,7 +26,7 @@
 
 ---
 
-### HU03 — Aplicar restrições para estudantes (RF03)
+### HU-03 — Aplicar restrições para estudantes
 **Como** coordenadora do setor de empréstimos,  
 **quero** restringir estudantes a notebooks e câmeras com duração máxima de 3 horas,  
 **para** garantir que projetores fiquem disponíveis para professores e aumentar a rotatividade dos demais equipamentos.
@@ -39,7 +39,7 @@
 
 ---
 
-### HU04 — Controlar antecedência da solicitação (RF04)
+### HU-04 — Controlar antecedência da solicitação
 **Como** coordenadora do setor de empréstimos,  
 **quero** exigir pelo menos 1 hora e no máximo 15 dias de antecedência para solicitar um empréstimo,  
 **para** que a equipe tenha tempo de preparar o aparelho e ninguém reserve equipamentos para o semestre inteiro.
@@ -52,7 +52,7 @@
 
 ---
 
-### HU05 — Respeitar horário de funcionamento do setor (RF05)
+### HU-05 — Respeitar horário de funcionamento do setor
 **Como** coordenadora do setor de empréstimos,  
 **quero** que retiradas e devoluções ocorram apenas de segunda a sexta-feira, das 8h às 20h,  
 **para** que todos os empréstimos aconteçam dentro do expediente do setor.
@@ -64,7 +64,7 @@
 
 ---
 
-### HU06 — Impedir conflito de horários no mesmo equipamento (RF06)
+### HU-06 — Impedir conflito de horários no mesmo equipamento
 **Como** usuário do sistema,  
 **quero** que o sistema impeça empréstimos sobrepostos para o mesmo equipamento, permitindo horários encostados,  
 **para** garantir que o aparelho esteja disponível na hora da retirada.
@@ -77,7 +77,7 @@
 
 ---
 
-### HU07 — Limitar empréstimos ativos por pessoa (RF07)
+### HU-07 — Limitar empréstimos ativos por pessoa
 **Como** coordenadora do setor de empréstimos,  
 **quero** limitar cada pessoa a no máximo 2 empréstimos ativos simultaneamente,  
 **para** evitar que um único usuário acumule vários equipamentos.
@@ -88,7 +88,7 @@
 
 ---
 
-### HU08 — Cancelar empréstimo (RF08)
+### HU-08 — Cancelar empréstimo
 **Como** solicitante ou técnico do setor,  
 **quero** poder cancelar empréstimos conforme as regras de perfil e prazo,  
 **para** liberar equipamentos que não serão mais utilizados ou tratar imprevistos.
@@ -101,7 +101,7 @@
 
 ---
 
-### HU09 — Notificar solicitante quando o técnico cancelar (RF09)
+### HU-09 — Notificar solicitante quando o técnico cancelar
 **Como** solicitante de um empréstimo,  
 **quero** receber um aviso por e-mail quando um técnico cancelar o meu empréstimo,  
 **para** ficar ciente de que o equipamento não estará mais disponível.
@@ -112,7 +112,7 @@
 
 ---
 
-### HU10 — Consultar agenda do dia de um equipamento (RF10)
+### HU-10 — Consultar agenda do dia de um equipamento
 **Como** técnico do setor,  
 **quero** visualizar a agenda do dia de cada equipamento em ordem de horário de início, sem os cancelados,  
 **para** acompanhar o que será retirado ao longo do dia.
@@ -125,15 +125,6 @@
 
 ## Requisitos Não Funcionais
 
-- **RNF01 (Desempenho):** A consulta de disponibilidade de equipamentos deve responder em no máximo 2 segundos.
-- **RNF02 (Privacidade e Controle de Acesso):** Apenas técnicos do setor podem visualizar o histórico de empréstimos de outros usuários; estudantes e professores podem visualizar apenas os próprios empréstimos.
-- **RNF03 (Retenção de Dados):** O histórico de empréstimos deve ser mantido por pelo menos 2 anos para fins de controle patrimonial.
-
----
-
-## Dúvidas em Aberto (Fora de Escopo Atual)
-
-- **Atraso na devolução:** Qual punição deve ser aplicada (bloqueio, multa, advertência) e a partir de quanto tempo de atraso?
-- **Renovação:** A renovação será feita pelo sistema? Quantas vezes e por quanto tempo? O que ocorre se houver outro empréstimo agendado em seguida?
-- **Equipamento com defeito:** Como registrar o defeito, se o equipamento deve ser bloqueado automaticamente e quem pode liberá-lo novamente?
-- **Prioridade para TCC e eventos:** Como funciona essa prioridade na prática (fila, cancelamento de pedidos comuns) e como o sistema valida que o pedido é de TCC ou evento?
+- **RNF-01:** A consulta de disponibilidade de equipamentos deve responder em no máximo 2 segundos.
+- **RNF-02:** Apenas técnicos do setor podem visualizar o histórico de empréstimos de outros usuários; estudantes e professores podem visualizar apenas os próprios empréstimos.
+- **RNF-03:** O histórico de empréstimos deve ser mantido por pelo menos 2 anos para fins de controle patrimonial.
