@@ -1,0 +1,29 @@
+{
+  "llm": "gemini",
+  "fornecedor": "Google",
+  "modo": "manual",
+  "site": "gemini.google.com",
+  "modelo": "4 Hydrogen",
+  "versao": "4 Hydrogen",
+  "sistema": "reservalab",
+  "caminho": "B",
+  "repeticao": 2,
+  "data": "2026-12-04T17:04:34-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T17:04:34-03:00",
+      "registrado_em": "2026-12-04T17:05:24-03:00",
+      "modelo_tela": "4 Hydrogen",
+      "prompt_sha256": "62e294b3f5ac6bf09b18bab9c6fe7ef0ad6aa5a28c7a8f6ada77b331dd2cd5c6",
+      "caracteres_prompt": 12960,
+      "caracteres_resposta": 21189,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

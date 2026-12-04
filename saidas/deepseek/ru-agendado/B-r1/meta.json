@@ -1,0 +1,29 @@
+{
+  "llm": "deepseek",
+  "fornecedor": "DeepSeek",
+  "modo": "manual",
+  "site": "chat.deepseek.com",
+  "modelo": "DeepSeek-V4.1-Flash-1017",
+  "versao": "DeepSeek-V4.1-Flash-1017",
+  "sistema": "ru-agendado",
+  "caminho": "B",
+  "repeticao": 1,
+  "data": "2026-12-04T16:11:43-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T16:11:43-03:00",
+      "registrado_em": "2026-12-04T16:12:12-03:00",
+      "modelo_tela": "DeepSeek-V4.1-Flash-1017",
+      "prompt_sha256": "82fdcf6ba0c1cbb10c8066c2ce6c22d1d502d4c8c724506f950e7fa13bf429a1",
+      "caracteres_prompt": 14212,
+      "caracteres_resposta": 19578,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

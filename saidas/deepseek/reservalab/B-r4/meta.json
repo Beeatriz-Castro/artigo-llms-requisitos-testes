@@ -1,0 +1,21 @@
+{
+  "llm": "deepseek",
+  "fornecedor": "DeepSeek",
+  "modo": "manual",
+  "site": "chat.deepseek.com",
+  "modelo": null,
+  "versao": null,
+  "sistema": "reservalab",
+  "caminho": "B",
+  "repeticao": 4,
+  "data": "2026-12-04T16:32:04-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {},
+  "em_andamento": {
+    "etapa": "testes",
+    "preparado_em": "2026-12-04T16:32:04-03:00"
+  },
+  "completa": false
+}

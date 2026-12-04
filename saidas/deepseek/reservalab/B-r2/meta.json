@@ -1,0 +1,29 @@
+{
+  "llm": "deepseek",
+  "fornecedor": "DeepSeek",
+  "modo": "manual",
+  "site": "chat.deepseek.com",
+  "modelo": "DeepSeek-V4.1-Flash-1017",
+  "versao": "DeepSeek-V4.1-Flash-1017",
+  "sistema": "reservalab",
+  "caminho": "B",
+  "repeticao": 2,
+  "data": "2026-12-04T16:15:55-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T16:15:55-03:00",
+      "registrado_em": "2026-12-04T16:17:05-03:00",
+      "modelo_tela": "DeepSeek-V4.1-Flash-1017",
+      "prompt_sha256": "62e294b3f5ac6bf09b18bab9c6fe7ef0ad6aa5a28c7a8f6ada77b331dd2cd5c6",
+      "caracteres_prompt": 12960,
+      "caracteres_resposta": 17259,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

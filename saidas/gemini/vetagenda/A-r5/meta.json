@@ -1,0 +1,38 @@
+{
+  "llm": "gemini",
+  "fornecedor": "Google",
+  "modo": "manual",
+  "site": "gemini.google.com",
+  "modelo": "4 Hydrogen",
+  "versao": "4 Hydrogen",
+  "sistema": "vetagenda",
+  "caminho": "A",
+  "repeticao": 5,
+  "data": "2026-12-04T17:28:13-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-12-04T17:28:13-03:00",
+      "registrado_em": "2026-12-04T17:28:39-03:00",
+      "modelo_tela": "4 Hydrogen",
+      "prompt_sha256": "bbdc9c92651f71891c0f9e47ac0bc76ec8785086319dc6bbffeaad0642b93671",
+      "caracteres_prompt": 4705,
+      "caracteres_resposta": 10793
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T17:28:39-03:00",
+      "registrado_em": "2026-12-04T17:29:14-03:00",
+      "modelo_tela": "4 Hydrogen",
+      "prompt_sha256": "788dafceef963cb8af6dcdb349a7165b6eb6986c0bc44054756ab6ee7935d10f",
+      "caracteres_prompt": 16875,
+      "caracteres_resposta": 21539,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

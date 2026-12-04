@@ -1,0 +1,29 @@
+{
+  "llm": "gemini",
+  "fornecedor": "Google",
+  "modo": "manual",
+  "site": "gemini.google.com",
+  "modelo": "4 Hydrogen",
+  "versao": "4 Hydrogen",
+  "sistema": "vetagenda",
+  "caminho": "B",
+  "repeticao": 1,
+  "data": "2026-12-04T16:58:36-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T16:58:36-03:00",
+      "registrado_em": "2026-12-04T16:59:30-03:00",
+      "modelo_tela": "4 Hydrogen",
+      "prompt_sha256": "e497eedc28bf1c684cdb9168dc244a082e4cff3d012a4cea9db41e178a0c1f4d",
+      "caracteres_prompt": 16053,
+      "caracteres_resposta": 22477,
+      "extracao": "maior de 10 blocos de código (conferir)"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

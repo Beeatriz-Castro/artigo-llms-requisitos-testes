@@ -1,0 +1,312 @@
+Você vai escrever testes automatizados em TypeScript, com Jest, para o sistema descrito pelos requisitos abaixo. Você não tem acesso à implementação, apenas à interface. Siga estas regras:
+(1) escreva testes que verifiquem os requisitos, com casos de sucesso e de falha;
+(2) use o arquivo-base fornecido e mantenha a preparação do sistema;
+(3) verifique sucesso ou falha apenas pelo campo ok do resultado e não teste o texto das mensagens de erro;
+(4) responda somente com o conteúdo completo do arquivo de testes.
+
+Interface:
+// arquivo: src/tipos.ts
+// Tipos do sistema VetAgenda.
+// Este arquivo é IGUAL no projeto do participante e no projeto da pesquisadora.
+
+export type Perfil = "TUTOR" | "RECEPCAO";
+
+export type Especialidade = "CLINICO_GERAL" | "DERMATOLOGIA" | "ORTOPEDIA";
+
+export type TipoAtendimento = "CONSULTA" | "VACINA" | "RETORNO";
+
+export interface Usuario {
+  id: string;
+  nome: string;
+  perfil: Perfil;
+  email: string;
+}
+
+export interface Veterinario {
+  id: string;
+  nome: string;
+  especialidade: Especialidade;
+}
+
+export interface Animal {
+  id: string;
+  nome: string;
+  especie: string;
+  /** Id do usuário (perfil TUTOR) dono do animal. */
+  tutorId: string;
+}
+
+export type StatusAtendimento = "AGENDADO" | "CANCELADO";
+
+export interface Atendimento {
+  id: string;
+  animalId: string;
+  veterinarioId: string;
+  tipo: TipoAtendimento;
+  inicio: Date;
+  fim: Date;
+  status: StatusAtendimento;
+}
+
+/**
+ * Resultado de uma operação.
+ * - Sucesso: { ok: true, valor }
+ * - Falha:   { ok: false, erro } — o texto de "erro" é livre e não é padronizado.
+ */
+export type Resultado<T> = { ok: true; valor: T } | { ok: false; erro: string };
+
+/** Envia notificações (por exemplo, e-mails). */
+export interface Notificador {
+  notificar(email: string, mensagem: string): void;
+}
+
+/** Informa o momento atual. Nos testes, permite controlar "que horas são agora". */
+export interface Relogio {
+  agora(): Date;
+}
+
+export interface OpcoesSistema {
+  usuarios: Usuario[];
+  veterinarios: Veterinario[];
+  animais: Animal[];
+  notificador: Notificador;
+  relogio: Relogio;
+}
+
+// arquivo: src/sistema-vetagenda.ts
+// Interface do sistema VetAgenda.
+//
+// A implementação real NÃO está disponível nesta tarefa. Escreva os testes com base
+// nos requisitos que VOCÊ escreveu na Tarefa 1. Depois, os seus testes serão executados
+// contra a implementação real do sistema.
+
+import { Atendimento, OpcoesSistema, Resultado, TipoAtendimento } from "./tipos";
+
+const SEM_IMPLEMENTACAO = "A implementação não está disponível nesta tarefa.";
+
+export class SistemaVetAgenda {
+  constructor(opcoes: OpcoesSistema) {
+    void opcoes;
+  }
+
+  /**
+   * Um usuário (tutor ou recepção) agenda um atendimento de um animal com um veterinário,
+   * começando em "inicio". O horário de fim é calculado pelo sistema.
+   */
+  agendarAtendimento(
+    usuarioId: string,
+    animalId: string,
+    veterinarioId: string,
+    tipo: TipoAtendimento,
+    inicio: Date,
+  ): Resultado<Atendimento> {
+    void [usuarioId, animalId, veterinarioId, tipo, inicio];
+    throw new Error(SEM_IMPLEMENTACAO);
+  }
+
+  /** Um usuário (tutor ou recepção) pede o cancelamento de um atendimento. */
+  cancelarAtendimento(usuarioId: string, atendimentoId: string): Resultado<Atendimento> {
+    void [usuarioId, atendimentoId];
+    throw new Error(SEM_IMPLEMENTACAO);
+  }
+
+  /** Consulta os atendimentos de um veterinário em uma data. */
+  listarAgenda(veterinarioId: string, data: Date): Atendimento[] {
+    void [veterinarioId, data];
+    throw new Error(SEM_IMPLEMENTACAO);
+  }
+}
+
+Arquivo-base:
+// arquivo: testes/sistema-vetagenda.test.ts
+import { SistemaVetAgenda } from "../src/sistema-vetagenda";
+import { Animal, Notificador, Usuario, Veterinario } from "../src/tipos";
+
+// ---------------------------------------------------------------------------
+// Preparação (pode usar e adaptar à vontade)
+// ---------------------------------------------------------------------------
+
+// Cria datas no horário local: d("2027-03-03 14:30") = 3 de março de 2027, 14h30.
+const d = (texto: string) => new Date(texto.replace(" ", "T"));
+
+const usuarios: Usuario[] = [
+  { id: "tutor1", nome: "Carla", perfil: "TUTOR", email: "carla@email.com" },
+  { id: "tutor2", nome: "Diego", perfil: "TUTOR", email: "diego@email.com" },
+  { id: "recepcao", nome: "Rita (recepção)", perfil: "RECEPCAO", email: "recepcao@vetagenda.com" },
+];
+
+const veterinarios: Veterinario[] = [
+  { id: "CG1", nome: "Dr. Paulo", especialidade: "CLINICO_GERAL" },
+  { id: "CG2", nome: "Dra. Sofia", especialidade: "CLINICO_GERAL" },
+  { id: "DERM", nome: "Dra. Marta", especialidade: "DERMATOLOGIA" },
+  { id: "ORTO", nome: "Dr. Caio", especialidade: "ORTOPEDIA" },
+];
+
+const animais: Animal[] = [
+  { id: "rex", nome: "Rex", especie: "cão", tutorId: "tutor1" },
+  { id: "mimi", nome: "Mimi", especie: "gato", tutorId: "tutor1" },
+  { id: "thor", nome: "Thor", especie: "cão", tutorId: "tutor2" },
+];
+
+// Momento atual para o sistema. Para "avançar o tempo" dentro de um teste,
+// basta mudar esta variável (ex.: agora = d("2027-03-02 10:00");).
+let agora: Date;
+let notificador: { notificar: jest.Mock };
+let sistema: SistemaVetAgenda;
+
+beforeEach(() => {
+  agora = d("2027-03-01 08:00"); // segunda-feira, 1º de março de 2027, 8h
+  notificador = { notificar: jest.fn() }; // registra as notificações enviadas
+  sistema = new SistemaVetAgenda({
+    usuarios,
+    veterinarios,
+    animais,
+    notificador: notificador as Notificador,
+    relogio: { agora: () => agora },
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Escreva seus testes abaixo.
+// - Cada teste deve verificar um requisito ou critério que você escreveu na Tarefa 1.
+// - Verifique sucesso ou falha pelo campo "ok":
+//     expect(resultado.ok).toBe(true);   ou   expect(resultado.ok).toBe(false);
+// - Não teste o texto das mensagens de erro (ele não é padronizado).
+// ---------------------------------------------------------------------------
+
+describe("VetAgenda", () => {
+  test.todo("escreva seus testes aqui");
+});
+
+Requisitos:
+### 1. Histórias de Usuário e Critérios de Aceitação
+
+**HU-01 — Agendamento pelo site pelo tutor**
+
+* **História:** Como tutor, quero agendar um atendimento pelo site escolhendo meu animal, o veterinário, o tipo de atendimento (consulta, vacina ou retorno) e o horário, para não depender de telefone ou WhatsApp.
+* **Critérios de Aceitação:**
+* **Dado** que estou autenticado como tutor e possuo um animal cadastrado em meu nome, **quando** seleciono meu animal, um veterinário, o tipo de atendimento (consulta, vacina ou retorno) e um horário disponível válido, **então** o sistema registra o agendamento com sucesso.
+* **Dado** que sou um tutor autenticado, **quando** tento agendar um atendimento para um animal que pertence a outro tutor, **então** o sistema bloqueia a operação.
+
+
+
+**HU-02 — Agendamento pela recepção**
+
+* **História:** Como recepcionista, quero agendar atendimentos para qualquer animal cadastrado, para atender tutores que ligam ou comparecem ao balcão.
+* **Critérios de Aceitação:**
+* **Dado** que estou logado como recepcionista, **quando** seleciono qualquer animal cadastrado, um veterinário, o tipo de atendimento e um horário válido, **então** o sistema registra o agendamento.
+* **Dado** que estou logado como recepcionista e há um horário vago imediato, **quando** realizo o agendamento sem antecedência mínima de 2 horas, **então** o sistema permite o registro normalmente.
+
+
+
+**HU-03 — Restrição de especialidade e dias de atendimento dos veterinários**
+
+* **História:** Como gestora da clínica, quero que o sistema respeite as especialidades e dias de trabalho de cada veterinário, para evitar agendamentos incompatíveis com a equipe disponível.
+* **Critérios de Aceitação:**
+* **Dado** que o tipo de atendimento escolhido é "vacina", **quando** o usuário seleciona um veterinário especialista (dermatologista ou ortopedista), **então** o sistema impede o agendamento (permitindo apenas clínicos gerais).
+* **Dado** que a data escolhida cai em um sábado, **quando** o usuário busca ou seleciona um veterinário especialista (dermatologista ou ortopedista), **então** o sistema não permite o agendamento (permitindo apenas clínicos gerais de plantão).
+
+
+
+**HU-04 — Cálculo automático da duração do atendimento**
+
+* **História:** Como gestora da clínica, quero que a duração do agendamento seja definida automaticamente pelo tipo de atendimento, para padronizar o tempo de agenda dos veterinários.
+* **Critérios de Aceitação:**
+* **Dado** que o tipo selecionado é "consulta", **quando** o agendamento é criado, **então** o sistema reserva 30 minutos na agenda.
+* **Dado** que o tipo selecionado é "vacina", **quando** o agendamento é criado, **então** o sistema reserva 15 minutos na agenda.
+* **Dado** que o tipo selecionado é "retorno", **quando** o agendamento é criado, **então** o sistema reserva 20 minutos na agenda.
+
+
+
+**HU-05 — Validação de horário de funcionamento da clínica**
+
+* **História:** Como gestora da clínica, quero que os agendamentos respeitem o horário de funcionamento e o intervalo de almoço, para que nenhum atendimento ultrapasse o expediente ou invada a pausa.
+* **Critérios de Aceitação:**
+* **Dado** que a data escolhida é um domingo, **quando** o usuário tenta realizar um agendamento, **então** o sistema bloqueia a operação.
+* **Dado** que a data escolhida é de segunda a sexta-feira, **quando** o atendimento iniciar antes das 08:00, terminar após as 18:00 ou invadir o intervalo das 12:00 às 13:00 (ex.: consulta de 30 min às 11:45), **então** o sistema bloqueia o agendamento.
+* **Dado** que a data escolhida é um sábado, **quando** o atendimento iniciar antes das 08:00 ou terminar após as 12:00 (ex.: retorno de 20 min às 11:50), **então** o sistema bloqueia o agendamento.
+
+
+
+**HU-06 — Regras de antecedência mínima e máxima**
+
+* **História:** Como gestora da clínica, quero controlar a janela de antecedência para marcações, para garantir organização interna e evitar reservas muito distantes.
+* **Critérios de Aceitação:**
+* **Dado** que um tutor está agendando pelo site, **quando** escolhe um horário com menos de 2 horas de antecedência em relação ao momento atual, **então** o sistema impede o agendamento.
+* **Dado** que um tutor ou recepcionista está agendando, **quando** escolhe uma data/hora superior a 60 dias a partir do momento da marcação, **então** o sistema impede o agendamento.
+
+
+
+**HU-07 — Prevenção de conflitos de horário**
+
+* **História:** Como gestora da clínica, quero que o sistema impeça sobreposição de horários para o mesmo veterinário ou para o mesmo animal, para evitar choques na agenda.
+* **Critérios de Aceitação:**
+* **Dado** que um veterinário já possui um atendimento ativo das 09:30 às 10:00, **quando** alguém tenta marcar outro atendimento para esse mesmo veterinário das 09:45 às 10:00, **então** o sistema bloqueia por conflito de horário.
+* **Dado** que um veterinário possui um atendimento que termina exatamente às 10:00, **quando** alguém marca outro atendimento para esse veterinário iniciando às 10:00, **então** o sistema permite o agendamento.
+* **Dado** que um animal já possui um atendimento ativo em determinado horário com um veterinário, **quando** alguém tenta marcar outro atendimento no mesmo intervalo de horário para o mesmo animal com outro veterinário, **então** o sistema bloqueia o agendamento.
+
+
+
+**HU-08 — Limite de agendamentos futuros por animal**
+
+* **História:** Como gestora da clínica, quero limitar o número de agendamentos futuros ativos por animal, para reduzir o impacto de faltas consecutivas.
+* **Critérios de Aceitação:**
+* **Dado** que um animal já possui 2 agendamentos futuros ainda não iniciados (feitos pelo site ou recepção), **quando** o tutor ou a recepção tenta criar um 3º agendamento futuro para esse animal, **então** o sistema bloqueia a operação.
+* **Dado** que um animal possuía 2 agendamentos futuros e um deles já iniciou ou foi cancelado, **quando** o tutor ou a recepção solicita um novo agendamento futuro para esse animal, **então** o sistema permite a marcação.
+
+
+
+**HU-09 — Cancelamento pelo tutor via site**
+
+* **História:** Como tutor, quero cancelar agendamentos dos meus animais pelo site dentro do prazo permitido, para liberar o horário caso eu não possa comparecer.
+* **Critérios de Aceitação:**
+* **Dado** que faltam 24 horas ou mais para o horário agendado do meu animal, **quando** solicito o cancelamento pelo site, **então** o sistema cancela o agendamento e libera o horário sem enviar e-mail de notificação ao tutor.
+* **Dado** que faltam menos de 24 horas para o horário agendado, **quando** tento cancelar pelo site, **então** o sistema bloqueia o cancelamento e orienta a entrar em contato com a recepção.
+
+
+
+**HU-10 — Cancelamento pela recepção com notificação por e-mail**
+
+* **História:** Como recepcionista, quero cancelar qualquer agendamento a qualquer momento e notificar o tutor por e-mail, para lidar com imprevistos da clínica ou pedidos por telefone.
+* **Critérios de Aceitação:**
+* **Dado** que estou logado como recepcionista, **quando** cancelo um agendamento (mesmo com menos de 24 horas de antecedência), **então** o sistema cancela o agendamento, libera o horário e dispara automaticamente um e-mail informando o tutor.
+
+
+
+**HU-11 — Visualização da agenda diária pelo veterinário**
+
+* **História:** Como veterinário, quero visualizar minha agenda do dia ordenada por horário e sem os atendimentos cancelados, para acompanhar meus atendimentos de forma clara.
+* **Critérios de Aceitação:**
+* **Dado** que estou logado como veterinário, **quando** acesso minha agenda do dia, **então** o sistema exibe apenas meus atendimentos ativos do dia atual ordenados cronologicamente do mais cedo para o mais tarde.
+* **Dado** que um agendamento do meu dia foi cancelado, **quando** visualizo minha agenda do dia, **então** o agendamento cancelado não é exibido.
+
+
+
+**HU-12 — Envio de lembrete de consulta ao tutor**
+
+* **História:** Como gestora da clínica, quero que o sistema envie lembretes dos agendamentos aos tutores, para diminuir o índice de esquecimentos e faltas.
+* **Critérios de Aceitação:**
+* **Dado** que existe um agendamento ativo próximo da data/hora marcada, **quando** o prazo configurado para lembrete for atingido, **então** o sistema envia uma notificação de lembrete ao tutor.
+
+
+
+---
+
+### 2. Requisitos Não Funcionais
+
+* **RNF-01 (Disponibilidade):** O site deve operar em regime contínuo (24/7, sempre no ar), permitindo que tutores realizem agendamentos inclusive durante a madrugada.
+* **RNF-02 (Segurança e Privacidade / Controle de Acesso):** Dados pessoais dos tutores (como telefone e endereço) devem ser restritos exclusivamente ao perfil da recepção, sendo ocultados dos perfis de veterinários.
+* **RNF-03 (Retenção de Dados):** O histórico de atendimentos e vacinas de cada animal deve ser armazenado e mantido acessível no sistema por no mínimo 5 anos.
+* **RNF-04 (Confiabilidade de Notificações):** O sistema deve integrar-se a um serviço de envio de e-mails para notificar tutores em casos de cancelamento feito pela recepção (e envio de lembretes).
+
+---
+
+### 3. Dúvidas para a Próxima Reunião com a Cliente
+
+1. **Encaixe de emergência:** Como o encaixe de emergência deve funcionar no sistema? Ele pode sobrepor um horário já ocupado de um veterinário, ultrapassar o horário de almoço/fechamento, ignorar o limite de 2 agendamentos futuros do animal e ser registrado apenas pela recepção?
+2. **Animais exóticos:** Quais espécies são consideradas exóticas e quais dos cinco veterinários estão habilitados a atendê-las? Esse atendimento exige duração diferenciada ou bloqueio automático para veterinários que não atendem exóticos?
+3. **Tratamento para "cliente antigo":** O que define um cliente antigo (ex.: tempo de cadastro ou número de atendimentos) e qual será exatamente o tratamento diferenciado no sistema (ex.: prioridade de horário, prazo maior de agendamento, desconto ou selo visual na recepção)?
+4. **Lembrete de consulta:** Com quanto tempo de antecedência o lembrete deve ser enviado ao tutor (ex.: 24 horas antes, no dia anterior) e por qual canal (e-mail, SMS ou outro)?
+5. **Cadastro de tutores e animais:** O próprio tutor poderá criar sua conta e cadastrar seus animais pelo site, ou o cadastro inicial precisa ser feito/validado pela recepção?
+6. **Atendimentos em andamento e faltas:** Como o sistema saberá que um atendimento "já começou" (mudança de status manual pela recepção/veterinário ou apenas pela passagem do relógio)? Caso o tutor falte sem cancelar, há alguma penalidade além do limite de 2 agendamentos?
+7. **Ausências e férias dos veterinários:** A recepção precisa de uma funcionalidade no sistema para bloquear dias ou turnos específicos de um veterinário (férias, folgas ou atestados) antes que os tutores marquem horários?

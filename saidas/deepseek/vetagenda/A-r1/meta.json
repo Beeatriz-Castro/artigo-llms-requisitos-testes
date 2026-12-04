@@ -1,0 +1,38 @@
+{
+  "llm": "deepseek",
+  "fornecedor": "DeepSeek",
+  "modo": "manual",
+  "site": "chat.deepseek.com",
+  "modelo": "]",
+  "versao": "] / DeepSeek-V4.1-Flash-1017",
+  "sistema": "vetagenda",
+  "caminho": "A",
+  "repeticao": 1,
+  "data": "2026-12-04T16:02:02-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-12-04T16:02:02-03:00",
+      "registrado_em": "2026-12-04T16:03:03-03:00",
+      "modelo_tela": "]",
+      "prompt_sha256": "bbdc9c92651f71891c0f9e47ac0bc76ec8785086319dc6bbffeaad0642b93671",
+      "caracteres_prompt": 4705,
+      "caracteres_resposta": 14317
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T16:03:03-03:00",
+      "registrado_em": "2026-12-04T16:04:57-03:00",
+      "modelo_tela": "DeepSeek-V4.1-Flash-1017",
+      "prompt_sha256": "24635b0979124ac1551c3084a30098ece4b7b60b3e2ae9ccd579abed37f47d4f",
+      "caracteres_prompt": 20399,
+      "caracteres_resposta": 23105,
+      "extracao": "bloco de código"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}

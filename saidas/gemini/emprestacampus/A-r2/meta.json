@@ -1,0 +1,38 @@
+{
+  "llm": "gemini",
+  "fornecedor": "Google",
+  "modo": "manual",
+  "site": "gemini.google.com",
+  "modelo": "4 Hydrogen",
+  "versao": "4 Hydrogen",
+  "sistema": "emprestacampus",
+  "caminho": "A",
+  "repeticao": 2,
+  "data": "2026-12-04T17:09:06-03:00",
+  "parametros": "padrão da versão gratuita do site",
+  "commit": "81f4dca5bbd102d32fd442f40b15f4ceac2d1d1a",
+  "alteracoes_sem_commit": false,
+  "etapas": {
+    "requisitos": {
+      "arquivo": "requisitos.md",
+      "preparado_em": "2026-12-04T17:09:06-03:00",
+      "registrado_em": "2026-12-04T17:09:32-03:00",
+      "modelo_tela": "4 Hydrogen",
+      "prompt_sha256": "ad2bf8c51a63d1929d36ca16fb1bb8f37c047f0058a7de0ac26c1fa69079be5a",
+      "caracteres_prompt": 4759,
+      "caracteres_resposta": 10662
+    },
+    "testes": {
+      "arquivo": "testes.test.ts",
+      "preparado_em": "2026-12-04T17:09:32-03:00",
+      "registrado_em": "2026-12-04T17:10:16-03:00",
+      "modelo_tela": "4 Hydrogen",
+      "prompt_sha256": "aa72b20d8f4ed28f6ba4242d9bb5515482b45db04f33fd55b99d99cd8d82b92c",
+      "caracteres_prompt": 16155,
+      "caracteres_resposta": 17707,
+      "extracao": "maior de 8 blocos de código (conferir)"
+    }
+  },
+  "em_andamento": null,
+  "completa": true
+}
