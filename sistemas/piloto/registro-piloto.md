@@ -75,5 +75,5 @@ Fazer **depois** da conversa que falta (DeepSeek, caminho B), se ela também vie
 
 - [x] Conversa do DeepSeek no caminho B feita e avaliada
 - [ ] Prompts finais conferidos pelo grupo
-- [ ] Commit "T26: prompts congelados" com a tag `prompts-v1`. Hash: `________`
+- [x] Commit "T26: prompts congelados" com a tag `prompts-v1`. Hash: `204fd77`
 - [x] Figura dos prompts no artigo conferida com a versão final
