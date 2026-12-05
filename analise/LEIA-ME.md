@@ -58,4 +58,26 @@ Famílias da correção de Holm:
 - **QP3:** escore de mutação e cobertura.
 - O escore da entrevista (`MS_E`) e o caminho A na QP2 são complementares ou exploratórios, cada um corrigido à parte.
 
-O Wilcoxon usa o valor-p exato por permutação dos sinais, porque há empates. A QP1, a taxa de propagação e a estabilidade dos requisitos dependem da correção manual e ainda não estão aqui.
+O Wilcoxon usa o valor-p exato por permutação dos sinais, porque há empates.
+
+## Requisitos (QP1), estabilidade (QP4) e profundidade por requisito (QP3)
+
+Depende da correção manual e da chave (`avaliacao/requisitos/chave-anonimizacao.csv`), e usa as funções de `estatistica.py`.
+
+```
+python3 analise/requisitos.py                 # avaliador padrão: quem corrigiu mais itens (Ana)
+```
+
+| Arquivo | Conteúdo |
+|---|---|
+| `analise/resultados/requisitos-documentos.csv` | uma linha por documento do caminho A: Comp_R, Prec_R, Amb_R, Inv_R, requisitos parciais e omitidos, critérios de aceitação, testes e escore do caminho A |
+| `analise/resultados/requisitos-resumo.csv` | mediana [IIQ] por modelo e métrica |
+| `analise/resultados/requisitos-qp1.csv` | Kruskal-Wallis entre os modelos, com Holm (família QP1: Comp_R e Prec_R; complementar: Amb_R e Inv_R) |
+| `analise/resultados/requisitos-qp1-pares.csv` | Dunn e delta de Cliff onde o Kruskal-Wallis deu diferença (vazio: nenhuma diferença) |
+| `analise/resultados/requisitos-estabilidade.csv` | Est por modelo e sistema (itens encontrados nas 5 repetições / em pelo menos uma), e a versão com nota 2 |
+| `analise/resultados/requisitos-profundidade.csv` | para cada documento e requisito funcional, a fração de mutantes não triviais mortos no caminho A e a mediana do mesmo modelo no caminho B, com a nota do requisito |
+| `analise/resultados/requisitos-criterios.csv` | por modelo e sistema: critérios de aceitação (A e referência), testes (A e B) e perda de escore |
+
+- **Critério de aceitação:** cada ocorrência da palavra "Dado" no documento. Os critérios da referência são contados no prompt de testes do caminho B, que tem os requisitos como foram enviados (o `requisitos-referencia.md` do RU Agendado foi revisado depois e tem dois critérios a mais).
+- A contagem de critérios e a profundidade por requisito são análises exploratórias, definidas depois da correção, porque a rubrica quase não encontrou defeitos.
+- Na planilha `correcao-ru-agendado.csv`, a coluna `avaliador` veio vazia; foi preenchida com "Ana", autora do commit da correção (T35).

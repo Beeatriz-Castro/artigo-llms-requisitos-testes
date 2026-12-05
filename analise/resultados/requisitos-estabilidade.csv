@@ -1,0 +1,17 @@
+llm,sistema,itens_encontrado_alguma,itens_encontrado_todas,est_encontrado,itens_completo_alguma,itens_completo_todas,est_completo
+chatgpt,emprestacampus,17,17,1.0,17,16,0.9411764705882353
+chatgpt,reservalab,17,16,0.9411764705882353,16,14,0.875
+chatgpt,ru-agendado,17,17,1.0,17,17,1.0
+chatgpt,vetagenda,17,17,1.0,17,17,1.0
+claude,emprestacampus,17,17,1.0,17,17,1.0
+claude,reservalab,17,17,1.0,16,16,1.0
+claude,ru-agendado,17,17,1.0,17,17,1.0
+claude,vetagenda,17,17,1.0,17,17,1.0
+deepseek,emprestacampus,17,17,1.0,17,16,0.9411764705882353
+deepseek,reservalab,17,16,0.9411764705882353,16,13,0.8125
+deepseek,ru-agendado,17,16,0.9411764705882353,17,16,0.9411764705882353
+deepseek,vetagenda,17,17,1.0,17,16,0.9411764705882353
+gemini,emprestacampus,17,17,1.0,17,17,1.0
+gemini,reservalab,16,16,1.0,15,15,1.0
+gemini,ru-agendado,17,17,1.0,17,17,1.0
+gemini,vetagenda,17,17,1.0,17,17,1.0
