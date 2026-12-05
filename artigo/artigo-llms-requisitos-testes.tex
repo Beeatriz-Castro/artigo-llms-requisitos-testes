@@ -376,7 +376,7 @@ Os documentos de requisitos são anonimizados por um script, que identifica cada
 A avaliação dos testes é automática. Cada conjunto de testes é executado na implementação de referência: os testes que falham são contados como inválidos e desativados, porque o teste de mutação exige que todos os testes passem. Em seguida, o Stryker~\cite{stryker} calcula o escore de mutação com os testes válidos, descontando os mutantes equivalentes identificados com a suíte de referência. Arquivos que não compilam recebem validade, escore e cobertura zero e são contabilizados à parte.
 
 \subsection{Análise dos Dados}
-Para cada métrica, reportamos mediana e intervalo interquartil (IIQ) por modelo e por caminho, com diagramas de caixa. Nas QP1 e QP2, comparamos os quatro modelos com o teste de Kruskal-Wallis~\cite{kruskal1952}; quando há diferença, fazemos comparações par a par com o teste de Dunn~\cite{dunn1964}. Na QP3, comparamos os caminhos A e B com o teste de postos sinalizados de Wilcoxon~\cite{wilcoxon1945}, pareando por modelo e sistema a mediana das cinco repetições. O tamanho de efeito é medido pelo delta de Cliff~\cite{cliff1993}, interpretado segundo Romano et al.~\cite{romano2006}, e os valores-$p$ de cada QP são corrigidos pelo método de Holm~\cite{holm1979}, com $\alpha$ = 0,05. A QP4 é analisada de forma descritiva. \pendente{Indique a ferramenta usada, por exemplo Python com scipy e scikit-posthocs, ou R.}
+Para cada métrica, reportamos mediana e intervalo interquartil (IIQ) por modelo e por caminho, com diagramas de caixa. Nas QP1 e QP2, comparamos os quatro modelos com o teste de Kruskal-Wallis~\cite{kruskal1952}; quando há diferença, fazemos comparações par a par com o teste de Dunn~\cite{dunn1964}. Na QP3, comparamos os caminhos A e B com o teste de postos sinalizados de Wilcoxon~\cite{wilcoxon1945}, pareando por modelo e sistema a mediana das cinco repetições. O tamanho de efeito é medido pelo delta de Cliff~\cite{cliff1993}, interpretado segundo Romano et al.~\cite{romano2006}, e os valores-$p$ de cada QP são corrigidos pelo método de Holm~\cite{holm1979}, com $\alpha$ = 0,05. Os valores-$p$ do teste de Dunn são corrigidos por Holm entre os pares de cada métrica. Como há empates entre as diferenças pareadas, o valor-$p$ do Wilcoxon é exato, calculado pela permutação dos sinais. A QP4 é analisada de forma descritiva. A análise foi feita em Python 3.13, com scipy 1.18 e scikit-posthocs 0.18, e o script está no repositório do estudo.
 
 %% ======================================================================
 \section{Resultados}
@@ -398,10 +398,10 @@ A Tabela~\ref{tab:execucoes} resume as conversas. \pendente{Comente as respostas
     \toprule
     Modelo & Conversas & Fora do formato & Cortadas & Não compilam \\
     \midrule
-    Claude & 60 & \xx & \xx & \xx \\
-    Gemini & 60 & \xx & \xx & \xx \\
-    DeepSeek & 60 & \xx & \xx & \xx \\
-    ChatGPT & 60 & \xx & \xx & \xx \\
+    Claude & 60 & \xx & \xx & 0 \\
+    Gemini & 60 & \xx & \xx & 0 \\
+    DeepSeek & 60 & \xx & \xx & 4 \\
+    ChatGPT & 60 & \xx & \xx & 0 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -444,39 +444,39 @@ A Tabela~\ref{tab:execucoes} resume as conversas. \pendente{Comente as respostas
 \end{table}
 
 \subsection{QP2: Qualidade dos Testes}
-\pendente{Descreva validade, escore de mutação e cobertura de requisitos no caminho B (Tabela~\ref{tab:res-testes}), com o resultado do teste de Kruskal-Wallis e das comparações par a par. Comente os tipos de teste inválido mais comuns.}
+No caminho B, os modelos diferiram na validade (Kruskal-Wallis, $H$ = 37,0, $p$ $<$ 0,001) e no escore de mutação ($H$ = 15,3, $p$ = 0,003), mas não na cobertura de requisitos ($H$ = 2,9, $p$ = 0,409), cuja mediana foi 100\% em todos os modelos (Tabela~\ref{tab:res-testes}). Na validade, o Claude e o Gemini, com mediana de 100\%, superaram o DeepSeek e o ChatGPT (Dunn, $p$ $\le$ 0,001; delta de Cliff entre 0,58 e 0,80, efeito grande); não houve diferença entre o Claude e o Gemini nem entre o DeepSeek e o ChatGPT. No escore de mutação, a única diferença par a par foi entre o Gemini (96,3\%) e o DeepSeek (91,1\%) (Dunn, $p$ $<$ 0,001; delta = 0,67, efeito grande). \pendente{Comente os tipos de teste inválido mais comuns.}
 
 \begin{table*}
-  \caption{Qualidade dos testes por modelo e caminho: mediana [IIQ]}
+  \caption{Qualidade dos testes por modelo e caminho: mediana [IIQ], em \%, com $n$ = 20 conjuntos por célula (4 sistemas $\times$ 5 repetições). Valores-$p$ do Kruskal-Wallis corrigidos por Holm dentro de cada caminho}
   \label{tab:res-testes}
   \small
   \begin{tabular}{lccccccc}
     \toprule
     Modelo & $Val_T$ (A) & $Val_T$ (B) & $MS$ (A) & $MS$ (B) & $Cov_R$ (A) & $Cov_R$ (B) & $TP$ \\
     \midrule
-    Claude & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx \\
-    Gemini & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx \\
-    DeepSeek & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx \\
-    ChatGPT & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx{} [\xx] & \xx \\
+    Claude & 100,0 [0,0] & 100,0 [0,0] & 92,2 [4,3] & 93,7 [3,1] & 100,0 [0,0] & 100,0 [0,0] & \xx \\
+    Gemini & 100,0 [3,9] & 100,0 [0,0] & 92,7 [5,0] & 96,3 [2,2] & 100,0 [0,0] & 100,0 [0,0] & \xx \\
+    DeepSeek & 96,9 [5,7] & 97,6 [7,8] & 87,2 [5,6] & 91,1 [9,1] & 100,0 [10,0] & 100,0 [0,0] & \xx \\
+    ChatGPT & 95,4 [5,5] & 97,4 [8,3] & 90,0 [10,4] & 94,0 [12,4] & 100,0 [0,0] & 100,0 [0,0] & \xx \\
     \midrule
-    $p$ (Kruskal-Wallis) & \xx & \xx & \xx & \xx & \xx & \xx & -- \\
+    $p$ (Kruskal-Wallis) & $<$0,001 & $<$0,001 & 0,001 & 0,003 & 0,115 & 0,409 & -- \\
     \bottomrule
   \end{tabular}
 \end{table*}
 
 \subsection{QP3: Propagação de Defeitos}
-\pendente{Compare os caminhos A e B (Wilcoxon, valor-$p$ e delta de Cliff) para o escore de mutação e a cobertura de requisitos (Figura~\ref{fig:boxplots}). Apresente a taxa de propagação por modelo e por tipo de defeito (omissão e incorreção) e descreva o que aconteceu com as regras inventadas: viraram testes? Esses testes falharam na implementação de referência?}
+Com as medianas das cinco repetições pareadas por modelo e sistema (16 pares), o escore de mutação foi maior no caminho B em 12 dos 14 pares que diferiram (mediana de 91,0\% no A e 94,2\% no B; Wilcoxon, $p$ = 0,001; delta de Cliff = 0,31, efeito pequeno; Figura~\ref{fig:boxplots}). O resultado se mantém sem o par DeepSeek--EmprestaCampus, em que três dos cinco arquivos do caminho A não compilaram (11 de 13 pares; $p$ = 0,001). A cobertura de requisitos diferiu em apenas três pares, todos a favor do caminho B ($p$ = 0,25). \pendente{Apresente a taxa de propagação por modelo e por tipo de defeito (omissão e incorreção) e descreva o que aconteceu com as regras inventadas: viraram testes? Esses testes falharam na implementação de referência?}
 
 \begin{figure}[t]
   \centering
-  \fbox{\parbox[c][3.6cm][c]{0.9\columnwidth}{\centering\textcolor{red}{[Inserir diagramas de caixa:\\escore de mutação por modelo,\\caminhos A e B lado a lado]}}}
-  \caption{Escore de mutação por modelo e caminho}
+  \includegraphics[width=\columnwidth]{figuras/escore-mutacao.png}
+  \caption{Escore de mutação por modelo e caminho; cada ponto é um conjunto de testes ($n$ = 20 por caixa). Os zeros são arquivos que não compilaram}
   \label{fig:boxplots}
-  \Description{Espaço reservado para diagramas de caixa que comparam o escore de mutação dos testes de cada modelo nos caminhos A e B.}
+  \Description{Diagramas de caixa do escore de mutação, de 70 a 100 por cento, para Claude, Gemini, DeepSeek e ChatGPT, com o caminho A em laranja e o caminho B em azul. Em todos os modelos a mediana do caminho B é maior. O DeepSeek tem a menor mediana e quatro conjuntos com escore zero, que não compilaram.}
 \end{figure}
 
 \subsection{QP4: Consistência entre Execuções}
-\pendente{Apresente a estabilidade por modelo (coluna $Est$ da Tabela~\ref{tab:res-requisitos}) e a variação do escore de mutação entre as cinco repetições. Indique quais requisitos aparecem em algumas execuções e somem em outras.}
+\pendente{Apresente a estabilidade por modelo (coluna $Est$ da Tabela~\ref{tab:res-requisitos}) e indique quais requisitos aparecem em algumas execuções e somem em outras.} Entre as cinco repetições de um mesmo modelo e sistema, o desvio-padrão mediano do escore de mutação foi de 1,1 (Claude, caminho B) a 3,6 pontos percentuais (ChatGPT, caminho A). A maior amplitude foi a do DeepSeek no EmprestaCampus (86,8 pontos no caminho A e 85,5 no B), por causa dos arquivos que não compilaram. Em 13 das 32 combinações de modelo, sistema e caminho, algum requisito foi coberto pelos testes em umas repetições e não em outras.
 
 %% ======================================================================
 \section{Discussão}
