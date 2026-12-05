@@ -1,0 +1,21 @@
+{
+  "execucao": "deepseek-A-r1",
+  "arquivos": "testes.test.ts",
+  "testes_escritos": 0,
+  "testes_validos": 0,
+  "testes_invalidos": 0,
+  "validade": null,
+  "mutantes_considerados": null,
+  "mutantes_mortos": null,
+  "mutantes_sobreviventes": null,
+  "mutantes_sem_cobertura": null,
+  "escore_mutacao": null,
+  "escore_mutacao_entrevista": null,
+  "cobertura_requisitos": null,
+  "requisitos_cobertos": null,
+  "situacao": "não compila",
+  "requisitos": null,
+  "observacoes": [
+    "Não compila: testes.test.ts. Avaliar manualmente."
+  ]
+}

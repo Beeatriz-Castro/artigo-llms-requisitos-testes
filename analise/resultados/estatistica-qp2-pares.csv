@@ -1,0 +1,37 @@
+caminho,metrica,familia,modelo_1,modelo_2,p_dunn_holm,delta_cliff,efeito
+B,Val_T,"QP2 (hipóteses, caminho B)",Claude,Gemini,0.9999994530665701,0.1,desprezível
+B,Val_T,"QP2 (hipóteses, caminho B)",Claude,DeepSeek,0.00010951348563844484,0.65,grande
+B,Val_T,"QP2 (hipóteses, caminho B)",Claude,ChatGPT,6.73893791713323e-06,0.8,grande
+B,Val_T,"QP2 (hipóteses, caminho B)",Gemini,DeepSeek,0.0008059343421339305,0.575,grande
+B,Val_T,"QP2 (hipóteses, caminho B)",Gemini,ChatGPT,7.862218457363878e-05,0.72,grande
+B,Val_T,"QP2 (hipóteses, caminho B)",DeepSeek,ChatGPT,0.9999994530665701,0.07,desprezível
+B,MS,"QP2 (hipóteses, caminho B)",Claude,Gemini,0.10402003650067133,-0.52,grande
+B,MS,"QP2 (hipóteses, caminho B)",Claude,DeepSeek,0.31322147651816784,0.3925,médio
+B,MS,"QP2 (hipóteses, caminho B)",Claude,ChatGPT,0.9538496528091719,0.0225,desprezível
+B,MS,"QP2 (hipóteses, caminho B)",Gemini,DeepSeek,0.0006332053706356699,0.6725,grande
+B,MS,"QP2 (hipóteses, caminho B)",Gemini,ChatGPT,0.10402003650067133,0.3575,médio
+B,MS,"QP2 (hipóteses, caminho B)",DeepSeek,ChatGPT,0.31322147651816784,-0.2325,pequeno
+B,MS_E,complementar (caminho B),Claude,Gemini,1.0,-0.0625,desprezível
+B,MS_E,complementar (caminho B),Claude,DeepSeek,0.03724818623089144,0.5425,grande
+B,MS_E,complementar (caminho B),Claude,ChatGPT,0.03724818623089144,0.505,grande
+B,MS_E,complementar (caminho B),Gemini,DeepSeek,0.03724818623089144,0.4725,médio
+B,MS_E,complementar (caminho B),Gemini,ChatGPT,0.03724818623089144,0.4325,médio
+B,MS_E,complementar (caminho B),DeepSeek,ChatGPT,1.0,-0.005,desprezível
+A,Val_T,exploratória (caminho A),Claude,Gemini,0.22737335729532196,0.285,pequeno
+A,Val_T,exploratória (caminho A),Claude,DeepSeek,0.0020657046779151505,0.59,grande
+A,Val_T,exploratória (caminho A),Claude,ChatGPT,3.888261789831125e-05,0.76,grande
+A,Val_T,exploratória (caminho A),Gemini,DeepSeek,0.15363328004419616,0.325,pequeno
+A,Val_T,exploratória (caminho A),Gemini,ChatGPT,0.013635530642361676,0.52,grande
+A,Val_T,exploratória (caminho A),DeepSeek,ChatGPT,0.3278112644361102,0.15,pequeno
+A,MS,exploratória (caminho A),Claude,Gemini,0.7593411889063777,-0.0775,desprezível
+A,MS,exploratória (caminho A),Claude,DeepSeek,0.003005964716790776,0.68,grande
+A,MS,exploratória (caminho A),Claude,ChatGPT,0.2719838754760975,0.245,pequeno
+A,MS,exploratória (caminho A),Gemini,DeepSeek,0.0011155018598746963,0.7075,grande
+A,MS,exploratória (caminho A),Gemini,ChatGPT,0.2168972953222722,0.2875,pequeno
+A,MS,exploratória (caminho A),DeepSeek,ChatGPT,0.20942564499730829,-0.285,pequeno
+A,MS_E,exploratória (caminho A),Claude,Gemini,0.9891330728665402,-0.015,desprezível
+A,MS_E,exploratória (caminho A),Claude,DeepSeek,0.0016577861881594603,0.7125,grande
+A,MS_E,exploratória (caminho A),Claude,ChatGPT,0.09173036515272752,0.39,médio
+A,MS_E,exploratória (caminho A),Gemini,DeepSeek,0.0016577861881594603,0.6925,grande
+A,MS_E,exploratória (caminho A),Gemini,ChatGPT,0.09173036515272752,0.37,médio
+A,MS_E,exploratória (caminho A),DeepSeek,ChatGPT,0.34638980578554013,-0.1775,pequeno

@@ -1,0 +1,428 @@
+{
+  "execucao": "deepseek-A-r2",
+  "arquivos": "testes.test.ts",
+  "testes_escritos": 34,
+  "testes_validos": 34,
+  "testes_invalidos": 0,
+  "validade": 1,
+  "mutantes_considerados": 233,
+  "mutantes_mortos": 196,
+  "mutantes_sobreviventes": 36,
+  "mutantes_sem_cobertura": 1,
+  "escore_mutacao": 0.8412017167381974,
+  "escore_mutacao_entrevista": 0.8598130841121495,
+  "cobertura_requisitos": 1,
+  "requisitos_cobertos": "RF01;RF02;RF03;RF04;RF05;RF06;RF07;RF08;RF09;RF10",
+  "situacao": "avaliado",
+  "requisitos": {
+    "RF01": {
+      "considerados": 11,
+      "mortos": 9,
+      "nao_triviais": 3,
+      "mortos_nao_triviais": 1
+    },
+    "RF02": {
+      "considerados": 4,
+      "mortos": 4,
+      "nao_triviais": 4,
+      "mortos_nao_triviais": 4
+    },
+    "RF03": {
+      "considerados": 12,
+      "mortos": 10,
+      "nao_triviais": 12,
+      "mortos_nao_triviais": 10
+    },
+    "RF04": {
+      "considerados": 16,
+      "mortos": 12,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 3
+    },
+    "RF05": {
+      "considerados": 40,
+      "mortos": 35,
+      "nao_triviais": 23,
+      "mortos_nao_triviais": 18
+    },
+    "RF06": {
+      "considerados": 35,
+      "mortos": 25,
+      "nao_triviais": 31,
+      "mortos_nao_triviais": 21
+    },
+    "RF07": {
+      "considerados": 20,
+      "mortos": 19,
+      "nao_triviais": 18,
+      "mortos_nao_triviais": 17
+    },
+    "RF08": {
+      "considerados": 14,
+      "mortos": 13,
+      "nao_triviais": 8,
+      "mortos_nao_triviais": 7
+    },
+    "RF09": {
+      "considerados": 3,
+      "mortos": 3,
+      "nao_triviais": 3,
+      "mortos_nao_triviais": 3
+    },
+    "RF10": {
+      "considerados": 28,
+      "mortos": 24,
+      "nao_triviais": 17,
+      "mortos_nao_triviais": 13
+    },
+    "GERAL": {
+      "considerados": 31,
+      "mortos": 30,
+      "nao_triviais": 13,
+      "mortos_nao_triviais": 12
+    },
+    "FORA": {
+      "considerados": 19,
+      "mortos": 12,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 0
+    }
+  },
+  "observacoes": [],
+  "testes_que_falharam": [],
+  "mutantes_nao_detectados": [
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "BlockStatement",
+      "linha": 168,
+      "coluna": 80,
+      "substituicao": "{}",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "LogicalOperator",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "a.getFullYear() === b.getFullYear() || a.getMonth() === b.getMonth()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 76,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF05",
+      "mutador": "ConditionalExpression",
+      "linha": 91,
+      "coluna": 22,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF05",
+      "mutador": "EqualityOperator",
+      "linha": 94,
+      "coluna": 7,
+      "substituicao": "comeca <= ABERTURA_MIN",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF05",
+      "mutador": "EqualityOperator",
+      "linha": 94,
+      "coluna": 32,
+      "substituicao": "termina >= fechamento",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF05",
+      "mutador": "EqualityOperator",
+      "linha": 95,
+      "coluna": 12,
+      "substituicao": "comeca <= ALMOCO_FIM_MIN",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF05",
+      "mutador": "EqualityOperator",
+      "linha": 95,
+      "coluna": 39,
+      "substituicao": "termina >= ALMOCO_INICIO_MIN",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 124,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 126,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 128,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF03",
+      "mutador": "ConditionalExpression",
+      "linha": 142,
+      "coluna": 11,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF03",
+      "mutador": "ConditionalExpression",
+      "linha": 143,
+      "coluna": 11,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF04",
+      "mutador": "ConditionalExpression",
+      "linha": 150,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF04",
+      "mutador": "EqualityOperator",
+      "linha": 150,
+      "coluna": 9,
+      "substituicao": "antecedenciaH <= 0",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF04",
+      "mutador": "ConditionalExpression",
+      "linha": 154,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF04",
+      "mutador": "EqualityOperator",
+      "linha": 154,
+      "coluna": 9,
+      "substituicao": "antecedenciaH >= ANTECEDENCIA_MAXIMA_H",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "ConditionalExpression",
+      "linha": 162,
+      "coluna": 7,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "EqualityOperator",
+      "linha": 163,
+      "coluna": 7,
+      "substituicao": "inicio.getTime() <= a.fim.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "EqualityOperator",
+      "linha": 164,
+      "coluna": 7,
+      "substituicao": "a.inicio.getTime() <= fim.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "ConditionalExpression",
+      "linha": 165,
+      "coluna": 54,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "ConditionalExpression",
+      "linha": 168,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "ArrowFunction",
+      "linha": 168,
+      "coluna": 32,
+      "substituicao": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "ConditionalExpression",
+      "linha": 168,
+      "coluna": 39,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "ConditionalExpression",
+      "linha": 168,
+      "coluna": 54,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF06",
+      "mutador": "EqualityOperator",
+      "linha": 168,
+      "coluna": 54,
+      "substituicao": "a.animalId !== animalId",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF07",
+      "mutador": "EqualityOperator",
+      "linha": 177,
+      "coluna": 9,
+      "substituicao": "a.inicio.getTime() >= agora.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF01",
+      "mutador": "StringLiteral",
+      "linha": 185,
+      "coluna": 11,
+      "substituicao": "``",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF01",
+      "mutador": "UpdateOperator",
+      "linha": 185,
+      "coluna": 15,
+      "substituicao": "this.proximoId--",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 200,
+      "coluna": 55,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 203,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 204,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 205,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "StringLiteral",
+      "linha": 205,
+      "coluna": 32,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF08",
+      "mutador": "EqualityOperator",
+      "linha": 216,
+      "coluna": 11,
+      "substituicao": "antecedenciaH <= ANTECEDENCIA_CANCELAMENTO_H",
+      "status": "Survived"
+    }
+  ]
+}

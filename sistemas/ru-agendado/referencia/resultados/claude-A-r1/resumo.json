@@ -1,0 +1,221 @@
+{
+  "execucao": "claude-A-r1",
+  "arquivos": "testes.test.ts",
+  "testes_escritos": 57,
+  "testes_validos": 55,
+  "testes_invalidos": 2,
+  "validade": 0.9649122807017544,
+  "mutantes_considerados": 181,
+  "mutantes_mortos": 168,
+  "mutantes_sobreviventes": 13,
+  "mutantes_sem_cobertura": 0,
+  "escore_mutacao": 0.9281767955801105,
+  "escore_mutacao_entrevista": 0.9404761904761905,
+  "cobertura_requisitos": 0.9,
+  "requisitos_cobertos": "RF02;RF03;RF04;RF05;RF06;RF07;RF08;RF09;RF10",
+  "situacao": "avaliado",
+  "requisitos": {
+    "RF01": {
+      "considerados": 9,
+      "mortos": 6,
+      "nao_triviais": 3,
+      "mortos_nao_triviais": 0
+    },
+    "RF02": {
+      "considerados": 20,
+      "mortos": 20,
+      "nao_triviais": 18,
+      "mortos_nao_triviais": 18
+    },
+    "RF03": {
+      "considerados": 12,
+      "mortos": 12,
+      "nao_triviais": 12,
+      "mortos_nao_triviais": 12
+    },
+    "RF04": {
+      "considerados": 14,
+      "mortos": 12,
+      "nao_triviais": 8,
+      "mortos_nao_triviais": 6
+    },
+    "RF05": {
+      "considerados": 11,
+      "mortos": 11,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 7
+    },
+    "RF06": {
+      "considerados": 18,
+      "mortos": 18,
+      "nao_triviais": 16,
+      "mortos_nao_triviais": 16
+    },
+    "RF07": {
+      "considerados": 20,
+      "mortos": 19,
+      "nao_triviais": 18,
+      "mortos_nao_triviais": 17
+    },
+    "RF08": {
+      "considerados": 16,
+      "mortos": 13,
+      "nao_triviais": 10,
+      "mortos_nao_triviais": 7
+    },
+    "RF09": {
+      "considerados": 1,
+      "mortos": 1,
+      "nao_triviais": 1,
+      "mortos_nao_triviais": 1
+    },
+    "RF10": {
+      "considerados": 28,
+      "mortos": 28,
+      "nao_triviais": 13,
+      "mortos_nao_triviais": 13
+    },
+    "GERAL": {
+      "considerados": 19,
+      "mortos": 18,
+      "nao_triviais": 4,
+      "mortos_nao_triviais": 3
+    },
+    "FORA": {
+      "considerados": 13,
+      "mortos": 10,
+      "nao_triviais": 5,
+      "mortos_nao_triviais": 2
+    }
+  },
+  "observacoes": [],
+  "testes_que_falharam": [
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "RU Agendado HU01: reservar refeição (estudante) reserva sem prato escolhido é recusada"
+    },
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "RU Agendado HU01: reservar refeição (estudante) reserva com prato inválido é recusada"
+    }
+  ],
+  "mutantes_nao_detectados": [
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF01",
+      "mutador": "ConditionalExpression",
+      "linha": 83,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF01",
+      "mutador": "StringLiteral",
+      "linha": 83,
+      "coluna": 28,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF04",
+      "mutador": "EqualityOperator",
+      "linha": 102,
+      "coluna": 9,
+      "substituicao": "agora.getTime() >= noHorario(dia, PRAZO_RESERVA_H[refeicao]).getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF04",
+      "mutador": "EqualityOperator",
+      "linha": 105,
+      "coluna": 9,
+      "substituicao": "diasEntre(agora, dia) >= ANTECEDENCIA_MAXIMA_DIAS",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF07",
+      "mutador": "EqualityOperator",
+      "linha": 128,
+      "coluna": 9,
+      "substituicao": "noHorario(r.data, INICIO_SERVICO_H[r.refeicao]).getTime() >= agora.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF01",
+      "mutador": "StringLiteral",
+      "linha": 134,
+      "coluna": 11,
+      "substituicao": "``",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 158,
+      "coluna": 47,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 161,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 163,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "FORA",
+      "mutador": "StringLiteral",
+      "linha": 163,
+      "coluna": 28,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF08",
+      "mutador": "ConditionalExpression",
+      "linha": 167,
+      "coluna": 9,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF08",
+      "mutador": "StringLiteral",
+      "linha": 167,
+      "coluna": 28,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-ru-agendado.ts",
+      "requisito": "RF08",
+      "mutador": "EqualityOperator",
+      "linha": 170,
+      "coluna": 11,
+      "substituicao": "this.opcoes.relogio.agora().getTime() >= prazo.getTime()",
+      "status": "Survived"
+    }
+  ]
+}

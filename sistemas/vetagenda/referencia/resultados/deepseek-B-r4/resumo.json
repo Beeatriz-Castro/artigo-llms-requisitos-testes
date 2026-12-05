@@ -1,0 +1,297 @@
+{
+  "execucao": "deepseek-B-r4",
+  "arquivos": "testes.test.ts",
+  "testes_escritos": 60,
+  "testes_validos": 57,
+  "testes_invalidos": 3,
+  "validade": 0.95,
+  "mutantes_considerados": 233,
+  "mutantes_mortos": 212,
+  "mutantes_sobreviventes": 21,
+  "mutantes_sem_cobertura": 0,
+  "escore_mutacao": 0.9098712446351931,
+  "escore_mutacao_entrevista": 0.9158878504672897,
+  "cobertura_requisitos": 1,
+  "requisitos_cobertos": "RF01;RF02;RF03;RF04;RF05;RF06;RF07;RF08;RF09;RF10",
+  "situacao": "avaliado",
+  "requisitos": {
+    "RF01": {
+      "considerados": 11,
+      "mortos": 9,
+      "nao_triviais": 3,
+      "mortos_nao_triviais": 1
+    },
+    "RF02": {
+      "considerados": 4,
+      "mortos": 4,
+      "nao_triviais": 4,
+      "mortos_nao_triviais": 4
+    },
+    "RF03": {
+      "considerados": 12,
+      "mortos": 10,
+      "nao_triviais": 12,
+      "mortos_nao_triviais": 10
+    },
+    "RF04": {
+      "considerados": 16,
+      "mortos": 16,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 7
+    },
+    "RF05": {
+      "considerados": 40,
+      "mortos": 40,
+      "nao_triviais": 23,
+      "mortos_nao_triviais": 23
+    },
+    "RF06": {
+      "considerados": 35,
+      "mortos": 35,
+      "nao_triviais": 31,
+      "mortos_nao_triviais": 31
+    },
+    "RF07": {
+      "considerados": 20,
+      "mortos": 19,
+      "nao_triviais": 18,
+      "mortos_nao_triviais": 17
+    },
+    "RF08": {
+      "considerados": 14,
+      "mortos": 13,
+      "nao_triviais": 8,
+      "mortos_nao_triviais": 7
+    },
+    "RF09": {
+      "considerados": 3,
+      "mortos": 3,
+      "nao_triviais": 3,
+      "mortos_nao_triviais": 3
+    },
+    "RF10": {
+      "considerados": 28,
+      "mortos": 17,
+      "nao_triviais": 17,
+      "mortos_nao_triviais": 6
+    },
+    "GERAL": {
+      "considerados": 31,
+      "mortos": 30,
+      "nao_triviais": 13,
+      "mortos_nao_triviais": 12
+    },
+    "FORA": {
+      "considerados": 19,
+      "mortos": 16,
+      "nao_triviais": 7,
+      "mortos_nao_triviais": 4
+    }
+  },
+  "observacoes": [],
+  "testes_que_falharam": [
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "VetAgenda HU-03 — especialistas e sábado dia de semana: especialista aceita consulta"
+    },
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "VetAgenda HU-10 — listagem da agenda atendimentos aparecem em ordem de horário de início"
+    },
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "VetAgenda HU-10 — listagem da agenda não inclui atendimentos de outros veterinários ou de outros dias"
+    }
+  ],
+  "mutantes_nao_detectados": [
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "LogicalOperator",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() || a.getDate() === b.getDate()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "LogicalOperator",
+      "linha": 75,
+      "coluna": 5,
+      "substituicao": "a.getFullYear() === b.getFullYear() || a.getMonth() === b.getMonth()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 76,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 77,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF03",
+      "mutador": "ConditionalExpression",
+      "linha": 142,
+      "coluna": 11,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF03",
+      "mutador": "ConditionalExpression",
+      "linha": 143,
+      "coluna": 11,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF07",
+      "mutador": "EqualityOperator",
+      "linha": 177,
+      "coluna": 9,
+      "substituicao": "a.inicio.getTime() >= agora.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF01",
+      "mutador": "StringLiteral",
+      "linha": 185,
+      "coluna": 11,
+      "substituicao": "``",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF01",
+      "mutador": "UpdateOperator",
+      "linha": 185,
+      "coluna": 15,
+      "substituicao": "this.proximoId--",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 200,
+      "coluna": 55,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 203,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 205,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "FORA",
+      "mutador": "StringLiteral",
+      "linha": 205,
+      "coluna": 32,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF08",
+      "mutador": "StringLiteral",
+      "linha": 219,
+      "coluna": 26,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "MethodExpression",
+      "linha": 236,
+      "coluna": 12,
+      "substituicao": "this.atendimentos.filter(a => a.status === \"AGENDADO\" && a.veterinarioId === veterinarioId && mesmoDia(a.inicio, data))",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ConditionalExpression",
+      "linha": 239,
+      "coluna": 38,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ArrowFunction",
+      "linha": 241,
+      "coluna": 13,
+      "substituicao": "() => undefined",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-vetagenda.ts",
+      "requisito": "RF10",
+      "mutador": "ArithmeticOperator",
+      "linha": 241,
+      "coluna": 23,
+      "substituicao": "a.inicio.getTime() + b.inicio.getTime()",
+      "status": "Survived"
+    }
+  ]
+}

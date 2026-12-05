@@ -1,0 +1,5 @@
+metrica,coluna,familia,pares,pares_diferentes_de_zero,mediana_A,mediana_B,mediana_diferenca_B_menos_A,pares_B_maior,pares_A_maior,W,metodo,p,delta_cliff_B_vs_A,efeito,p_holm,significativo
+Val_T,validade,complementar,16,8,0.9919354838709677,1.0,0.0,7,1,6.0,"exato (permutação de sinais, postos médios nos empates)",0.109375,0.140625,desprezível,0.109375,False
+MS,escore_mutacao,QP3 (hipóteses),16,14,0.9098455871936535,0.9423712650985377,0.022099447513811987,12,2,3.0,"exato (permutação de sinais, postos médios nos empates)",0.0006103515625,0.30859375,pequeno,0.001220703125,True
+MS_E,escore_mutacao_entrevista,complementar,16,16,0.9311368459072644,0.9606763285024155,0.026397515527950277,15,1,4.0,"exato (permutação de sinais, postos médios nos empates)",0.000213623046875,0.4921875,grande,0.00042724609375,True
+Cov_R,cobertura_requisitos,QP3 (hipóteses),16,3,1.0,1.0,0.0,3,0,0.0,"exato (permutação de sinais, postos médios nos empates)",0.25,0.1875,pequeno,0.25,False

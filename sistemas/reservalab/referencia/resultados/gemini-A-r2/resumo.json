@@ -1,0 +1,235 @@
+{
+  "execucao": "gemini-A-r2",
+  "arquivos": "testes.test.ts",
+  "testes_escritos": 20,
+  "testes_validos": 19,
+  "testes_invalidos": 1,
+  "validade": 0.95,
+  "mutantes_considerados": 195,
+  "mutantes_mortos": 180,
+  "mutantes_sobreviventes": 14,
+  "mutantes_sem_cobertura": 1,
+  "escore_mutacao": 0.9230769230769231,
+  "escore_mutacao_entrevista": 0.92,
+  "cobertura_requisitos": 1,
+  "requisitos_cobertos": "RF01;RF02;RF03;RF04;RF05;RF06;RF07;RF08;RF09;RF10",
+  "situacao": "avaliado",
+  "requisitos": {
+    "RF01": {
+      "considerados": 10,
+      "mortos": 7,
+      "nao_triviais": 4,
+      "mortos_nao_triviais": 1
+    },
+    "RF02": {
+      "considerados": 4,
+      "mortos": 4,
+      "nao_triviais": 2,
+      "mortos_nao_triviais": 2
+    },
+    "RF03": {
+      "considerados": 16,
+      "mortos": 16,
+      "nao_triviais": 14,
+      "mortos_nao_triviais": 14
+    },
+    "RF04": {
+      "considerados": 9,
+      "mortos": 8,
+      "nao_triviais": 4,
+      "mortos_nao_triviais": 3
+    },
+    "RF05": {
+      "considerados": 30,
+      "mortos": 28,
+      "nao_triviais": 17,
+      "mortos_nao_triviais": 15
+    },
+    "RF06": {
+      "considerados": 22,
+      "mortos": 21,
+      "nao_triviais": 20,
+      "mortos_nao_triviais": 19
+    },
+    "RF07": {
+      "considerados": 19,
+      "mortos": 18,
+      "nao_triviais": 17,
+      "mortos_nao_triviais": 16
+    },
+    "RF08": {
+      "considerados": 15,
+      "mortos": 13,
+      "nao_triviais": 9,
+      "mortos_nao_triviais": 7
+    },
+    "RF09": {
+      "considerados": 1,
+      "mortos": 1,
+      "nao_triviais": 1,
+      "mortos_nao_triviais": 1
+    },
+    "RF10": {
+      "considerados": 16,
+      "mortos": 16,
+      "nao_triviais": 10,
+      "mortos_nao_triviais": 10
+    },
+    "GERAL": {
+      "considerados": 33,
+      "mortos": 29,
+      "nao_triviais": 12,
+      "mortos_nao_triviais": 8
+    },
+    "FORA": {
+      "considerados": 20,
+      "mortos": 19,
+      "nao_triviais": 8,
+      "mortos_nao_triviais": 7
+    }
+  },
+  "observacoes": [],
+  "testes_que_falharam": [
+    {
+      "arquivo": "testes.test.ts",
+      "teste": "ReservaLab US03 e US04 - Cancelamento de reservas (Solicitante e Coordenação) impede que o solicitante cancele com 2 horas ou menos de antecedência ou cancele reserva de outro usuário"
+    }
+  ],
+  "mutantes_nao_detectados": [
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF05",
+      "mutador": "BooleanLiteral",
+      "linha": 70,
+      "coluna": 38,
+      "substituicao": "true",
+      "status": "NoCoverage"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 56,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "GERAL",
+      "mutador": "LogicalOperator",
+      "linha": 56,
+      "coluna": 5,
+      "substituicao": "a.getFullYear() === b.getFullYear() || a.getMonth() === b.getMonth()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 56,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "GERAL",
+      "mutador": "ConditionalExpression",
+      "linha": 57,
+      "coluna": 5,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF05",
+      "mutador": "ConditionalExpression",
+      "linha": 70,
+      "coluna": 7,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF01",
+      "mutador": "ConditionalExpression",
+      "linha": 105,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF01",
+      "mutador": "StringLiteral",
+      "linha": 105,
+      "coluna": 28,
+      "substituicao": "\"\"",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF04",
+      "mutador": "ConditionalExpression",
+      "linha": 123,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF06",
+      "mutador": "EqualityOperator",
+      "linha": 134,
+      "coluna": 9,
+      "substituicao": "r.inicio.getTime() <= fim.getTime()",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF07",
+      "mutador": "ConditionalExpression",
+      "linha": 142,
+      "coluna": 9,
+      "substituicao": "true",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF01",
+      "mutador": "UpdateOperator",
+      "linha": 149,
+      "coluna": 15,
+      "substituicao": "this.proximoId--",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "FORA",
+      "mutador": "ConditionalExpression",
+      "linha": 166,
+      "coluna": 9,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF08",
+      "mutador": "ConditionalExpression",
+      "linha": 172,
+      "coluna": 11,
+      "substituicao": "false",
+      "status": "Survived"
+    },
+    {
+      "arquivo": "src/sistema-reservas.ts",
+      "requisito": "RF08",
+      "mutador": "EqualityOperator",
+      "linha": 174,
+      "coluna": 11,
+      "substituicao": "antecedenciaH <= ANTECEDENCIA_CANCELAMENTO_H",
+      "status": "Survived"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+  ● Test suite failed to run
+
+    [96mtestes-avaliacao/testes.test.ts[0m:[93m332[0m:[93m25[0m - [91merror[0m[90m TS2551: [0mProperty 'solicitarEmpremio' does not exist on type 'SistemaEmprestaCampus'. Did you mean 'solicitarEmprestimo'?
+
+    [7m332[0m       const r = sistema.solicitarEmpremio
+    [7m   [0m [91m                        ~~~~~~~~~~~~~~~~~[0m
+
+      [96msrc/sistema-emprestacampus.ts[0m:[93m61[0m:[93m3[0m
+        [7m61[0m   solicitarEmprestimo(
+        [7m  [0m [96m  ~~~~~~~~~~~~~~~~~~~[0m
+        'solicitarEmprestimo' is declared here.

@@ -1,6 +1,7 @@
-%% Referências do modelo de artigo.
-%% Antes de submeter: confira páginas e DOIs das entradas marcadas com
-%% "CONFERIR" diretamente na SOL (sol.sbc.org.br), ACM DL, IEEE Xplore ou arXiv.
+%% Referências do artigo.
+%% DOIs, páginas e versões publicadas conferidos no Crossref em 04/12/2026
+%% (veja artigo/protocolo-busca.md). Ainda marcada com "CONFERIR": garcia2025.
+%% Sem versão publicada (ficam como preprint do arXiv): zadenoori2025 e bhatia2024.
 
 %% ---------------- LLMs em requisitos ----------------
 
@@ -11,7 +12,8 @@
   year      = {2025},
   address   = {S{\~a}o Jos{\'e} dos Campos, SP, Brasil},
   publisher = {Sociedade Brasileira de Computa{\c c}{\~a}o},
-  note      = {CONFERIR p{\'a}ginas e DOI na SOL}
+  url       = {https://homepages.dcc.ufmg.br/~figueiredo/publications/sbqs2025preprint.pdf},
+  note      = {CONFERIR: em 04/12/2026 o artigo n{\~a}o estava na SOL, no Crossref nem na ACM DL; a url {\'e} a vers{\~a}o dos autores}
 }
 
 @inproceedings{santos2025sbqs,
@@ -19,9 +21,10 @@
   title     = {Adoption of {LLMs} in Requirements Engineering: What Practitioners Are Worried About?},
   booktitle = {Anais do XXIV Simp{\'o}sio Brasileiro de Qualidade de Software (SBQS)},
   year      = {2025},
+  pages     = {248--258},
   address   = {S{\~a}o Jos{\'e} dos Campos, SP, Brasil},
   publisher = {Sociedade Brasileira de Computa{\c c}{\~a}o},
-  url       = {https://sol.sbc.org.br/index.php/sbqs/article/view/39013}
+  doi       = {10.5753/sbqs.2025.15089}
 }
 
 @inproceedings{santos2025sbes,
@@ -29,9 +32,10 @@
   title     = {{AI}-Generated User Stories: Are They Good Enough?},
   booktitle = {Anais do XXXIX Simp{\'o}sio Brasileiro de Engenharia de Software (SBES)},
   year      = {2025},
+  pages     = {741--747},
+  address   = {Recife, PE, Brasil},
   publisher = {Sociedade Brasileira de Computa{\c c}{\~a}o},
-  url       = {https://sol.sbc.org.br/index.php/sbes/article/view/37053},
-  note      = {CONFERIR lista de autores e p{\'a}ginas}
+  doi       = {10.5753/sbes.2025.11321}
 }
 
 @inproceedings{santos2025iceis,
@@ -45,20 +49,22 @@
   doi       = {10.5220/0013365500003929}
 }
 
-@misc{quattrocchi2025,
-  author        = {Giovanni Quattrocchi and Liliana Pasquale and Paola Spoletini and Luciano Baresi},
-  title         = {Can {LLMs} Generate User Stories and Assess Their Quality?},
-  year          = {2025},
-  eprint        = {2507.15157},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SE},
-  url           = {https://arxiv.org/abs/2507.15157}
+@article{quattrocchi2025,
+  author  = {Giovanni Quattrocchi and Liliana Pasquale and Paola Spoletini and Luciano Baresi},
+  title   = {Can {LLMs} Generate User Stories and Assess Their Quality?},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {52},
+  number  = {5},
+  pages   = {1773--1790},
+  year    = {2026},
+  doi     = {10.1109/TSE.2026.3670612}
 }
 
 @inproceedings{hess2026,
   author    = {Anna Hess and Andreas Vogelsang and Xavier Franch and Andrea Herrmann and Sylwia Kopczynska and Alexander Rachmann},
-  title     = {Opportunities and Limitations of {GenAI} on {RE}: Viewpoints from Practice},
+  title     = {Opportunities and Limitations of {GenAI} in {RE}: Viewpoints from Practice},
   booktitle = {Requirements Engineering: Foundation for Software Quality (REFSQ)},
+  pages     = {320--335},
   year      = {2026},
   publisher = {Springer},
   doi       = {10.1007/978-3-032-21423-2_22}
@@ -71,47 +77,51 @@
   eprint        = {2509.11446},
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
-  url           = {https://arxiv.org/abs/2509.11446}
+  doi           = {10.48550/arXiv.2509.11446},
+  note          = {Preprint}
 }
 
 %% ---------------- LLMs em testes ----------------
 
 @inproceedings{pan2025aster,
   author    = {Rangeet Pan and Myeongsoo Kim and Rahul Krishna and Raju Pavuluri and Saurabh Sinha},
-  title     = {{ASTER}: Natural and Multi-language Unit Test Generation with {LLMs}},
+  title     = {{ASTER}: Natural and Multi-Language Unit Test Generation with {LLMs}},
   booktitle = {Proceedings of the IEEE/ACM 47th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)},
+  pages     = {413--424},
   year      = {2025},
-  note      = {CONFERIR p{\'a}ginas e DOI},
-  url       = {https://arxiv.org/abs/2409.03093}
+  publisher = {IEEE},
+  doi       = {10.1109/ICSE-SEIP66354.2025.00042}
 }
 
-@misc{ouedraogo2024,
-  author        = {Wendk{\^u}uni C. Ou{\'e}draogo and Kader Kabor{\'e} and Yinghua Li and Haoye Tian and Anil Koyuncu and Jacques Klein and David Lo and Tegawend{\'e} F. Bissyand{\'e}},
-  title         = {Large-scale, Independent and Comprehensive Study of the Power of {LLMs} for Test Case Generation},
-  year          = {2024},
-  eprint        = {2407.00225},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SE},
-  url           = {https://arxiv.org/abs/2407.00225}
+@article{ouedraogo2024,
+  author  = {Wendk{\^u}uni C. Ou{\'e}draogo and Abdoul Kader Kabor{\'e} and Yinghua Li and Haoye Tian and Anil Koyuncu and Jacques Klein and David Lo and Tegawend{\'e} F. Bissyand{\'e}},
+  title   = {Prompt Engineering in {LLMs} for Automated Unit Test Generation: A Large-Scale Study},
+  journal = {Empirical Software Engineering},
+  volume  = {31},
+  number  = {4},
+  pages   = {103},
+  year    = {2026},
+  doi     = {10.1007/s10664-026-10840-4}
 }
 
 @inproceedings{tian2024,
   author    = {Zhao Tian and Honglin Shu and Dong Wang and Xuejie Cao and Yasutaka Kamei and Junjie Chen},
   title     = {Large Language Models for Equivalent Mutant Detection: How Far Are We?},
   booktitle = {Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA)},
+  pages     = {1733--1745},
   year      = {2024},
   publisher = {ACM},
   doi       = {10.1145/3650212.3680395}
 }
 
 @inproceedings{alshahwan2024,
-  author    = {Nadia Alshahwan and Jubin Chheda and Anastasia Finegenova and Beliz Gokkaya and Mark Harman and Inna Harper and Alexandru Marginean and Shubho Sengupta and Eddy Wang},
+  author    = {Nadia Alshahwan and Jubin Chheda and Anastasia Finogenova and Beliz Gokkaya and Mark Harman and Inna Harper and Alexandru Marginean and Shubho Sengupta and Eddy Wang},
   title     = {Automated Unit Test Improvement using Large Language Models at {Meta}},
   booktitle = {Companion Proceedings of the 32nd ACM International Conference on the Foundations of Software Engineering (FSE)},
+  pages     = {185--196},
   year      = {2024},
   publisher = {ACM},
-  note      = {CONFERIR p{\'a}ginas e DOI},
-  url       = {https://arxiv.org/abs/2402.09171}
+  doi       = {10.1145/3663529.3663839}
 }
 
 @article{wang2024testing,
@@ -120,8 +130,9 @@
   journal = {IEEE Transactions on Software Engineering},
   volume  = {50},
   number  = {4},
+  pages   = {911--936},
   year    = {2024},
-  note    = {CONFERIR p{\'a}ginas e DOI}
+  doi     = {10.1109/TSE.2024.3368208}
 }
 
 %% ---------------- LLMs em ES (geral e ameaças) ----------------
@@ -132,35 +143,40 @@
   journal = {ACM Transactions on Software Engineering and Methodology},
   volume  = {33},
   number  = {8},
+  pages   = {1--79},
   year    = {2024},
-  note    = {CONFERIR p{\'a}ginas e DOI}
+  doi     = {10.1145/3695988}
 }
 
 @inproceedings{travassos2025,
   author    = {Guilherme H. Travassos and Sabrina Rocha and Rodrigo Feitosa and Felipe Assis and Patr{\'i}cia Gon{\c c}alves and Andr{\'e} Gheventer and Larissa Galeno and Arthur Sasse and J{\'u}lio C{\'e}sar Guimar{\~a}es and Carlos Brito and Jo{\~a}o Pedro Wieland},
   title     = {Aprendizados do Uso de {IA} Generativa na Engenharia e Garantia da Qualidade em Sistemas Web para Sa{\'u}de},
   booktitle = {Anais do XXIV Simp{\'o}sio Brasileiro de Qualidade de Software (SBQS)},
+  pages     = {278--288},
   year      = {2025},
   address   = {S{\~a}o Jos{\'e} dos Campos, SP, Brasil},
   publisher = {Sociedade Brasileira de Computa{\c c}{\~a}o},
-  note      = {Pr{\^e}mio na Trilha de Relatos de Experi{\^e}ncia. Preprint: arXiv:2511.00658}
+  doi       = {10.5753/sbqs.2025.15015}
 }
 
 @inproceedings{ramos2025,
   author    = {Daniel Ramos and Claudia Mamede and Kush Jain and Paulo Canelas and Catarina Gamboa and Claire Le Goues},
   title     = {Are Large Language Models Memorizing Bug Benchmarks?},
-  booktitle = {Proceedings of the 2nd International Workshop on Large Language Models for Code (LLM4Code), co-located with ICSE},
+  booktitle = {Proceedings of the IEEE/ACM International Workshop on Large Language Models for Code (LLM4Code)},
+  pages     = {1--8},
   year      = {2025},
-  url       = {https://arxiv.org/abs/2411.13323}
+  publisher = {IEEE},
+  doi       = {10.1109/LLM4Code66737.2025.00005}
 }
 
 @inproceedings{sallou2024,
   author    = {June Sallou and Thomas Durieux and Annibale Panichella},
   title     = {Breaking the Silence: the Threats of Using {LLMs} in Software Engineering},
   booktitle = {Proceedings of the 46th International Conference on Software Engineering: New Ideas and Emerging Results (ICSE-NIER)},
+  pages     = {102--106},
   year      = {2024},
   publisher = {ACM},
-  note      = {CONFERIR p{\'a}ginas e DOI}
+  doi       = {10.1145/3639476.3639764}
 }
 
 %% ---------------- Qualidade de requisitos e testes ----------------
@@ -351,15 +367,15 @@
 
 %% ---------------- Diretrizes para estudos com LLMs e estatística (versão 2) ----------------
 
-@misc{baltes2025,
-  author        = {Sebastian Baltes and Florian Angermeir and Chetan Arora and Marvin Mu{\~n}oz Bar{\'o}n and Chunyang Chen and Lukas B{\"o}hme and Fabio Calefato and Neil Ernst and Davide Falessi and Brian Fitzgerald and Davide Fucci and Junda He and Christoph Treude and Marcos Kalinowski and Stefano Lambiase and Daniel Russo and Mircea Lungu and Cristina Martinez Montes and Lutz Prechelt and Paul Ralph and Rijnard van Tonder and Stefan Wagner},
-  title         = {Guidelines for Empirical Studies in Software Engineering involving Large Language Models},
-  year          = {2025},
-  eprint        = {2508.15503},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SE},
-  url           = {https://arxiv.org/abs/2508.15503},
-  note          = {Vers{\~a}o publicada no Empirical Software Engineering, v. 32, n. 2, art. 64. CONFERIR ano e DOI}
+@article{baltes2025,
+  author  = {Sebastian Baltes and Florian Angermeir and Chetan Arora and Marvin Mu{\~n}oz Bar{\'o}n and Chunyang Chen and Lukas B{\"o}hme and Fabio Calefato and Neil Ernst and Davide Falessi and Brian Fitzgerald and Davide Fucci and Junda He and Christoph Treude and Marcos Kalinowski and Stefano Lambiase and Daniel Russo and Mircea Lungu and Cristina Martinez Montes and Lutz Prechelt and Paul Ralph and Rijnard van Tonder and Stefan Wagner},
+  title   = {Guidelines for Empirical Studies in Software Engineering Involving Large Language Models},
+  journal = {Empirical Software Engineering},
+  volume  = {32},
+  number  = {2},
+  pages   = {64},
+  year    = {2027},
+  doi     = {10.1007/s10664-026-10922-3}
 }
 
 @article{kruskal1952,
@@ -388,20 +404,21 @@
   author    = {Krishna Ronanki and Christian Berger and Jennifer Horkoff},
   title     = {Investigating {ChatGPT}'s Potential to Assist in Requirements Elicitation Processes},
   booktitle = {Proceedings of the 49th Euromicro Conference on Software Engineering and Advanced Applications (SEAA)},
+  pages     = {354--361},
   year      = {2023},
   publisher = {IEEE},
   doi       = {10.1109/SEAA60479.2023.00061}
 }
 
-@misc{ataei2024,
-  author        = {Mohammadmehdi Ataei and Hyunmin Cheong and Daniele Grandi and Ye Wang and Nigel Morris and Alexander Tessier},
-  title         = {Elicitron: An {LLM} Agent-Based Simulation Framework for Design Requirements Elicitation},
-  year          = {2024},
-  eprint        = {2404.16045},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.HC},
-  url           = {https://arxiv.org/abs/2404.16045},
-  note          = {Tamb{\'e}m publicado no Journal of Computing and Information Science in Engineering (2024). CONFERIR}
+@article{ataei2024,
+  author  = {Mohammadmehdi Ataei and Hyunmin Cheong and Daniele Grandi and Ye Wang and Nigel Morris and Alexander Tessier},
+  title   = {Elicitron: A Large Language Model Agent-Based Simulation Framework for Design Requirements Elicitation},
+  journal = {Journal of Computing and Information Science in Engineering},
+  volume  = {25},
+  number  = {2},
+  pages   = {021012},
+  year    = {2025},
+  doi     = {10.1115/1.4067388}
 }
 
 @article{tang2024,
@@ -421,15 +438,16 @@
   journal = {IEEE Transactions on Software Engineering},
   volume  = {50},
   number  = {1},
+  pages   = {85--105},
   year    = {2024},
-  url     = {https://arxiv.org/abs/2302.06527},
-  note    = {CONFERIR p{\'a}ginas e DOI}
+  doi     = {10.1109/TSE.2023.3334955}
 }
 
 @inproceedings{arora2024rag,
   author    = {Chetan Arora and Tomas Herda and Verena Homm},
   title     = {Generating Test Scenarios from {NL} Requirements Using Retrieval-Augmented {LLMs}: An Industrial Study},
   booktitle = {Proceedings of the 32nd IEEE International Requirements Engineering Conference (RE)},
+  pages     = {240--251},
   year      = {2024},
   publisher = {IEEE},
   doi       = {10.1109/RE59067.2024.00031}
@@ -439,9 +457,10 @@
   author    = {Margarida Ferreira and Lu{\'i}s Viegas and Jo{\~a}o Pascoal Faria and Bruno Lima},
   title     = {Acceptance Test Generation with Large Language Models: An Industrial Case Study},
   booktitle = {Proceedings of the IEEE/ACM International Conference on Automation of Software Test (AST)},
+  pages     = {1--11},
   year      = {2025},
-  url       = {https://arxiv.org/abs/2504.07244},
-  note      = {CONFERIR p{\'a}ginas e DOI}
+  publisher = {IEEE},
+  doi       = {10.1109/AST66626.2025.00007}
 }
 
 @misc{bhatia2024,
@@ -451,7 +470,8 @@
   eprint        = {2412.03693},
   archivePrefix = {arXiv},
   primaryClass  = {cs.SE},
-  url           = {https://arxiv.org/abs/2412.03693}
+  doi           = {10.48550/arXiv.2412.03693},
+  note          = {Preprint}
 }
 
 @incollection{zowghi2005,
@@ -463,5 +483,5 @@
   address   = {Berlin, Heidelberg},
   pages     = {19--46},
   year      = {2005},
-  note      = {CONFERIR DOI}
+  doi       = {10.1007/3-540-28244-0_2}
 }
