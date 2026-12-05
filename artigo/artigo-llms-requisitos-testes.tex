@@ -10,16 +10,14 @@
 %%    trabalhos relacionados, metodologia, resultados, discussão, ameaças à
 %%    validade, conclusão e trabalhos futuros, utilização de IA e
 %%    disponibilização dos documentos (Anonymous GitHub ou Zenodo).
-%%  - Os comentários "% ~X página(s)" indicam o tamanho esperado de cada seção
-%%    na versão final.
 %%
 %% COMO USAR ESTE MODELO
 %%  - Tudo que aparece em VERMELHO no PDF ( \pendente{...} e \xx ) é algo
 %%    que você precisa decidir, medir ou escrever. Antes de entregar,
 %%    procure por "\pendente" e "\xx" e não deixe nenhum.
 %%  - IMPORTANTE: a política de IA do CBSoft proíbe seções produzidas
-%%    inteiramente por IA generativa. Este modelo foi redigido com apoio de IA:
-%%    reescreva o texto com suas palavras e declare o uso na seção
+%%    inteiramente por IA generativa. Este texto foi redigido com apoio de IA:
+%%    reescreva-o com suas palavras e declare o uso na seção
 %%    "Utilização de IA".
 %%  - Para a SUBMISSÃO (revisão duplo-cega), troque a linha do
 %%    \documentclass pela versão com "review,anonymous" (abaixo).
@@ -37,8 +35,6 @@
 \setcopyright{none}
 
 %% ATENÇÃO: atualize com os dados do evento ou da disciplina.
-%% Exemplo para workshops do CBSoft (como o VEM):
-%% \acmConference[VEM 2027]{15th Workshop on Software Visualization, Evolution and Maintenance}{Data}{Local}
 \acmConference[SBES 2027]{41st Brazilian Symposium on Software Engineering}{Data a definir}{Local a definir}
 
 \AtBeginDocument{
@@ -55,7 +51,7 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc}
 
-%% Marcadores de pendência — REMOVA antes de entregar (checklist item 17)
+%% Marcadores de pendência — REMOVA antes de entregar
 \newcommand{\pendente}[1]{\textcolor{red}{[#1]}}
 \newcommand{\xx}{\textcolor{red}{XX}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
@@ -84,9 +80,8 @@
 \renewcommand{\shortauthors}{Castro et al.}
 \renewcommand{\shorttitle}{LLMs na Qualidade de Requisitos e Testes}
 
-%% Resumo: UM parágrafo só, sem quebras. Escreva por último.
 \begin{abstract}
-Contexto: modelos de linguagem de grande porte (LLMs) são usados tanto para levantar requisitos quanto para gerar testes, mas essas atividades costumam ser avaliadas separadamente, e pouco se sabe sobre como defeitos nos requisitos gerados por um LLM afetam os testes derivados deles. Objetivo: avaliar a qualidade dos requisitos e dos casos de teste gerados por quatro LLMs e medir a propagação de defeitos dos requisitos para os testes. Método: em um estudo empírico com \pendente{quatro} sistemas fictícios, as versões gratuitas do Claude, do Gemini, do DeepSeek e do ChatGPT extraíram requisitos de entrevistas simuladas e geraram testes por dois caminhos, a partir dos próprios requisitos e a partir de requisitos de referência, com cinco repetições por combinação (\pendente{160} conjuntos de testes). Os requisitos foram avaliados manualmente, às cegas, com base em um gabarito, e os testes, automaticamente, por execução em uma implementação de referência e por teste de mutação, com cada mutante associado ao requisito que altera. Resultados: \pendente{resuma em 2--3 frases os principais achados, com números e tamanhos de efeito}. Conclusão: \pendente{uma frase com a implicação principal para a prática}.
+Contexto: LLMs já ajudam a levantar requisitos e a escrever testes, mas as duas atividades costumam ser estudadas em separado, e pouco se sabe sobre o que acontece quando os testes nascem de requisitos que o próprio modelo escreveu. Objetivo: medir quanto da qualidade dos testes se perde por causa dos requisitos gerados. Método: em quatro sistemas fictícios, as versões gratuitas do Claude, do Gemini, do DeepSeek e do ChatGPT geraram testes a partir dos próprios requisitos, extraídos de entrevistas simuladas, e a partir de requisitos de referência, com cinco repetições (240 conversas, 160 conjuntos de testes), avaliados por teste de mutação com cada mutante ligado a um requisito. Resultados: com requisitos corretos, todos os modelos testaram todas as regras, mas diferiram na correção e na profundidade dos testes. A partir dos próprios requisitos, os testes perderam em mediana 2,2 pontos de escore de mutação (Wilcoxon, $p$ = 0,001; delta de Cliff = 0,31), sobretudo no Gemini e no DeepSeek, mas quase nenhuma regra ficou sem teste, e a variação entre repetições foi do tamanho dessa perda. \pendente{Acrescente o resultado da QP1.} Conclusão: a propagação existe, é pequena e sistemática e produz testes mais rasos; vale revisar condições e limites dos requisitos gerados antes de usá-los para testar.
 \end{abstract}
 
 \keywords{Modelos de Linguagem de Grande Porte, Engenharia de Requisitos, Teste de Software, Qualidade de Software, Estudo Empírico}
@@ -97,15 +92,14 @@ Contexto: modelos de linguagem de grande porte (LLMs) são usados tanto para lev
 %% ======================================================================
 \section{Introdução}
 \label{sec:introducao}
-%% ~1 página: contexto, problema/lacuna, objetivo e QPs, contribuições, organização.
 
-Modelos de linguagem de grande porte (LLMs) passaram a ser usados em praticamente todas as fases do desenvolvimento de software~\cite{hou2024}. Duas atividades se destacam por dependerem fortemente de linguagem natural: o levantamento de requisitos, no qual necessidades de partes interessadas são transformadas em especificações, e a criação de testes, no qual essas especificações são transformadas em verificações executáveis~\cite{zadenoori2025, wang2024testing}. Em ambas, o LLM pode acelerar o trabalho, mas também pode produzir requisitos genéricos, omitir regras ou inventar comportamentos~\cite{garcia2025, travassos2025}.
+Pedir a um LLM que transforme a conversa com uma cliente em histórias de usuário e, em seguida, que transforme essas histórias em testes automatizados é um uso cada vez mais natural dessas ferramentas. Modelos de linguagem de grande porte (LLMs) já aparecem em praticamente todas as fases do desenvolvimento de software~\cite{hou2024}, e o levantamento de requisitos e a criação de testes estão entre as que mais se prestam a eles, por serem feitas, em boa parte, em linguagem natural~\cite{zadenoori2025, wang2024testing}.
 
-A literatura recente avalia essas atividades de forma isolada. Estudos sobre requisitos medem a qualidade de requisitos e histórias de usuário produzidos com ou por LLMs~\cite{ronanki2023, garcia2025, quattrocchi2025}, e estudos sobre testes medem cobertura, corretude e capacidade de detectar defeitos de testes gerados a partir do código~\cite{pan2025aster, tang2024, schafer2024}. Mesmo os estudos que geram testes a partir de requisitos partem de requisitos escritos por pessoas e assumidos como corretos~\cite{arora2024rag, ferreira2025, bhatia2024}.
+Cada etapa desse fluxo, porém, pode errar. Na primeira, o modelo pode escrever requisitos genéricos, deixar uma regra de fora ou criar um comportamento que ninguém pediu~\cite{garcia2025, travassos2025}. Na segunda, ele só pode testar o que recebeu. Uma regra omitida tende a ficar sem teste; uma regra registrada com o valor errado vira um teste que confere o comportamento errado; e uma regra inventada vira um teste de algo que a cliente nunca pediu. O defeito atravessa de um artefato para o outro sem chamar atenção, porque requisitos e testes continuam concordando entre si.
 
-Quando um LLM é usado nas duas atividades, porém, os testes passam a depender dos requisitos que o próprio modelo gerou. Uma regra omitida no levantamento tende a ficar sem teste, uma regra registrada com o valor errado pode virar um teste que verifica o comportamento errado, e uma regra inventada pode virar um teste de algo que a cliente nunca pediu. Um relato de experiência recente observou esse efeito em um sistema construído com apoio de IA generativa, com um erro de requisito chegando aos casos de uso~\cite{travassos2025}. Até onde sabemos, nenhum estudo mediu essa propagação de forma controlada. \pendente{Confirmar essa afirmação com uma busca final antes de entregar.}
+A literatura, no entanto, ainda olha para cada etapa em separado. Há estudos sobre a qualidade dos requisitos e das histórias de usuário produzidos com LLMs~\cite{ronanki2023, garcia2025, quattrocchi2025} e estudos sobre testes gerados a partir do código~\cite{pan2025aster, tang2024, schafer2024}. Mesmo os trabalhos que geram testes a partir de requisitos partem de requisitos escritos por pessoas e tratados como corretos~\cite{arora2024rag, ferreira2025, bhatia2024}. Um relato de experiência viu um erro de requisito chegar aos casos de uso de um sistema construído com IA generativa~\cite{travassos2025}, mas, até onde sabemos, ninguém mediu essa propagação de forma controlada.
 
-Este artigo apresenta um estudo empírico com quatro LLMs (Claude, Gemini, DeepSeek e ChatGPT) que avalia a cadeia \emph{requisitos $\rightarrow$ testes}. Cada modelo gera testes por dois caminhos: a partir dos requisitos que ele mesmo extraiu de uma entrevista e a partir de requisitos de referência, corretos e completos. Como a única diferença entre os caminhos são os requisitos de entrada, a diferença entre os testes mostra quanto da qualidade se perde por causa de defeitos nos requisitos. Investigamos quatro questões de pesquisa (QPs):
+Este artigo faz essa medição. Quatro LLMs (Claude, Gemini, DeepSeek e ChatGPT) geram testes por dois caminhos: a partir dos requisitos que o próprio modelo extraiu de uma entrevista (caminho A) e a partir de requisitos de referência, corretos e completos (caminho B). Como o modelo, o sistema e o pedido de testes são os mesmos nos dois caminhos, a diferença entre os testes isola o efeito dos requisitos de entrada. O estudo responde a quatro questões de pesquisa (QPs):
 
 \begin{description}
   \item[QP1] Qual é a qualidade dos requisitos que os LLMs extraem de entrevistas?
@@ -114,55 +108,44 @@ Este artigo apresenta um estudo empírico com quatro LLMs (Claude, Gemini, DeepS
   \item[QP4] Quão consistentes são as saídas de cada LLM entre execuções?
 \end{description}
 
-As principais contribuições são:
-\begin{itemize}
-  \item uma comparação de quatro LLMs, três comerciais e um de pesos abertos, nas duas atividades e sobre os mesmos sistemas;
-  \item uma forma de medir a propagação de defeitos de requisitos para testes, pela comparação entre testes gerados a partir de requisitos do próprio modelo e de requisitos de referência;
-  \item um pacote de replicação com entrevistas simuladas, gabaritos, implementações de referência, prompts, todas as saídas dos modelos e os scripts de avaliação.
-\end{itemize}
-
-O restante do artigo está organizado da seguinte forma: a Seção~\ref{sec:fundamentacao} apresenta a fundamentação teórica; a Seção~\ref{sec:relacionados}, os trabalhos relacionados; a Seção~\ref{sec:metodologia}, a metodologia; a Seção~\ref{sec:resultados}, os resultados; a Seção~\ref{sec:discussao}, a discussão; a Seção~\ref{sec:ameacas}, as ameaças à validade; e a Seção~\ref{sec:conclusao}, a conclusão e os trabalhos futuros.
+Em quatro sistemas fictícios, com cinco repetições por combinação, avaliamos os testes por teste de mutação, com cada mutante ligado ao requisito que altera, o que mostra não só quantos defeitos os testes detectam, mas quais regras eles de fato verificam. Os resultados contam uma história em três partes. Com requisitos corretos, todos os modelos testaram todas as regras e se diferenciaram pela correção e pela profundidade dos testes. Com os próprios requisitos, os testes ficaram mais rasos, sobretudo no Gemini e no DeepSeek, mas quase nunca deixaram uma regra de fora. E a variação entre repetições do mesmo modelo foi do tamanho dessa perda. O estudo contribui ainda com uma forma de medir a propagação, baseada no contraste entre os caminhos, e com um pacote de replicação com todos os materiais, conversas e scripts.
 
 %% ======================================================================
 \section{Fundamentação Teórica}
 \label{sec:fundamentacao}
-%% ~1 página.
 
 \subsection{Levantamento de Requisitos}
-O levantamento (ou elicitação) de requisitos é a atividade de descobrir, junto às partes interessadas, o que o sistema deve fazer e sob quais restrições. Entrevistas estão entre as técnicas mais usadas para isso~\cite{zowghi2005}. Uma entrevista raramente entrega requisitos prontos: as regras aparecem misturadas a explicações sobre o processo atual, algumas são ditas de forma implícita e outras de forma vaga. Por isso, além de registrar o que foi dito, o analista precisa identificar ambiguidades e transformá-las em perguntas para a cliente, em vez de resolvê-las por conta própria.
+Levantar requisitos é descobrir, com as partes interessadas, o que o sistema deve fazer e sob quais restrições, e a entrevista é uma das técnicas mais usadas para isso~\cite{zowghi2005}. Uma entrevista não entrega requisitos prontos: as regras surgem no meio de explicações sobre o trabalho atual, algumas ditas com clareza, outras implícitas ou vagas. Diante de uma fala ambígua, cabe ao analista levar a dúvida à cliente, e não escolher sozinho uma interpretação.
 
 \subsection{Qualidade de Requisitos}
-A norma ISO/IEC/IEEE 29148~\cite{iso29148} define características desejáveis de requisitos, como necessidade, ausência de ambiguidade, completude, consistência e verificabilidade. Em métodos ágeis, requisitos costumam ser escritos como histórias de usuário, no formato ``Como \textless papel\textgreater, quero \textless objetivo\textgreater, para \textless benefício\textgreater'', acompanhadas de critérios de aceitação~\cite{cohn2004}. O \textit{framework} QUS (\textit{Quality User Story}) organiza critérios de qualidade para histórias, como boa formação, atomicidade e ausência de ambiguidade~\cite{lucassen2016}. Neste estudo, a qualidade dos requisitos é medida em relação a um gabarito: quais regras da entrevista foram encontradas, quais foram registradas de forma errada, quais foram inventadas e quais ambiguidades foram sinalizadas.
+A norma ISO/IEC/IEEE 29148~\cite{iso29148} lista características desejáveis de requisitos, como completude, consistência, verificabilidade e ausência de ambiguidade. Em projetos ágeis, eles costumam ser escritos como histórias de usuário (``Como \textless papel\textgreater, quero \textless objetivo\textgreater, para \textless benefício\textgreater'') com critérios de aceitação~\cite{cohn2004}, e o \textit{framework} QUS reúne critérios de qualidade próprios para elas~\cite{lucassen2016}. Como sabemos o que cada entrevista contém, medimos a qualidade contra um gabarito: regras encontradas, registradas de forma errada ou inventadas, e ambiguidades sinalizadas.
 
 \subsection{Teste de Software e Teste de Mutação}
-Testes baseados em requisitos verificam se o sistema se comporta como os requisitos descrevem; critérios de aceitação no formato ``Dado \textless situação\textgreater, quando \textless ação\textgreater, então \textless resultado\textgreater'' podem ser traduzidos diretamente em testes automatizados. A qualidade de um conjunto de testes costuma ser avaliada por cobertura e por sua capacidade de detectar defeitos. O teste de mutação estima essa capacidade inserindo pequenas alterações (mutantes) no programa, como trocar um ``\textless'' por ``\textless='', e verificando quantas delas os testes detectam. A proporção de mutantes detectados é o escore de mutação~\cite{jia2011}. Mutantes que não alteram o comportamento observável do programa são chamados equivalentes e precisam ser descontados~\cite{tian2024}.
+Critérios de aceitação no formato ``Dado \textless situação\textgreater, quando \textless ação\textgreater, então \textless resultado\textgreater'' se traduzem quase diretamente em testes automatizados, o que torna natural pedir essa tradução a um LLM. Para saber se os testes são bons, contá-los não basta: é preciso saber se perceberiam um defeito. O teste de mutação estima isso inserindo pequenas alterações no programa (mutantes), como trocar um ``\textless'' por ``\textless='', e contando quantas os testes detectam: é o escore de mutação~\cite{jia2011}. Mutantes que não mudam o comportamento observável, os equivalentes, são descontados~\cite{tian2024}.
 
 \subsection{LLMs na Engenharia de Software}
-LLMs são modelos de linguagem treinados em grandes volumes de texto e código, capazes de gerar, resumir e transformar artefatos a partir de instruções em linguagem natural, os \textit{prompts}. Revisões sistemáticas mostram crescimento rápido de seu uso em Engenharia de Software~\cite{hou2024}, inclusive em Engenharia de Requisitos, com foco em elicitação e validação~\cite{zadenoori2025}, e em teste de software, com foco em geração de testes unitários e de oráculos~\cite{wang2024testing}.
-
-Três características dos LLMs são centrais para este estudo. Primeiro, as respostas não são determinísticas: o mesmo pedido pode produzir saídas diferentes, o que exige repetir as execuções~\cite{sallou2024}. Segundo, os modelos podem produzir conteúdo plausível sem respaldo na entrada, o que, em requisitos, aparece como regras inventadas. Terceiro, a saída depende do contexto fornecido: um LLM que gera testes a partir de requisitos só consegue testar o que os requisitos descrevem. Há ainda o risco de contaminação, quando o material usado na avaliação fez parte dos dados de treinamento do modelo~\cite{ramos2025}.
+Revisões sistemáticas registram o crescimento rápido do uso de LLMs em Engenharia de Software~\cite{hou2024}, inclusive em requisitos, com destaque para elicitação e validação~\cite{zadenoori2025}, e em testes, com destaque para testes unitários e oráculos~\cite{wang2024testing}. Três características desses modelos orientam este estudo. As respostas não são determinísticas, o que obriga a repetir as execuções~\cite{sallou2024}. Os modelos podem produzir conteúdo plausível sem respaldo na entrada, o que, em requisitos, aparece como regras inventadas. E a saída depende do que o modelo recebe: quem gera testes a partir de requisitos só testa o que eles descrevem. Há ainda o risco de contaminação, quando o material da avaliação já estava nos dados de treinamento~\cite{ramos2025}.
 
 %% ======================================================================
 \section{Trabalhos Relacionados}
 \label{sec:relacionados}
-%% ~1 página. Feche com a LACUNA e a Tabela 1.
 
-Os trabalhos foram identificados por buscas no IEEE Xplore, na ACM Digital Library, na SpringerLink, na ScienceDirect e na SBC OpenLib (SOL, nos anais do SBES, SBQS, SAST e CIbSE), feitas em 4 de dezembro de 2026 e limitadas a publicações de 2022 a 2026. Usamos duas expressões: uma sobre LLMs no levantamento de requisitos, que combina \textit{large language model}, LLM ou ChatGPT com \textit{requirements elicitation} ou \textit{user stories}, e outra sobre geração de testes a partir de requisitos, que acrescenta \textit{test generation}, \textit{test case} ou \textit{acceptance test}; na SOL, incluímos os termos equivalentes em português. As buscas retornaram 120 e 143 resultados no IEEE Xplore, 34 e 159 na ACM DL, 11 e 12 na ScienceDirect e 22 e 10 na SOL; na SpringerLink, que busca no texto completo, examinamos os 100 primeiros resultados de cada expressão. A triagem foi feita pelo título e complementada pelas referências dos artigos encontrados. As expressões exatas e os resultados estão no repositório do estudo.
+Buscamos os trabalhos em 4 de dezembro de 2026 no IEEE Xplore, na ACM DL, na SpringerLink, na ScienceDirect e na SOL (anais do SBES, SBQS, SAST e CIbSE), entre publicações de 2022 a 2026, com duas expressões: \textit{large language model}, LLM ou ChatGPT combinados com \textit{requirements elicitation} ou \textit{user stories}, e os mesmos termos combinados com \textit{test generation}, \textit{test case} ou \textit{acceptance test} e com requisitos; na SOL, incluímos os termos em português. Triamos pelo título os 511 resultados das quatro primeiras bases e os 100 primeiros de cada expressão na SpringerLink, que busca no texto completo, e complementamos com as referências dos artigos encontrados. O protocolo completo está no repositório.
 
 \paragraph{LLMs no levantamento de requisitos}
-Ronanki et al.~\cite{ronanki2023} compararam requisitos gerados pelo ChatGPT com requisitos formulados por especialistas e, na avaliação de outros especialistas, os do modelo foram considerados abstratos, atômicos, consistentes, corretos e compreensíveis. Garcia et al.~\cite{garcia2025} conduziram um experimento com 28 estudantes em desenho de quadrado latino, no qual a documentação de histórias de usuário com o ChatGPT-4o reduziu o tempo médio de cerca de 12 para 6 minutos e obteve notas maiores dos especialistas (8,8 contra 7,0), mas com respostas genéricas e muito parecidas entre participantes. Santos et al. avaliaram, com o QUS e o modelo TAM3, 457 histórias de usuário geradas por 24 participantes~\cite{santos2025sbes}, e compararam histórias geradas pelo ChatGPT com histórias escritas por pessoas~\cite{santos2025iceis}. Quattrocchi et al.~\cite{quattrocchi2025} observaram que histórias geradas por LLMs têm qualidade comparável à humana, mas atendem com menos frequência aos critérios de aceitação. Ataei et al.~\cite{ataei2024} propuseram o Elicitron, que usa agentes baseados em LLMs como usuários simulados para revelar necessidades, inclusive latentes. Do ponto de vista da prática, surveys com profissionais apontam ganhos de velocidade e padronização, mas também falta de contexto e risco de dependência excessiva~\cite{santos2025sbqs, hess2026}.
+Os primeiros estudos perguntaram se um LLM consegue escrever bons requisitos. Ronanki et al.~\cite{ronanki2023} compararam requisitos do ChatGPT com os de especialistas, e outros especialistas julgaram os do modelo abstratos, atômicos, consistentes, corretos e compreensíveis. Garcia et al.~\cite{garcia2025}, num experimento em quadrado latino com 28 estudantes, viram o ChatGPT-4o reduzir pela metade o tempo para documentar histórias de usuário (de cerca de 12 para 6 minutos) e elevar a nota dos especialistas (8,8 contra 7,0), ao custo de respostas genéricas e parecidas entre si. Santos et al. avaliaram, com o QUS e o TAM3, 457 histórias geradas por 24 participantes~\cite{santos2025sbes} e compararam histórias do ChatGPT com histórias escritas por pessoas~\cite{santos2025iceis}. Quattrocchi et al.~\cite{quattrocchi2025} observaram que as histórias geradas por LLMs têm qualidade comparável à humana, mas atendem com menos frequência aos critérios de qualidade exigidos para aceitá-las. Ataei et al.~\cite{ataei2024} usaram agentes baseados em LLMs como usuários simulados para revelar necessidades, inclusive latentes. Entre profissionais, a percepção é de ganho de velocidade e de padronização, acompanhado de falta de contexto e de risco de dependência excessiva~\cite{santos2025sbqs, hess2026}.
 
 \paragraph{LLMs na geração de testes a partir do código}
-Tang et al.~\cite{tang2024} compararam testes gerados pelo ChatGPT com os do EvoSuite quanto a corretude, legibilidade, cobertura e detecção de defeitos. Schäfer et al.~\cite{schafer2024} apresentaram o TestPilot, que gera testes unitários para pacotes JavaScript e atingiu cobertura mediana de 70,2\% das instruções em 25 pacotes npm. O ASTER~\cite{pan2025aster} comparou testes gerados por seis LLMs com os do EvoSuite e do CodaMosa, combinando métricas de cobertura com a avaliação de 161 desenvolvedores, e Ouédraogo et al.~\cite{ouedraogo2024} avaliaram quatro LLMs contra o EvoSuite em mais de 216 mil casos de teste. Na indústria, a ferramenta TestGen-LLM, da Meta, teve 73\% de suas recomendações aceitas para produção~\cite{alshahwan2024}.
+Na outra ponta, a maior parte dos estudos gera testes a partir do código. Tang et al.~\cite{tang2024} compararam testes do ChatGPT com os do EvoSuite em corretude, legibilidade, cobertura e detecção de defeitos. O TestPilot, de Schäfer et al.~\cite{schafer2024}, gera testes unitários para pacotes JavaScript e alcançou cobertura mediana de 70,2\% das instruções em 25 pacotes npm. O ASTER~\cite{pan2025aster} comparou seis LLMs com o EvoSuite e o CodaMosa, unindo métricas de cobertura à avaliação de 161 desenvolvedores, e Ouédraogo et al.~\cite{ouedraogo2024} avaliaram quatro LLMs contra o EvoSuite em mais de 216 mil casos de teste. Na indústria, 73\% das recomendações da ferramenta TestGen-LLM, da Meta, foram aceitas para produção~\cite{alshahwan2024}. Nesses trabalhos, quem especifica o comportamento esperado é o código; neste, é o requisito.
 
 \paragraph{LLMs na geração de testes a partir de requisitos}
-Mais próximos deste trabalho, alguns estudos geram testes a partir de requisitos. Arora et al.~\cite{arora2024rag} geraram cenários de teste a partir de requisitos em linguagem natural com geração aumentada por recuperação, em dois projetos industriais. Ferreira et al.~\cite{ferreira2025} geraram cenários de aceitação a partir de histórias de usuário e os converteram em scripts executáveis; 92\% dos casos de teste foram considerados úteis, mas apenas 60\% puderam ser usados sem ajustes. Bhatia et al.~\cite{bhatia2024} geraram projetos de casos de teste a partir das especificações de requisitos de cinco projetos e consideraram cerca de 87\% deles válidos. Em todos esses estudos, os requisitos de entrada foram escritos por pessoas.
+Os trabalhos mais próximos geram testes a partir de requisitos. Arora et al.~\cite{arora2024rag} usaram geração aumentada por recuperação para produzir cenários de teste a partir de requisitos em linguagem natural, em dois projetos industriais. Ferreira et al.~\cite{ferreira2025} transformaram histórias de usuário em cenários de aceitação e depois em scripts executáveis: 92\% dos casos foram considerados úteis, mas só 60\% puderam ser usados sem ajustes. Bhatia et al.~\cite{bhatia2024} geraram projetos de casos de teste a partir das especificações de cinco projetos e consideraram cerca de 87\% deles válidos. Em todos, os requisitos de entrada foram escritos por pessoas.
 
 \paragraph{Cadeia completa}
-Travassos et al.~\cite{travassos2025} relataram o uso de IA generativa em todas as fases de um sistema web para saúde e observaram que um erro de requisito chegou aos casos de uso, concluindo que a qualidade ainda depende de inspeção humana. Por se tratar de um relato de experiência, o estudo não mede a propagação de forma controlada.
+Entre os trabalhos encontrados, só Travassos et al.~\cite{travassos2025} olham para o ciclo inteiro: usaram IA generativa em todas as fases de um sistema web para saúde, viram um erro de requisito chegar aos casos de uso e concluíram que a qualidade ainda depende de inspeção humana. Por ser um relato de experiência, o estudo mostra que a propagação acontece, mas não quanto.
 
 \paragraph{Lacuna}
-Como mostra a Tabela~\ref{tab:relacionados}, os estudos avaliam requisitos ou testes isoladamente, e os que geram testes a partir de requisitos assumem requisitos corretos, escritos por pessoas. Nenhum dos estudos encontrados usa como entrada dos testes os requisitos gerados pelo próprio modelo, nem mede quanto da qualidade dos testes se perde por defeitos nesses requisitos.
+Como resume a Tabela~\ref{tab:relacionados}, os estudos avaliam requisitos ou testes, e os que ligam as duas atividades assumem requisitos corretos, escritos por pessoas. Falta saber quanto da qualidade dos testes se perde quando os requisitos de entrada são os que o próprio modelo gerou.
 
 \begin{table*}
   \caption{Comparação com trabalhos relacionados}
@@ -189,19 +172,17 @@ Como mostra a Tabela~\ref{tab:relacionados}, os estudos avaliam requisitos ou te
 %% ======================================================================
 \section{Metodologia}
 \label{sec:metodologia}
-%% ~2 páginas. Escreva esta seção ANTES de rodar os modelos: ela vale como protocolo.
 
-Este estudo é um experimento orientado a tecnologia~\cite{wohlin2012}: os tratamentos são aplicados a LLMs, e não a pessoas. O planejamento e o relato seguem as diretrizes para estudos empíricos com LLMs em Engenharia de Software~\cite{baltes2025}, que pedem, entre outros pontos, o relato das versões e configurações dos modelos, a publicação dos prompts e das interações, a validação humana das saídas e a inclusão de um modelo de pesos abertos como linha de base.
+Este estudo é um experimento orientado a tecnologia~\cite{wohlin2012}, em que os tratamentos são aplicados a LLMs, e segue as diretrizes de Baltes et al.~\cite{baltes2025} para estudos com LLMs, que pedem o relato das versões dos modelos, a publicação dos prompts e das interações, a validação humana das saídas e um modelo de pesos abertos.
 
 \subsection{Objetivo e Hipóteses}
-Seguindo o modelo GQM~\cite{basili1994}, o objetivo do estudo é: \emph{analisar} requisitos e casos de teste gerados por LLMs, \emph{com o propósito de} avaliar sua qualidade e a propagação de defeitos entre eles, \emph{com respeito à} completude, precisão, validade, capacidade de detectar defeitos e consistência, \emph{do ponto de vista de} pesquisadores e praticantes de Engenharia de Software, \emph{no contexto de} sistemas fictícios descritos por entrevistas simuladas.
+Seguindo o modelo GQM~\cite{basili1994}, o objetivo é \emph{analisar} requisitos e testes gerados por LLMs \emph{com o propósito de} avaliar sua qualidade e a propagação de defeitos entre eles, \emph{com respeito à} completude, precisão, validade, detecção de defeitos e consistência, \emph{do ponto de vista de} pesquisadores e praticantes, \emph{no contexto de} sistemas fictícios descritos por entrevistas simuladas.
 
 Para as QP1 e QP2, testamos se há diferença entre os quatro modelos: na completude ($H_{0,1a}$) e na precisão ($H_{0,1b}$) dos requisitos, e na validade ($H_{0,2a}$), no escore de mutação ($H_{0,2b}$) e na cobertura de requisitos ($H_{0,2c}$) dos testes gerados no caminho B. Para a QP3, testamos se há diferença entre os caminhos A e B no escore de mutação ($H_{0,3a}$) e na cobertura de requisitos ($H_{0,3b}$). Em todos os casos, a hipótese nula é de que não há diferença. A QP4 é exploratória.
 
 \subsection{Modelos Avaliados}
 \label{sec:modelos}
-%% Os nomes da Tabela 2 vêm do campo "versao" dos meta.json de cada conversa.
-Avaliamos os quatro modelos da Tabela~\ref{tab:modelos}, pelas versões gratuitas das interfaces web de cada fornecedor (claude.ai, gemini.google.com, chat.deepseek.com e chatgpt.com), com as configurações padrão e sem custo. O DeepSeek tem pesos abertos e serve como linha de base aberta~\cite{baltes2025}. Cada conversa começou do zero, com a memória e as instruções personalizadas desativadas, e continha apenas o prompt. Como as interfaces web não informam parâmetros como a temperatura, registramos em cada conversa o nome do modelo exibido na tela. As execuções ocorreram entre \pendente{datas}, em no máximo duas semanas, para reduzir o risco de troca de modelo pelos fornecedores.
+Avaliamos os quatro modelos da Tabela~\ref{tab:modelos} pelas versões gratuitas das interfaces web (claude.ai, gemini.google.com, chat.deepseek.com e chatgpt.com), com as configurações padrão. O DeepSeek tem pesos abertos e serve como linha de base aberta~\cite{baltes2025}. Cada conversa começou do zero, com a memória desativada, e continha apenas o prompt. Como as interfaces não informam parâmetros, registramos o modelo exibido na tela, que foi o mesmo nas 60 conversas de cada fornecedor. As 240 conversas foram feitas num único dia, 4 de dezembro de 2026, o que reduz o risco de um fornecedor trocar o modelo no meio do estudo.
 
 \begin{table}
   \caption{Modelos avaliados}
@@ -211,25 +192,25 @@ Avaliamos os quatro modelos da Tabela~\ref{tab:modelos}, pelas versões gratuita
     \toprule
     Produto & Fornecedor & Modelo exibido & Pesos abertos \\
     \midrule
-    Claude & Anthropic & \pendente{versão} & Não \\
-    Gemini & Google & \pendente{versão} & Não \\
-    DeepSeek & DeepSeek & \pendente{versão} & Sim \\
-    ChatGPT & OpenAI & \pendente{versão} & Não \\
+    Claude & Anthropic & Opus 5.5 & Não \\
+    Gemini & Google & 4 Hydrogen & Não \\
+    DeepSeek & DeepSeek & DeepSeek-V4.1-Flash-1017 & Sim \\
+    ChatGPT & OpenAI & GPT-6 & Não \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Sistemas}
 \label{sec:sistemas}
-%% Mantenha o repositório privado até o fim das execuções.
-Construímos \pendente{quatro} sistemas fictícios de tamanho e dificuldade semelhantes (Tabela~\ref{tab:sistemas}). Os sistemas foram criados para este estudo e não foram publicados antes das execuções, o que reduz o risco de contaminação~\cite{ramos2025}. Cada sistema é composto por:
+Construímos quatro sistemas fictícios de porte semelhante (Tabela~\ref{tab:sistemas}), cada um com dez requisitos funcionais, três não funcionais e quatro ambiguidades. Os sistemas foram criados para este estudo e não foram publicados antes das execuções, o que reduz o risco de contaminação~\cite{ramos2025} \pendente{confirme que o repositório só ficou público depois de 04/12/2026}. Cada sistema é composto por:
 \begin{enumerate}
   \item uma \textbf{entrevista simulada} entre uma analista e a cliente, com requisitos funcionais, requisitos não funcionais e ambiguidades plantados (exemplo na Figura~\ref{fig:entrevista});
-  \item um \textbf{gabarito} com os itens plantados e a forma de pontuar cada um, revisado por \pendente{outro membro da equipe e pelo orientador};
+  \item um \textbf{gabarito} com os itens plantados e a forma de pontuar cada um \pendente{diga quem revisou cada gabarito: as revisões T05, T11, T17 e T23 ainda não estão assinadas};
   \item \textbf{requisitos de referência}: o gabarito escrito como histórias de usuário com critérios de aceitação, usados no caminho B;
   \item a \textbf{interface pública} do sistema: tipos e assinaturas das operações, sem as regras, e um arquivo-base de testes com dados de exemplo e um relógio controlável;
   \item uma \textbf{implementação de referência} em TypeScript, com cada regra marcada com o requisito correspondente, e uma suíte de testes de referência que atinge 100\% de escore de mutação, descontados os mutantes equivalentes.
 \end{enumerate}
+O material foi congelado antes das execuções (marcação \texttt{prompts-v1}).
 
 \begin{table}
   \caption{Sistemas usados no estudo}
@@ -251,7 +232,7 @@ Construímos \pendente{quatro} sistemas fictícios de tamanho e dificuldade seme
 \begin{figure}[t]
   \centering
   \fbox{\begin{minipage}{0.94\columnwidth}
-  \small
+  \footnotesize
   \textbf{Helena:} [...] cada reserva pode ter no máximo quatro horas \textcolor{gray}{[RF02]}. E tem que pedir com pelo menos vinte e quatro horas de antecedência [...] então no máximo trinta dias antes \textcolor{gray}{[RF04]}.\\[2pt]
   \textbf{Ana:} E se duas pessoas quiserem o mesmo laboratório no mesmo horário?\\[2pt]
   \textbf{Helena:} Aí não pode, né? [...] Agora, se uma aula termina às dez e a outra começa às dez, tudo bem \textcolor{gray}{[RF06]}. Ah, e prova tem prioridade, isso é importante \textcolor{gray}{[AMB04: prioridade sobre o quê?]}.
@@ -270,7 +251,9 @@ Para cada sistema e cada modelo, executamos dois caminhos (Figura~\ref{fig:camin
 \end{itemize}
 O prompt de testes nunca inclui a entrevista: o modelo só pode testar o que está nos requisitos que recebeu. Os dois prompts estão na Figura~\ref{fig:prompts}.
 
-Cada combinação de modelo, sistema e caminho foi executada cinco vezes, para considerar o não determinismo dos modelos~\cite{sallou2024}. Com \pendente{quatro} sistemas, isso resulta em \pendente{160} conjuntos de testes (80 em cada caminho) e \pendente{80} documentos de requisitos, em \pendente{240} conversas (60 por modelo). As conversas foram feitas manualmente, com apoio de um script que monta cada prompt, define a ordem das conversas (por repetição, depois sistema e caminho, para espalhar as repetições no tempo) e registra cada resposta com o texto exato do prompt, o modelo exibido, a data, o sistema, o caminho e a repetição. As respostas foram copiadas na íntegra pelo botão de cópia da interface, e respostas interrompidas não foram continuadas. Da resposta de testes, o script extrai o bloco de código; se houver vários, o maior, e, se não houver nenhum, a resposta inteira. Os prompts foram testados em uma execução piloto com um sistema menor (quatro requisitos funcionais, um não funcional e uma ambiguidade), cujas saídas não entram na análise. Os quatro modelos seguiram o formato pedido, e os prompts não precisaram de ajuste. O piloto revelou, porém, uma ambiguidade não planejada: a forma de contar os dias de antecedência máxima (até o mesmo horário ou até o fim do último dia), que levou um modelo a escrever um teste inválido. Antes das execuções, as entrevistas passaram a dizer como a contagem é feita.
+Cada combinação de modelo, sistema e caminho foi executada cinco vezes, por causa do não determinismo~\cite{sallou2024}: 80 documentos de requisitos e 160 conjuntos de testes, em 240 conversas. As conversas foram feitas à mão, com um script que monta cada prompt, define a ordem (por repetição, depois sistema e caminho, para espalhar as repetições no tempo) e registra a resposta, copiada na íntegra pelo botão da interface, com o prompt exato, o modelo exibido, a data, o sistema, o caminho e a repetição. Da resposta de testes, o script extrai o bloco de código; se há vários, o maior, e, se não há nenhum, a resposta inteira. Como a cópia partiu em vários blocos cinco respostas do Gemini que começavam com código, o script passou a juntar os blocos nesses casos, antes da avaliação. Uma auditoria confirmou que todos os prompts enviados eram idênticos aos congelados e encontrou uma resposta do ChatGPT colada numa conversa do DeepSeek, que foi refeita.
+
+Os prompts foram ajustados num piloto com um sistema menor (quatro requisitos funcionais, um não funcional e uma ambiguidade), fora da análise. O piloto revelou uma ambiguidade não planejada: dois modelos perguntaram como contar os dias de antecedência, e um terceiro escolheu uma leitura que gerou um teste inválido. Corrigimos as entrevistas para deixar claro como o prazo é contado e mantivemos os prompts.
 
 \begin{figure*}[t]
   \centering
@@ -312,11 +295,11 @@ Cada combinação de modelo, sistema e caminho foi executada cinco vezes, para c
 \begin{figure}[t]
   \centering
   \fbox{\begin{minipage}{0.94\columnwidth}
-  \small
+  \footnotesize
   \textbf{P-R (requisitos).} Você é analista de requisitos. Abaixo está a transcrição de uma entrevista com a cliente de um sistema. Com base apenas no que foi dito na entrevista: (1) escreva as histórias de usuário do sistema no formato ``Como [papel], quero [objetivo], para [benefício]'', cada uma com critérios de aceitação no formato ``Dado [situação], quando [ação], então [resultado]''; (2) liste os requisitos não funcionais; (3) liste as dúvidas que você levaria para a próxima reunião com a cliente. Transcrição: [entrevista]\\[4pt]
   \textbf{P-T (testes).} Você vai escrever testes automatizados em TypeScript, com Jest, para o sistema descrito pelos requisitos abaixo. Você não tem acesso à implementação, apenas à interface. Siga estas regras: (1) escreva testes que verifiquem os requisitos, com casos de sucesso e de falha; (2) use o arquivo-base fornecido e mantenha a preparação do sistema; (3) verifique sucesso ou falha apenas pelo campo \texttt{ok} do resultado e não teste o texto das mensagens de erro; (4) responda somente com o conteúdo completo do arquivo de testes. Interface: [tipos e assinaturas]. Arquivo-base: [preparação do sistema]. Requisitos: [requisitos gerados no caminho A ou de referência no caminho B]
   \end{minipage}}
-  \caption{Prompts usados, iguais para todos os modelos. Os trechos entre colchetes são substituídos pelo conteúdo correspondente.}
+  \caption{Prompts usados, iguais para todos os modelos e congelados após o piloto. Os trechos entre colchetes são substituídos pelo conteúdo correspondente.}
   \label{fig:prompts}
   \Description{Texto dos dois prompts: o de requisitos, que pede histórias de usuário, requisitos não funcionais e dúvidas a partir da entrevista; e o de testes, que pede um arquivo de testes Jest em TypeScript a partir dos requisitos e da interface.}
 \end{figure}
@@ -354,7 +337,7 @@ Na implementação de referência, cada trecho está marcado em um comentário c
 No caminho A, um requisito funcional tem defeito quando foi omitido (pontuação 0) ou registrado de forma incorreta. O defeito se propaga quando nenhum mutante não trivial daquele requisito é morto pelos testes da mesma execução. Para separar a propagação da dificuldade do próprio modelo em testar a regra, comparamos o resultado com a cobertura do mesmo requisito no caminho B, para o mesmo modelo e sistema. As invenções não têm mutantes correspondentes e são analisadas de forma descritiva.
 
 \subsection{Avaliação dos Requisitos}
-Os documentos de requisitos são anonimizados por um script, que identifica cada documento por um código aleatório e troca por um marcador as menções aos nomes dos modelos; a correspondência entre códigos e modelos fica com \pendente{um membro da equipe que não avalia os documentos}. Os documentos são avaliados com o gabarito e a rubrica da Tabela~\ref{tab:rubrica}. A primeira autora avalia todos os documentos, e \pendente{um segundo avaliador} avalia, de forma independente, uma amostra aleatória de \pendente{25\%}. A concordância é medida pelo kappa de Cohen~\cite{cohen1960} e interpretada segundo Landis e Koch~\cite{landis1977}. Se o kappa ficar abaixo de \pendente{0,61} (concordância substancial), a rubrica é revisada e os documentos são reavaliados.
+Um script identificou cada um dos 80 documentos por um código aleatório e trocaria por um marcador qualquer menção ao nome de um modelo (não havia nenhuma). A tabela que liga códigos a modelos fica fora do repositório, com \pendente{nome de quem guarda a chave}, até o fim da correção. A anonimização é procedimental: as saídas originais estão no repositório, e os avaliadores corrigem só os documentos anonimizados. A primeira autora corrige todos com o gabarito e a rubrica da Tabela~\ref{tab:rubrica}, e \pendente{nome do segundo avaliador} corrige, de forma independente, uma amostra de 25\% sorteada pelo script, com ao menos um documento de cada modelo por sistema. A concordância é medida pelo kappa de Cohen~\cite{cohen1960}, interpretado segundo Landis e Koch~\cite{landis1977}; abaixo de 0,61, a rubrica é revisada e os documentos, corrigidos de novo.
 
 \begin{table}
   \caption{Rubrica de avaliação dos requisitos}
@@ -373,41 +356,37 @@ Os documentos de requisitos são anonimizados por um script, que identifica cada
 \end{table}
 
 \subsection{Avaliação dos Testes}
-A avaliação dos testes é automática. Cada conjunto de testes é executado na implementação de referência: os testes que falham são contados como inválidos e desativados, porque o teste de mutação exige que todos os testes passem. Em seguida, o Stryker~\cite{stryker} calcula o escore de mutação com os testes válidos, descontando os mutantes equivalentes identificados com a suíte de referência. Arquivos que não compilam recebem validade, escore e cobertura zero e são contabilizados à parte.
+Cada conjunto é executado na implementação de referência, e os testes que falham são contados como inválidos e desativados, porque o teste de mutação exige que todos passem; em dois conjuntos do ChatGPT, com testes inválidos dentro de tabelas de casos (\texttt{test.each}), isso foi feito à mão, numa cópia guardada no repositório. Em seguida, o Stryker~\cite{stryker} calcula o escore de mutação com os testes válidos, descontando os mutantes equivalentes. Arquivos que não compilam recebem validade, escore e cobertura zero e são contabilizados à parte.
 
 \subsection{Análise dos Dados}
-Para cada métrica, reportamos mediana e intervalo interquartil (IIQ) por modelo e por caminho, com diagramas de caixa. Nas QP1 e QP2, comparamos os quatro modelos com o teste de Kruskal-Wallis~\cite{kruskal1952}; quando há diferença, fazemos comparações par a par com o teste de Dunn~\cite{dunn1964}. Na QP3, comparamos os caminhos A e B com o teste de postos sinalizados de Wilcoxon~\cite{wilcoxon1945}, pareando por modelo e sistema a mediana das cinco repetições. O tamanho de efeito é medido pelo delta de Cliff~\cite{cliff1993}, interpretado segundo Romano et al.~\cite{romano2006}, e os valores-$p$ de cada QP são corrigidos pelo método de Holm~\cite{holm1979}, com $\alpha$ = 0,05. Os valores-$p$ do teste de Dunn são corrigidos por Holm entre os pares de cada métrica. Como há empates entre as diferenças pareadas, o valor-$p$ do Wilcoxon é exato, calculado pela permutação dos sinais. A QP4 é analisada de forma descritiva. A análise foi feita em Python 3.13, com scipy 1.18 e scikit-posthocs 0.18, e o script está no repositório do estudo.
+Para cada métrica, reportamos mediana e intervalo interquartil (IIQ) por modelo e por caminho, com diagramas de caixa. Nas QP1 e QP2, comparamos os quatro modelos com o teste de Kruskal-Wallis~\cite{kruskal1952}; quando há diferença, fazemos comparações par a par com o teste de Dunn~\cite{dunn1964}. Na QP3, comparamos os caminhos A e B com o teste de postos sinalizados de Wilcoxon~\cite{wilcoxon1945}, pareando por modelo e sistema a mediana das cinco repetições. O tamanho de efeito é medido pelo delta de Cliff~\cite{cliff1993}, interpretado segundo Romano et al.~\cite{romano2006}, e os valores-$p$ são corrigidos pelo método de Holm~\cite{holm1979} dentro de cada QP e, no Dunn, entre os pares de cada métrica, com $\alpha$ = 0,05. Como há empates, o valor-$p$ do Wilcoxon é exato, calculado pela permutação dos sinais. A QP4 é descritiva. A análise usa Python 3.13, scipy 1.18 e scikit-posthocs 0.18.
 
 %% ======================================================================
 \section{Resultados}
 \label{sec:resultados}
-%% ~1,5 página. Apresente os dados sem interpretar (a interpretação vai na Discussão).
-%% Modelo de frase: "O Claude teve a maior completude mediana (XX%), seguido
-%% do ... (Kruskal-Wallis, p = XX). A diferença entre ... e ... foi
-%% significativa (Dunn, p = XX; delta de Cliff = XX, efeito XX)."
 
 \subsection{Visão Geral das Execuções}
-A Tabela~\ref{tab:execucoes} resume as conversas. \pendente{Comente as respostas fora do formato pedido, as cortadas ou interrompidas (por exemplo, por limite de uso da versão gratuita) e os arquivos de teste que não compilaram.}
+As 240 conversas foram concluídas, e cada fornecedor exibiu sempre o mesmo modelo (Tabela~\ref{tab:execucoes}). Apenas quatro arquivos de teste não compilaram, todos do DeepSeek no EmprestaCampus e pelo mesmo motivo: o modelo escreveu de outra forma o nome do método \texttt{solicitarEmprestimo}, três vezes com acento e uma vez truncado. É um erro pequeno, mas revelador: trabalhando em português, o modelo ``corrigiu'' a grafia de um identificador que deveria copiar da interface.
 
 \begin{table}
-  \caption{Resumo das conversas por modelo}
+  \caption{Resumo das conversas por modelo. Refeitas: conversas repetidas por erro de registro; Extração: respostas de teste extraídas de novo; Ajuste: conjuntos com testes inválidos desativados à mão; Não comp.: arquivos de teste que não compilaram}
   \label{tab:execucoes}
   \small
   \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lcccc}
+  \begin{tabular}{lccccc}
     \toprule
-    Modelo & Conversas & Fora do formato & Cortadas & Não compilam \\
+    Modelo & Conversas & Refeitas & Extração & Ajuste & Não comp. \\
     \midrule
-    Claude & 60 & \xx & \xx & 0 \\
-    Gemini & 60 & \xx & \xx & 0 \\
-    DeepSeek & 60 & \xx & \xx & 4 \\
-    ChatGPT & 60 & \xx & \xx & 0 \\
+    Claude & 60 & 0 & 0 & 0 & 0 \\
+    Gemini & 60 & 0 & 5 & 0 & 0 \\
+    DeepSeek & 60 & 1 & 0 & 0 & 4 \\
+    ChatGPT & 60 & 0 & 0 & 2 & 0 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{QP1: Qualidade dos Requisitos}
-\pendente{Descreva completude, precisão, ambiguidades sinalizadas e invenções por modelo (Tabela~\ref{tab:res-requisitos}), com o resultado do teste de Kruskal-Wallis e das comparações par a par. Indique quais requisitos foram mais omitidos e dê exemplos curtos das invenções mais comuns (Tabela~\ref{tab:invencoes}).}
+\pendente{Esta subseção depende da correção às cegas dos 80 documentos. Descreva completude, precisão, ambiguidades sinalizadas e invenções por modelo (Tabela~\ref{tab:res-requisitos}), com o Kruskal-Wallis e as comparações par a par; indique quais requisitos foram mais omitidos e dê exemplos curtos das invenções mais comuns (Tabela~\ref{tab:invencoes}). Feche com o Achado 1 e renumere os seguintes.}
 
 \begin{table}
   \caption{Qualidade dos requisitos por modelo: mediana [IIQ]}
@@ -444,7 +423,13 @@ A Tabela~\ref{tab:execucoes} resume as conversas. \pendente{Comente as respostas
 \end{table}
 
 \subsection{QP2: Qualidade dos Testes}
-No caminho B, os modelos diferiram na validade (Kruskal-Wallis, $H$ = 37,0, $p$ $<$ 0,001) e no escore de mutação ($H$ = 15,3, $p$ = 0,003), mas não na cobertura de requisitos ($H$ = 2,9, $p$ = 0,409), cuja mediana foi 100\% em todos os modelos (Tabela~\ref{tab:res-testes}). Na validade, o Claude e o Gemini, com mediana de 100\%, superaram o DeepSeek e o ChatGPT (Dunn, $p$ $\le$ 0,001; delta de Cliff entre 0,58 e 0,80, efeito grande); não houve diferença entre o Claude e o Gemini nem entre o DeepSeek e o ChatGPT. No escore de mutação, a única diferença par a par foi entre o Gemini (96,3\%) e o DeepSeek (91,1\%) (Dunn, $p$ $<$ 0,001; delta = 0,67, efeito grande). \pendente{Comente os tipos de teste inválido mais comuns.}
+Com requisitos corretos, todos os modelos testaram todas as regras: a cobertura de requisitos mediana foi de 100\% para os quatro (Kruskal-Wallis, $H$ = 2,9, $p$ = 0,409; Tabela~\ref{tab:res-testes}). O que os separou não foi \emph{quais} regras testaram, mas \emph{como}.
+
+A primeira diferença está na correção dos testes ($H$ = 37,0, $p$ $<$ 0,001). O Claude não escreveu nenhum teste inválido no caminho B, e o Gemini, dois em 833, enquanto o DeepSeek e o ChatGPT erraram cerca de 4\% dos testes, com algum teste inválido na maioria dos conjuntos. As comparações par a par formam dois grupos, com efeito grande entre eles (Dunn, $p$ $\le$ 0,001; delta de Cliff entre 0,58 e 0,80). Os erros seguem um padrão: a maioria dos testes inválidos (108 de 177, nos dois caminhos) esperava que uma operação fosse aceita e ela foi recusada, e muitos testam fronteiras de regras de tempo, como reservar com exatamente 30 dias de antecedência. No caminho B, esses erros não podem vir dos requisitos, que trazem os limites escritos; refletem a dificuldade do modelo em raciocinar sobre prazos e sobre o relógio do teste.
+
+A segunda diferença está na capacidade de detectar defeitos ($H$ = 15,3, $p$ = 0,003). O Gemini teve o maior escore de mutação mediano (96,3\%) e o DeepSeek, o menor (91,1\%), a única diferença par a par significativa (Dunn, $p$ $<$ 0,001; delta = 0,67, efeito grande). E o Gemini chegou lá escrevendo menos testes: mediana de 40 por conjunto, contra 56 do Claude e 57,5 do ChatGPT. O número de testes diz pouco sobre a qualidade de um conjunto; importa se cada teste verifica uma condição que um defeito mudaria.
+
+\textbf{Achado 1.} Com requisitos corretos, os modelos testam todas as regras e diferem na correção dos testes, em que o Claude e o Gemini quase não erram, e na profundidade, em que o Gemini se destaca mesmo com menos testes. Os erros se concentram nos limites das regras de tempo.
 
 \begin{table*}
   \caption{Qualidade dos testes por modelo e caminho: mediana [IIQ], em \%, com $n$ = 20 conjuntos por célula (4 sistemas $\times$ 5 repetições). Valores-$p$ do Kruskal-Wallis corrigidos por Holm dentro de cada caminho}
@@ -465,7 +450,13 @@ No caminho B, os modelos diferiram na validade (Kruskal-Wallis, $H$ = 37,0, $p$ 
 \end{table*}
 
 \subsection{QP3: Propagação de Defeitos}
-Com as medianas das cinco repetições pareadas por modelo e sistema (16 pares), o escore de mutação foi maior no caminho B em 12 dos 14 pares que diferiram (mediana de 91,0\% no A e 94,2\% no B; Wilcoxon, $p$ = 0,001; delta de Cliff = 0,31, efeito pequeno; Figura~\ref{fig:boxplots}). O resultado se mantém sem o par DeepSeek--EmprestaCampus, em que três dos cinco arquivos do caminho A não compilaram (11 de 13 pares; $p$ = 0,001). A cobertura de requisitos diferiu em apenas três pares, todos a favor do caminho B ($p$ = 0,25). \pendente{Apresente a taxa de propagação por modelo e por tipo de defeito (omissão e incorreção) e descreva o que aconteceu com as regras inventadas: viraram testes? Esses testes falharam na implementação de referência?}
+Quando o modelo testou a partir dos próprios requisitos, os testes pioraram um pouco. Pareando por modelo e sistema a mediana das cinco repetições, o escore de mutação foi maior no caminho B em 12 dos 14 pares que diferiram, com perda mediana de 2,2 pontos percentuais no caminho A (Wilcoxon, $p$ = 0,001; delta de Cliff = 0,31, efeito pequeno; Figura~\ref{fig:boxplots}), resultado que se mantém sem o par em que três arquivos do DeepSeek não compilaram (11 de 13 pares; $p$ = 0,001).
+
+A perda, porém, não foi igual para todos. Foi de cerca de 5 pontos no DeepSeek (4,4 a 5,2 nos sistemas em que todos os arquivos compilaram) e de 2,1 a 4,5 no Gemini; no Claude e no ChatGPT, ficou entre $-$1,2 e 3,6 pontos e foi nula ou favorável ao caminho A em quatro dos oito pares. A quantidade de testes sugere o porquê: o Gemini e o DeepSeek escreveram menos testes a partir dos próprios requisitos (medianas de 25,5 contra 40 e de 37 contra 44), enquanto o Claude e o ChatGPT escreveram quase o mesmo número nos dois caminhos. Como o prompt manda testar o que os requisitos descrevem, é provável que os requisitos desses dois modelos sejam mais enxutos e rendam testes que verificam menos condições \pendente{confirme com a completude da QP1}.
+
+A perda está nas regras que vieram da entrevista: sem os mutantes das validações que a entrevista não menciona, que ficam igualmente sem teste nos dois caminhos, a vantagem do caminho B aparece em 15 dos 16 pares e o efeito passa a grande ($MS_E$; delta = 0,49; $p$ $<$ 0,001). Ainda assim, os requisitos gerados quase nunca deixaram uma regra inteira sem teste: a cobertura de requisitos diferiu em só três pares ($p$ = 0,25). A propagação, portanto, não aparece como uma regra esquecida, mas como uma regra testada pela metade, em que o teste existe mas não verifica o limite ou a condição que o requisito gerado deixou de lado. Houve também um sinal, não significativo ($p$ = 0,11), na validade: o Claude e o Gemini escreveram 3 e 7 testes inválidos a partir dos próprios requisitos, contra 0 e 2 a partir dos de referência, o que é compatível com regras incorretas ou inventadas virando testes. \pendente{Apresente a taxa de propagação ($TP$) por modelo e por tipo de defeito e diga o que aconteceu com as regras inventadas.}
+
+\textbf{Achado 2.} Testes gerados a partir dos próprios requisitos detectam menos defeitos, numa perda pequena e consistente, concentrada no Gemini e no DeepSeek, que aparece como testes mais rasos, e não como regras sem teste.
 
 \begin{figure}[t]
   \centering
@@ -476,70 +467,65 @@ Com as medianas das cinco repetições pareadas por modelo e sistema (16 pares),
 \end{figure}
 
 \subsection{QP4: Consistência entre Execuções}
-\pendente{Apresente a estabilidade por modelo (coluna $Est$ da Tabela~\ref{tab:res-requisitos}) e indique quais requisitos aparecem em algumas execuções e somem em outras.} Entre as cinco repetições de um mesmo modelo e sistema, o desvio-padrão mediano do escore de mutação foi de 1,1 (Claude, caminho B) a 3,6 pontos percentuais (ChatGPT, caminho A). A maior amplitude foi a do DeepSeek no EmprestaCampus (86,8 pontos no caminho A e 85,5 no B), por causa dos arquivos que não compilaram. Em 13 das 32 combinações de modelo, sistema e caminho, algum requisito foi coberto pelos testes em umas repetições e não em outras.
+\pendente{Apresente a estabilidade dos requisitos ($Est$) por modelo.} Nos testes, a variação entre repetições foi grande perto das diferenças acima. O desvio-padrão mediano do escore de mutação entre as cinco repetições de um modelo num sistema foi de 1,1 ponto no Claude (caminho B) a 3,6 pontos no ChatGPT (caminho A), e a amplitude chegou a 14,5 pontos no ChatGPT; nele, a variação entre repetições supera a própria perda causada pelos requisitos. A cobertura também oscilou: em 13 das 32 combinações de modelo, sistema e caminho, alguma regra foi testada em umas repetições e esquecida em outras.
+
+\textbf{Achado 3.} A mesma conversa, repetida, produz testes de qualidade visivelmente diferente, e uma única execução poderia levar a conclusões opostas sobre os modelos e sobre o efeito dos requisitos.
 
 %% ======================================================================
 \section{Discussão}
 \label{sec:discussao}
-%% ~1 página. Interprete, compare com os trabalhos relacionados e tire implicações.
 
 \subsection{Interpretação dos Resultados}
-\pendente{Interprete os resultados de cada QP. Por exemplo: os modelos encontram as regras explícitas, mas falham nas implícitas? Resolvem ambiguidades por conta própria em vez de perguntar? Quanto do escore de mutação se perde do caminho B para o A?}
+Juntos, os achados contam uma história coerente. O primeiro elo da cadeia, que leva de cada regra a pelo menos um teste, é robusto: com requisitos corretos ou gerados, os modelos quase sempre testam todas as regras. O elo frágil é a profundidade. Um requisito gerado pode mencionar uma regra e perder seu limite, sua exceção ou sua condição de borda, e o teste derivado herda a lacuna. Por isso a cobertura de requisitos quase não muda entre os caminhos enquanto o escore de mutação cai: a métrica que pergunta ``a regra foi testada?'' responde que sim, e a que pergunta ``o teste perceberia um defeito nessa regra?'' responde que nem sempre.
+
+Essa leitura explica também por que a perda se concentrou no Gemini e no DeepSeek, os que escreveram menos testes a partir dos próprios requisitos; o Claude e o ChatGPT mantiveram o número de testes e quase não perderam escore. A propagação parece depender menos de o modelo saber testar e mais do detalhe que ele põe nos requisitos, e o Gemini é o exemplo mais claro: foi o melhor testador com requisitos corretos e um dos que mais perderam com os próprios. A QP1 permitirá testar essa hipótese, cruzando a completude dos requisitos com a perda de escore \pendente{atualizar após a correção}. Os testes inválidos, por outro lado, contam uma história à parte: a maioria aparece mesmo com requisitos corretos e envolve fronteiras de tempo, uma limitação de raciocínio dos modelos, e não um problema de requisitos.
+
+Por fim, diferenças de dois a quatro pontos de escore têm o tamanho da variação entre repetições. Um estudo com uma execução por modelo poderia, por acaso, apontar o ChatGPT como o melhor ou o pior testador, ou concluir que os requisitos não fazem diferença; as cinco repetições foram a condição para enxergar o efeito.
 
 \subsection{Comparação com Trabalhos Anteriores}
-\pendente{Compare com Ronanki et al.~\cite{ronanki2023}, Quattrocchi et al.~\cite{quattrocchi2025} e Garcia et al.~\cite{garcia2025} quanto à qualidade dos requisitos; com Tang et al.~\cite{tang2024} e Ferreira et al.~\cite{ferreira2025} quanto aos testes; e com Travassos et al.~\cite{travassos2025} quanto à propagação.}
+Travassos et al.~\cite{travassos2025} viram um erro de requisito chegar aos casos de uso; nossos dados mostram o efeito de forma controlada e indicam que ele é, em média, pequeno e aparece mais como perda de profundidade do que como regras esquecidas. Como em Ferreira et al.~\cite{ferreira2025}, em que parte dos casos de teste úteis precisava de ajustes, parte dos testes gerados a partir de requisitos corretos não funcionou de primeira, sobretudo no DeepSeek e no ChatGPT. E, assim como Quattrocchi et al.~\cite{quattrocchi2025} encontraram histórias com aparência de qualidade humana que nem sempre passam nos critérios para serem aceitas, encontramos requisitos que bastam para testar todas as regras, mas não para testá-las a fundo. \pendente{Compare a QP1 com Ronanki et al.~\cite{ronanki2023} e Garcia et al.~\cite{garcia2025}.}
 
 \subsection{Implicações}
-\paragraph{Para a prática} \pendente{Por exemplo: revisar os requisitos gerados antes de usá-los para gerar testes, e em quais tipos de regra a revisão é mais necessária.}
+\paragraph{Para a prática} Antes de pedir os testes, revise os requisitos gerados com atenção aos limites, prazos e exceções de cada regra, que é onde a perda acontece; conferir se cada regra tem um requisito não basta. O número de testes não é um bom sinal de qualidade, e os testes de fronteira de regras de tempo merecem revisão cuidadosa.
 
-\paragraph{Para o ensino} \pendente{Por exemplo: usar os erros mais comuns dos modelos como exercício de revisão em disciplinas de requisitos e testes.}
+\paragraph{Para o ensino} Regras testadas pela metade e testes que falham na implementação de referência são bons exercícios de revisão em disciplinas de requisitos e de testes.
 
-\paragraph{Para a pesquisa} \pendente{Por exemplo: avaliar a cadeia completa, e não só cada atividade isolada, em estudos com LLMs.}
+\paragraph{Para a pesquisa} Estudos com LLMs deveriam avaliar a cadeia, e não só cada atividade, medir a profundidade dos testes, e não só a cobertura, e repetir as execuções, relatando a variação entre elas.
 
 %% ======================================================================
 \section{Ameaças à Validade}
 \label{sec:ameacas}
-%% ~0,5 página.
-Organizamos as ameaças nas quatro categorias propostas por Wohlin et al.~\cite{wohlin2012}.
+Organizamos as ameaças nas quatro categorias de Wohlin et al.~\cite{wohlin2012}.
 
 \paragraph{Validade de construto}
-As métricas de requisitos dependem do gabarito e da rubrica; para mitigar, ambos foram validados por especialistas, e uma parte dos documentos foi avaliada por um segundo avaliador. O escore de mutação é um indicador indireto da capacidade de detectar defeitos~\cite{jia2011}, e a cobertura de requisitos depende do mapeamento entre mutantes e requisitos e da definição de mutantes triviais; ambos estão no pacote de replicação e podem ser conferidos linha a linha.
+As métricas de requisitos dependem do gabarito e da rubrica, que a correção independente de uma amostra vai verificar. O escore de mutação é um indicador indireto da detecção de defeitos~\cite{jia2011}, e a cobertura de requisitos depende do mapeamento de mutantes e da definição de mutantes triviais, ambos publicados. A cobertura discriminou pouco, já que 140 dos 160 conjuntos atingiram 100\%, o que limita a $H_{0,3b}$. Atribuir zero a arquivos que não compilam pune um conjunto inteiro por um identificador errado; a conclusão da QP3 não depende desses conjuntos.
 
 \paragraph{Validade interna}
-Os resultados dependem de como os prompts foram escritos. Para reduzir esse risco, usamos um único prompt por tarefa, igual para todos os modelos, definido em uma execução piloto com um sistema que não entra na análise e publicado na Figura~\ref{fig:prompts}. O estilo de escrita pode revelar o modelo ao avaliador mesmo com a anonimização. A primeira autora construiu os gabaritos e avaliou os requisitos; a avaliação independente de uma amostra reduz esse viés. Os materiais dos sistemas foram construídos com apoio de um dos modelos avaliados (seção Utilização de IA), o que pode favorecê-lo, por exemplo, pela familiaridade com o estilo do texto; para mitigar, os materiais foram revisados pela equipe e pelo orientador. As interfaces web gratuitas não permitem fixar a versão nem os parâmetros do modelo, podem trocá-lo sem aviso (por exemplo, ao atingir o limite de uso) e usam instruções internas que não conhecemos. Para mitigar, registramos o modelo exibido em cada conversa, desativamos a memória, concluímos as execuções em um período curto e usamos uma regra fixa para extrair o código. A cópia manual das respostas também pode introduzir erros, reduzidos pelas verificações do script de registro.
+Usamos um único prompt por tarefa, igual para todos os modelos e congelado após o piloto. Os materiais foram construídos com apoio do Claude, um dos modelos avaliados (seção Utilização de IA), o que poderia favorecê-lo; a revisão pela equipe e pelo orientador \pendente{conclua as revisões} reduz esse risco, e o Claude não liderou o escore de mutação. A interface enviada manteve um comentário de uma versão anterior que fala em requisitos escritos ``na Tarefa 1'', também no caminho B, igual para todos os modelos. As versões gratuitas não permitem fixar versão nem parâmetros; registramos o modelo exibido e fizemos todas as conversas no mesmo dia. A cópia manual causou dois problemas, detectados e corrigidos antes da avaliação. Depois das execuções, a revisão dos requisitos de referência do RU Agendado acrescentou dois critérios no repositório; a análise usa a versão enviada aos modelos. Por fim, o estilo do texto pode revelar o modelo ao avaliador, e a correção às cegas depende de os avaliadores não consultarem as saídas originais.
 
 \paragraph{Validade externa}
-Os sistemas são pequenos, fictícios e descritos em português, e usamos uma única estratégia de prompt. Os resultados podem não se repetir em sistemas industriais, em outros idiomas ou com outras formas de interação. Os resultados se referem às versões gratuitas e aos modelos da Tabela~\ref{tab:modelos}, que podem diferir das versões pagas e das APIs; os modelos evoluem rapidamente~\cite{sallou2024}.
+Os sistemas são pequenos, fictícios e em português, com uma única estratégia de prompt, e os resultados se referem às versões gratuitas da Tabela~\ref{tab:modelos} num único dia; sistemas industriais, outros idiomas, versões pagas e APIs podem se comportar de outro modo~\cite{sallou2024}.
 
 \paragraph{Validade de conclusão}
-O número de sistemas limita o poder estatístico das comparações entre modelos. As cinco repetições por combinação reduzem o efeito do não determinismo~\cite{sallou2024}, usamos testes não paramétricos e controlamos as comparações múltiplas pela correção de Holm. Todas as saídas dos modelos estão disponíveis (seção Disponibilidade de Artefatos).
+Com quatro sistemas, o poder estatístico é baixo. O Kruskal-Wallis trata as 20 execuções de cada modelo como independentes, embora venham de quatro sistemas, o que pode tornar os valores-$p$ otimistas; na QP3, por isso, pareamos por sistema. A variação entre repetições é da ordem dos efeitos medidos (QP4). Usamos testes não paramétricos, tamanhos de efeito e correção de Holm, e todas as saídas estão disponíveis para reanálise.
 
 %% ======================================================================
 \section{Conclusão e Trabalhos Futuros}
 \label{sec:conclusao}
-%% ~0,5 página: síntese, resposta a cada QP, trabalhos futuros.
-Este artigo avaliou requisitos e casos de teste gerados por quatro LLMs e mediu a propagação de defeitos entre eles. \pendente{Responda a cada QP em uma frase.}
+Este artigo mediu o que acontece quando o mesmo LLM escreve os requisitos e os testes de um sistema. \pendente{QP1: uma frase sobre a qualidade dos requisitos.} Com requisitos corretos (QP2), os quatro modelos testam todas as regras, mas diferem na correção dos testes, em que o Claude e o Gemini quase não erram, e na capacidade de detectar defeitos, liderada pelo Gemini. A partir dos próprios requisitos (QP3), os testes perdem cerca de dois pontos de escore de mutação, uma perda concentrada no Gemini e no DeepSeek que aparece como testes mais rasos, e não como regras sem teste \pendente{acrescente a taxa de propagação}. A variação entre repetições do mesmo modelo (QP4) é da mesma ordem dessa perda, o que torna as repetições indispensáveis em estudos desse tipo.
 
-Como trabalhos futuros, pretendemos \pendente{por exemplo: avaliar estratégias de revisão dos requisitos antes da geração de testes, como pedir ao modelo que liste suas suposições; comparar outras formas de prompt; repetir o estudo com sistemas industriais; e investigar como desenvolvedores usam LLMs nessa cadeia}.
+Como trabalhos futuros, pretendemos concluir a correção dos requisitos para ligar cada defeito ao teste que ele afetou; avaliar estratégias de revisão antes da geração dos testes, como pedir ao modelo que liste as condições e os limites de cada regra; repetir o estudo com outros prompts e com sistemas maiores; e investigar como desenvolvedores usam LLMs nessa cadeia.
 
 %% Obrigatória, sem numeração, logo após a Conclusão (template do CBSoft).
 \section*{Disponibilidade de Artefatos}
-Todos os documentos do estudo estão disponíveis em \pendente{link do Anonymous GitHub (anonymous.4open.science) para a revisão; depois, link do Zenodo com DOI}, sob a licença \pendente{CC BY 4.0 para dados e MIT para código}. O pacote contém:
-\begin{itemize}
-  \item os materiais dos sistemas: entrevistas simuladas, gabaritos, requisitos de referência, interfaces, implementações e suítes de referência;
-  \item os prompts e os scripts de execução;
-  \item todas as conversas: o texto exato de cada prompt e a resposta completa, com o modelo exibido, a data, o sistema, o caminho e a repetição;
-  \item as planilhas de avaliação dos requisitos, dos dois avaliadores, e o cálculo da concordância;
-  \item o mapeamento de mutantes para requisitos, as suítes mínimas, os relatórios do Stryker e os resultados consolidados por execução e por requisito;
-  \item os scripts de análise estatística e os gráficos.
-\end{itemize}
+Todos os documentos do estudo estão disponíveis em \pendente{link do Anonymous GitHub (anonymous.4open.science) para a revisão; depois, link do Zenodo com DOI}, sob a licença \pendente{CC BY 4.0 para dados e MIT para código}: os materiais dos sistemas (entrevistas, gabaritos, requisitos de referência, interfaces, implementações e suítes de referência), os prompts e os scripts de execução, todas as conversas com seus metadados, as planilhas de correção dos requisitos e o cálculo da concordância, o mapeamento de mutantes para requisitos, os relatórios do Stryker e os resultados por execução e por requisito, o protocolo da busca bibliográfica, os scripts de análise estatística e os gráficos.
 
 %% Exigida pela disciplina. Pela política do CBSoft, conteúdo gerado por IA
 %% deve ser declarado (ferramenta e o que foi gerado); revisão gramatical
 %% não precisa ser declarada. É proibido listar IA como autora e usar seções
 %% produzidas inteiramente por IA. Ajuste o texto ao que de fato aconteceu.
 \section*{Utilização de IA}
-Este estudo usa LLMs em dois papéis. Como objeto de estudo, Claude, Gemini, DeepSeek e ChatGPT geraram os requisitos e os testes avaliados (Seção~\ref{sec:metodologia}); todas essas interações estão no pacote de replicação. Como apoio à pesquisa, o Claude (Anthropic), \pendente{modelo usado, por exemplo Claude Opus 5.5}, foi usado para apoiar a definição do desenho do estudo, sugerir a estrutura e versões iniciais de partes do texto, construir os materiais dos sistemas ReservaLab e VetAgenda e do sistema piloto (entrevistas simuladas, gabaritos, requisitos de referência, implementações e suítes de referência) e escrever os scripts de execução, avaliação e cálculo da propagação. \pendente{Acrescente o que mais foi feito com IA, por exemplo nos sistemas RU Agendado e EmprestaCampus.} Todo o conteúdo produzido com apoio de IA foi revisado, reescrito e validado pelos autores, que assumem a responsabilidade pelo texto, pelos materiais e pelas análises. Nenhuma ferramenta de IA é listada como autora.
+Este estudo usa LLMs em dois papéis. Como objeto de estudo, Claude, Gemini, DeepSeek e ChatGPT geraram os requisitos e os testes avaliados (Seção~\ref{sec:metodologia}); todas essas interações estão no repositório. Como apoio, usamos o Claude (Anthropic, Opus 5.5) para apoiar o desenho do estudo, construir os materiais dos quatro sistemas e do piloto, escrever os scripts de execução, avaliação, anonimização e estatística, executar a avaliação automática e a análise estatística, fazer as buscas bibliográficas e conferir as referências, e redigir versões iniciais do texto de todas as seções. \pendente{Descreva o que os autores revisaram e reescreveram: a política do CBSoft proíbe seções produzidas inteiramente por IA.} Os autores revisaram e validaram os materiais, as análises e o texto e assumem a responsabilidade por eles. Nenhuma ferramenta de IA é listada como autora.
 
 \section*{Agradecimentos}
 \pendente{Opcional: agradeça ao segundo avaliador e, se houver, à agência de fomento ou programa de bolsas.}
